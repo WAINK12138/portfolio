@@ -209,8 +209,21 @@ a.source:hover {background:var(--soft)}
  inline-size:var(--portfolio-rail);
  margin-block-start:var(--portfolio-sidebar-top);
 }
-.portfolio-toc-label {margin:0 0 6px;padding-inline-start:12px;color:var(--muted);font-size:13px;font-weight:650;letter-spacing:.11em}
-.portfolio-toc-toggle {display:none}
+.portfolio-toc-toggle {
+ display:flex;
+ align-items:center;
+ gap:7px;
+ min-height:40px;
+ padding:0 10px;
+ border:1px solid var(--line);
+ border-radius:10px;
+ background:var(--surface);
+ font-size:15px;
+ font-weight:650;
+}
+.portfolio-toc-toggle:hover {background:var(--soft)}
+.portfolio-toc-toggle .ic {width:16px;height:16px;color:var(--accent)}
+.portfolio-toc-toggle[aria-expanded="false"]:not([hidden]) + .portfolio-toc {display:none}
 .portfolio-toc {
  max-block-size:calc(100dvh - var(--portfolio-sidebar-top) - 44px);
  overflow-y:auto;
@@ -280,6 +293,24 @@ a.source:hover {background:var(--soft)}
 #shanghai-dansheng > #arm {margin-block-start:clamp(28px,4.5vw,62px)}
 .portfolio-layout :is(#internships,#shanghai-dansheng,#project-experience) {scroll-margin-top:14px}
 @media(min-width:961px) {
+ .portfolio-layout:has(.portfolio-toc-toggle[aria-expanded="false"]:not([hidden])) {--portfolio-rail:46px}
+ .portfolio-sidebar {display:flex;flex-direction:column;gap:5px}
+ .portfolio-sidebar:not(:has(.portfolio-toc-toggle[aria-expanded="false"]:not([hidden]))) {
+  block-size:calc(100dvh - var(--portfolio-sidebar-top) - 16px);
+  border-inline-end:1px solid var(--line);
+ }
+ .portfolio-sidebar .portfolio-toc {min-block-size:0}
+ .portfolio-toc-toggle {
+  margin-inline:4px;
+  min-height:38px;
+  border-radius:8px;
+  color:var(--body);
+ }
+ .portfolio-toc-toggle[aria-expanded="true"] {background:transparent;border-color:transparent}
+ .portfolio-toc-toggle[aria-expanded="true"]:hover {background:var(--soft)}
+ .portfolio-toc-toggle[aria-expanded="true"] .portfolio-toc-chevron {margin-inline-start:auto;transform:rotate(180deg)}
+ .portfolio-toc-toggle[aria-expanded="false"] {inline-size:38px;justify-content:center;padding:0}
+ .portfolio-toc-toggle[aria-expanded="false"] :is(.portfolio-toc-toggle-label,.portfolio-toc-chevron) {display:none}
  .portfolio-layout main :is(.track,.catalog) {width:min(1040px,100%)}
  .portfolio-layout main #arm {width:min(1190px,100%)}
  .portfolio-chapter {width:min(1190px,100%)}
@@ -366,7 +397,8 @@ a.source:hover {background:var(--soft)}
  justify-content:center;
 }
 @media screen and (prefers-reduced-motion:no-preference) {
- .research-hero > .shell,.portfolio-sidebar {animation:intro-fade-in .7s cubic-bezier(.2,.7,.25,1)}
+ .heading-reveal:not(.in-view,:focus-within) {opacity:0}
+ .research-hero > .shell,.portfolio-sidebar,.heading-reveal.in-view {animation:intro-fade-in .7s cubic-bezier(.2,.7,.25,1)}
  @keyframes intro-fade-in {
   from {opacity:0;transform:translateY(15px)}
   to {opacity:1;transform:none}
@@ -454,24 +486,9 @@ a.source:hover {background:var(--soft)}
   border-bottom:1px solid var(--line);
   background:var(--page);
  }
- .portfolio-toc-label {display:none}
  .portfolio-theme {inset-block-start:max(8px,env(safe-area-inset-top,0px));inset-inline-end:max(12px,env(safe-area-inset-right,0px))}
- .portfolio-toc-toggle {
-  display:flex;
-  align-items:center;
-  gap:7px;
-  min-height:40px;
-  padding:0 10px;
-  border:1px solid var(--line);
-  border-radius:10px;
-  background:var(--surface);
-  font-size:15px;
-  font-weight:650;
- }
- .portfolio-toc-toggle .ic {width:16px;height:16px;color:var(--accent)}
  .portfolio-toc-chevron {transform:rotate(90deg)}
  .portfolio-toc-toggle[aria-expanded="true"] .portfolio-toc-chevron {transform:rotate(-90deg)}
- .portfolio-toc-toggle[aria-expanded="false"]:not([hidden]) + .portfolio-toc {display:none}
  .portfolio-toc-toggle:not([hidden]) + .portfolio-toc {
   width:min(280px,100%);
   max-block-size:54dvh;
@@ -522,10 +539,9 @@ a.source:hover {background:var(--soft)}
   <button class="icon-btn portfolio-theme" type="button" aria-label="切换主题" title="切换主题" id="theme"></button>
   <div class="portfolio-layout">
     <aside class="portfolio-sidebar">
-      <p class="portfolio-toc-label">目录</p>
       <button class="portfolio-toc-toggle" type="button" aria-controls="portfolio-toc" aria-expanded="false" hidden>
         <svg class="ic" aria-hidden="true"><use href="#i-list"/></svg>
-        目录
+        <span class="portfolio-toc-toggle-label">目录</span>
         <svg class="ic portfolio-toc-chevron" aria-hidden="true"><use href="#i-next"/></svg>
       </button>
       <nav class="portfolio-toc" id="portfolio-toc" aria-label="页面目录">
@@ -566,12 +582,12 @@ a.source:hover {background:var(--soft)}
         </div>
       </header>
       <section id="internships" aria-labelledby="internship-title">
-        <header class="shell portfolio-chapter"><h2 id="internship-title">实习经历</h2></header>
+        <header class="shell portfolio-chapter"><h2 id="internship-title" data-reveal-heading>实习经历</h2></header>
         <section id="shanghai-dansheng" aria-labelledby="internship-entry-title">
-          <header class="shell portfolio-chapter portfolio-entry"><h3 id="internship-entry-title">上海旦生实习</h3></header>
+          <header class="shell portfolio-chapter portfolio-entry"><h3 id="internship-entry-title" data-reveal-heading>上海旦生实习</h3></header>
           <section class="shell track" id="arm" data-cat="arm" aria-labelledby="arm-title">
       <div id="hardware" class="hardware-block">
-        <header class="section-heading-open" id="hardware-title">
+        <header class="section-heading-open" id="hardware-title" data-reveal-heading>
           <h4 id="arm-title">机械臂实机功能</h4>
           <p>观看 NOVA5 分类投放物品、擦拭台面、刷洗坐圈、倒茶，以及按图搭建和逐层叠高积木。</p>
         </header>
@@ -604,7 +620,7 @@ a.source:hover {background:var(--soft)}
         </section>
         <p id="hardware-play-status" aria-live="polite"></p>
         <section class="hardware-group" aria-labelledby="hardware-group-1">
-            <h5 class="hardware-group-title" id="hardware-group-1">作业与互动</h5>
+            <h5 class="hardware-group-title" id="hardware-group-1" data-reveal-heading>作业与互动</h5>
             <div class="feature-grid"><article id="arm-sorting" class="hardware-feature" aria-labelledby="arm-sorting-title">
                 <h6 id="arm-sorting-title">视觉分类抓取</h6><p class="feature-description">腕部相机识别桌面物品，机械臂夹起选中的目标，放到该类别预先示教的位置。工作台支持指定类别、按队列抓取，也可以连续运行。</p>
                 <div class="recording-pair"><div class="recording-slot" data-recording="arm-sorting-physical" data-slot="hardware-video" data-media-kind="physical" id="hardware-video">
@@ -676,7 +692,7 @@ a.source:hover {background:var(--soft)}
                 </div></div>
                 <details class="filming-notes"><summary>拍摄说明</summary><dl><dt>实机录像</dt><dd>把整条机械臂放进画面，拍一段点头或摆手，再录一组能看清节奏变化的连续舞步。</dd><dt>GUI 录屏</dt><dd>展示当前编排、选中的舞姿及循环区间，录下实机执行时模型跟随关节反馈的画面。</dd></dl></details>
                 <div class="capability-list"><span>相关项目</span><button type="button" data-project="gesture" aria-haspopup="dialog">点头、摆手与舞蹈</button></div></article></div></section><section class="hardware-group" aria-labelledby="hardware-group-2">
-            <h5 class="hardware-group-title" id="hardware-group-2">操控、标定与数据</h5>
+            <h5 class="hardware-group-title" id="hardware-group-2" data-reveal-heading>操控、标定与数据</h5>
             <div class="feature-grid"><article id="arm-manual" class="hardware-feature" aria-labelledby="arm-manual-title">
                 <h6 id="arm-manual-title">手动操控与夹爪</h6><p class="feature-description">设备工作台支持关节点动和拖拽示教。手柄可以连续移动或按固定步长调整末端，也能控制夹爪开合。</p>
                 <div class="recording-pair"><div class="recording-slot" data-recording="arm-manual-physical" data-slot="hardware-video" data-media-kind="physical">
@@ -740,7 +756,7 @@ a.source:hover {background:var(--soft)}
                 <div class="capability-list"><span>相关项目</span><button type="button" data-project="voice" aria-haspopup="dialog">语音任务调度</button></div></article></div></section>
       </div>
       <details class="simulation" id="simulator">
-        <summary><span class="sim-summary"><svg class="ic" aria-hidden="true"><use href="#i-cube"/></svg><span><strong>模拟器</strong><small>Isaac Sim 整机与工位仿真</small></span></span><span class="sim-toggle"><span class="closed-text">展开演示</span><span class="open-text">收起演示</span><svg class="ic" aria-hidden="true"><use href="#i-next"/></svg></span></summary>
+        <summary><span class="sim-summary" data-reveal-heading><svg class="ic" aria-hidden="true"><use href="#i-cube"/></svg><span><strong>模拟器</strong><small>Isaac Sim 整机与工位仿真</small></span></span><span class="sim-toggle"><span class="closed-text">展开演示</span><span class="open-text">收起演示</span><svg class="ic" aria-hidden="true"><use href="#i-next"/></svg></span></summary>
         <div class="sim-content">
           <section id="gallery" aria-labelledby="sim-demo-title">
             <h4 id="sim-demo-title">模拟器场景演示</h4>
@@ -761,7 +777,7 @@ a.source:hover {background:var(--soft)}
       <div class="track-actions"><a class="text-link" href="#catalog" data-filter-group="arm">浏览机械臂全部条目</a></div>
     </section>
     <section class="shell track" id="vehicle" data-cat="vehicle" aria-labelledby="vehicle-title">
-      <header class="section-heading-open">
+      <header class="section-heading-open" data-reveal-heading>
         <h4 id="vehicle-title">小车辅助标注与数据处理</h4>
         <p>从小车摄像头抽取地面画面，筛出清晰样本，给固体污渍和液体湿痕生成候选框，再由人工检查。</p>
       </header>
@@ -779,7 +795,7 @@ a.source:hover {background:var(--soft)}
     </section>
           <section class="shell catalog" id="catalog" aria-labelledby="catalog-title">
             <div class="catalog-head">
-              <div class="section-heading"><h4 id="catalog-title">项目索引</h4><span class="section-sub" id="catalog-count"></span></div>
+              <div class="section-heading" data-reveal-heading><h4 id="catalog-title">项目索引</h4><span class="section-sub" id="catalog-count"></span></div>
               <div class="search-wrap">
                 <svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>
                 <input id="search" type="search" placeholder="搜索项目、技术或标签" aria-label="搜索项目、技术或标签" autocomplete="off" spellcheck="false">
@@ -795,7 +811,7 @@ a.source:hover {background:var(--soft)}
         </section>
       </section>
       <section class="shell portfolio-chapter portfolio-projects" id="project-experience" aria-labelledby="project-experience-title">
-        <h2 id="project-experience-title">项目经历</h2>
+        <h2 id="project-experience-title" data-reveal-heading>项目经历</h2>
       </section>
     </main>
   </div>
@@ -1245,6 +1261,20 @@ if (document.readyState === 'complete') revealSimulationAnchor();
 else window.addEventListener('load', revealSimulationAnchor, {once:true});
 simulator.addEventListener('toggle', () => { if (!simulator.open) tourVideo.pause(); });
 
+if ('IntersectionObserver' in window) {
+  const headingObserver = new IntersectionObserver(entries => {
+    for (const {target, isIntersecting} of entries) {
+      if (!isIntersecting) continue;
+      target.classList.add('in-view');
+      headingObserver.unobserve(target);
+    }
+  });
+  for (const heading of document.querySelectorAll('[data-reveal-heading]')) {
+    heading.classList.add('heading-reveal');
+    headingObserver.observe(heading);
+  }
+}
+
 const hardware = byId('hardware');
 const playStatus = byId('hardware-play-status');
 const mediaGroups = [...hardware.querySelectorAll('#motion-showcase, .hardware-feature')];
@@ -1374,7 +1404,7 @@ byId('gallery-strip').innerHTML = stations.map(station => {
     '"><span class="shot-label">' + station.title + '</span></button>';
 }).join('');
 
-function bindPortfolioToc(nav) {
+function bindPortfolioToc(nav, button) {
   const entries = Array.from(nav.querySelectorAll('a[href^="#"]'), link => ({
     link,
     section: document.getElementById(link.hash.slice(1))
@@ -1416,22 +1446,35 @@ function bindPortfolioToc(nav) {
   window.addEventListener('load', schedule);
   window.addEventListener('hashchange', schedule);
   document.addEventListener('toggle', schedule, true);
+  bindTocToggle(nav, button, schedule);
   update();
 }
 
-function bindTocToggle(nav, button) {
+function bindTocToggle(nav, button, onToggle) {
+  const narrow = matchMedia('(max-width: 960px)');
+  let desktopExpanded = true;
   const expanded = () => button.getAttribute('aria-expanded') === 'true';
-  const setExpanded = open => button.setAttribute('aria-expanded', String(open));
+  function setExpanded(open) {
+    if (!narrow.matches) desktopExpanded = open;
+    const label = open ? '收起目录' : '展开目录';
+    button.setAttribute('aria-expanded', String(open));
+    button.setAttribute('aria-label', label);
+    button.title = label;
+    onToggle();
+  }
+  const syncLayout = () => setExpanded(!narrow.matches && desktopExpanded);
+  syncLayout();
   button.hidden = false;
+  narrow.addEventListener('change', syncLayout);
   button.addEventListener('click', () => setExpanded(!expanded()));
   nav.addEventListener('click', event => {
-    if (event.target.closest('a') && !event.defaultPrevented && event.button === 0 &&
+    if (narrow.matches && event.target.closest('a') && !event.defaultPrevented && event.button === 0 &&
         !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
       setExpanded(false);
     }
   });
   document.addEventListener('click', event => {
-    if (expanded() && !nav.contains(event.target) && !button.contains(event.target)) setExpanded(false);
+    if (narrow.matches && expanded() && !nav.contains(event.target) && !button.contains(event.target)) setExpanded(false);
   });
   button.parentElement.addEventListener('keydown', event => {
     if (event.key === 'Escape' && expanded() && button.getClientRects().length) {
@@ -1442,10 +1485,8 @@ function bindTocToggle(nav, button) {
 }
 
 const portfolioToc = document.querySelector('nav#portfolio-toc');
-if (portfolioToc) {
-  bindPortfolioToc(portfolioToc);
-  bindTocToggle(portfolioToc, document.querySelector('.portfolio-toc-toggle'));
-}
+const portfolioTocToggle = document.querySelector('.portfolio-toc-toggle');
+if (portfolioToc && portfolioTocToggle) bindPortfolioToc(portfolioToc, portfolioTocToggle);
 
 byId('gallery-count').textContent = photos.length;
 byId('gallery-strip').addEventListener('click', event => {
