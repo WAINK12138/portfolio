@@ -7,6 +7,7 @@
   <meta name="description" content="个人作品集，展示 NOVA5 机械臂的实机操作与仿真，以及小车图像采集、辅助标注和数据处理。">
   <title>个人作品集</title>
   <script>
+    document.documentElement.classList.add('has-js');
     try {
       const saved = localStorage.getItem('portfolio-theme');
       document.documentElement.dataset.theme = saved || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
@@ -227,7 +228,7 @@ a.source:hover {background:var(--soft)}
 }
 .portfolio-toc-toggle:hover {background:var(--soft)}
 .portfolio-toc-toggle .ic {width:16px;height:16px;color:var(--accent)}
-.portfolio-toc-toggle[aria-expanded="false"]:not([hidden]) + .portfolio-toc {display:none}
+.has-js .portfolio-toc-toggle[aria-expanded="false"] + .portfolio-toc {display:none}
 .portfolio-toc {
  max-block-size:calc(100dvh - var(--portfolio-sidebar-top) - 44px);
  overflow-y:auto;
@@ -297,12 +298,15 @@ a.source:hover {background:var(--soft)}
 #shanghai-dansheng > #arm {margin-block-start:clamp(28px,4.5vw,62px)}
 .portfolio-layout :is(#internships,#shanghai-dansheng,#project-experience) {scroll-margin-top:14px}
 @media(min-width:961px) {
- .portfolio-layout:has(.portfolio-toc-toggle[aria-expanded="false"]:not([hidden])) {--portfolio-rail:46px}
- .portfolio-sidebar {display:flex;flex-direction:column;gap:5px}
- .portfolio-sidebar:not(:has(.portfolio-toc-toggle[aria-expanded="false"]:not([hidden]))) {
+ .has-js .portfolio-layout:has(.portfolio-toc-toggle[aria-expanded="false"]) {--portfolio-rail:46px}
+ .portfolio-sidebar {
+  display:flex;
+  flex-direction:column;
+  gap:5px;
   block-size:calc(100dvh - var(--portfolio-sidebar-top) - 16px);
   border-inline-end:1px solid var(--line);
  }
+ .has-js .portfolio-sidebar:has(.portfolio-toc-toggle[aria-expanded="false"]) {block-size:auto;border-inline-end:0}
  .portfolio-sidebar .portfolio-toc {min-block-size:0}
  .portfolio-toc-toggle {
   margin-inline:4px;
@@ -402,8 +406,8 @@ a.source:hover {background:var(--soft)}
 }
 :root {--reveal-duration:1.2s;--reveal-gap:240ms}
 @media screen and (prefers-reduced-motion:no-preference) {
- .has-portfolio-reveal [data-reveal-heading]:not(.in-view,:focus-within) {opacity:0}
- .research-hero :is(.eyebrow,h1,.hero-abstract,.scroll-entry),.portfolio-sidebar,[data-reveal-heading].in-view {
+ .has-portfolio-reveal :is([data-reveal-intro],[data-reveal-heading]):not(.in-view,:focus-within) {opacity:0}
+ [data-reveal-intro].in-view :is(.eyebrow,h1,.hero-abstract,.scroll-entry),.portfolio-sidebar,[data-reveal-heading].in-view {
   animation:intro-fade-in var(--reveal-duration) ease-out backwards;
  }
  .research-hero :is(.hero-abstract,.scroll-entry) {animation-delay:var(--reveal-gap)}
@@ -412,9 +416,12 @@ a.source:hover {background:var(--soft)}
  .has-portfolio-reveal .scroll-reveal {
   opacity:0;
   transform:translateY(15px);
+ }
+ .has-portfolio-reveal .scroll-reveal:is(.in-view,:focus-within,:target) {
+  opacity:1;
+  transform:none;
   transition:opacity var(--reveal-duration) ease-out,transform var(--reveal-duration) ease-out;
  }
- .has-portfolio-reveal .scroll-reveal:is(.in-view,:focus-within,:target) {opacity:1;transform:none}
  @keyframes intro-fade-in {
   from {opacity:0;transform:translateY(15px)}
   to {opacity:1;transform:none}
@@ -585,7 +592,7 @@ a.source:hover {background:var(--soft)}
     </aside>
     <main id="main-content">
       <header class="intro research-hero" id="overview" aria-labelledby="page-title">
-        <div class="shell">
+        <div class="shell in-view" data-reveal-intro>
           <p class="eyebrow"><span></span>机器人研发实习<span></span></p>
           <h1 id="page-title"><span>个人作品集</span></h1>
           <p class="hero-abstract">NOVA5 机械臂的抓取、清洁与搭建，以及小车采集图像的处理与标注。</p>
@@ -1352,7 +1359,7 @@ function setGroupVisible(group, visible) {
   applyPlayback(group);
 }
 if ('IntersectionObserver' in window) {
-  const revealTargets = [...document.querySelectorAll('[data-reveal-heading], #hardware .scroll-reveal')];
+  const revealTargets = [...document.querySelectorAll('[data-reveal-intro], [data-reveal-heading], #hardware .scroll-reveal')];
   const pendingReveals = new Set();
   const revealGap = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--reveal-gap'));
   let nextRevealAt = 0;
@@ -1367,6 +1374,14 @@ if ('IntersectionObserver' in window) {
     }
   }
 
+  function setRevealVisible(target, visible) {
+    if (target.classList.contains('scroll-reveal')) {
+      setGroupVisible(target, visible);
+    } else {
+      target.classList.toggle('in-view', visible);
+    }
+  }
+
   function showPendingReveals() {
     window.clearTimeout(revealTimer);
     for (const target of revealTargets) {
@@ -1377,12 +1392,7 @@ if ('IntersectionObserver' in window) {
         break;
       }
       pendingReveals.delete(target);
-      if (target.hasAttribute('data-reveal-heading')) {
-        target.classList.add('in-view');
-        observer.unobserve(target);
-      } else {
-        setGroupVisible(target, true);
-      }
+      setRevealVisible(target, true);
       nextRevealAt = performance.now() + revealGap;
     }
     updatePlayback();
@@ -1390,12 +1400,12 @@ if ('IntersectionObserver' in window) {
 
   const observer = new IntersectionObserver(entries => {
     for (const {target, isIntersecting, intersectionRatio} of entries) {
-      const heading = target.hasAttribute('data-reveal-heading');
-      if (isIntersecting && (heading || intersectionRatio >= 0.08)) {
-        if (!visibleGroups.has(target)) pendingReveals.add(target);
+      const media = target.classList.contains('scroll-reveal');
+      if (isIntersecting && (!media || intersectionRatio >= 0.08)) {
+        if (!target.classList.contains('in-view')) pendingReveals.add(target);
       } else {
         pendingReveals.delete(target);
-        if (!heading) setGroupVisible(target, false);
+        setRevealVisible(target, false);
       }
     }
     showPendingReveals();
@@ -1489,7 +1499,7 @@ function bindPortfolioToc(nav, button) {
 
 function bindTocToggle(nav, button, onToggle) {
   const narrow = matchMedia('(max-width: 960px)');
-  let desktopExpanded = true;
+  let desktopExpanded = false;
   const expanded = () => button.getAttribute('aria-expanded') === 'true';
   function setExpanded(open) {
     if (!narrow.matches) desktopExpanded = open;
