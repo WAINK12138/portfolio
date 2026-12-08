@@ -423,10 +423,10 @@ html {scroll-snap-type:y mandatory;scroll-padding-top:var(--portfolio-page-top)}
  contain:inline-size;
  justify-content:center;
 }
-:root {--reveal-duration:800ms;--reveal-gap:240ms}
+:root {--reveal-duration:1s;--reveal-gap:240ms}
 @media screen and (prefers-reduced-motion:no-preference) {
- .has-portfolio-reveal [data-reveal-module]:not(.is-revealed,:focus-visible,:has(:focus-visible)) {opacity:0}
- .research-hero > .shell,.portfolio-sidebar {
+ .has-portfolio-reveal :is(.research-hero,[data-reveal-module]):not(.is-revealed,:focus-visible,:has(:focus-visible)) {opacity:0}
+ .research-hero.is-revealed > .shell,.portfolio-sidebar {
   animation:portfolio-fade-in var(--reveal-duration) ease-out backwards;
  }
  [data-reveal-module].is-revealed {animation:portfolio-page-fade-in var(--reveal-duration) ease-out backwards}
@@ -606,7 +606,7 @@ html {scroll-snap-type:y mandatory;scroll-padding-top:var(--portfolio-page-top)}
       </nav>
     </aside>
     <main id="main-content">
-      <header class="intro research-hero" id="overview" aria-labelledby="page-title">
+      <header class="intro research-hero is-revealed" id="overview" aria-labelledby="page-title">
         <div class="shell">
           <p class="eyebrow"><span></span>机器人研发实习<span></span></p>
           <h1 id="page-title"><span>个人作品集</span></h1>
@@ -1382,43 +1382,23 @@ function setGroupVisible(group, visible) {
   applyPlayback(group);
 }
 if (canObserve) {
-  const modules = [...document.querySelectorAll('[data-reveal-module]')];
+  const pages = [...document.querySelectorAll('.research-hero, [data-reveal-module]')];
   const root = document.documentElement;
-  const rootStyle = getComputedStyle(root);
-  const revealGap = parseFloat(rootStyle.getPropertyValue('--reveal-gap'));
-  const revealDuration = parseFloat(rootStyle.getPropertyValue('--reveal-duration'));
-  let nextRevealAt = 0;
+  let activePage = byId('overview');
   let revealTimer;
-
-  // On the home screen, leave a pause after the cover has fully appeared.
-  if (window.scrollY < 2 && ['', '#top', '#overview'].includes(location.hash) && !preference.matches) {
-    const cover = document.querySelector('.research-hero > .shell');
-    const animation = cover.getAnimations?.().find(item => item.animationName === 'portfolio-fade-in');
-    if (animation) {
-      const remaining = animation.effect.getComputedTiming().endTime - (animation.currentTime ?? 0);
-      nextRevealAt = performance.now() + Math.max(0, remaining) + revealGap;
-    }
-  }
 
   function revealAlignedPage() {
     window.clearTimeout(revealTimer);
     const style = getComputedStyle(root);
     if (style.scrollSnapType === 'none') return;
     const inset = parseFloat(style.scrollPaddingTop) || 0;
-    const page = modules.find(module =>
-      !module.classList.contains('is-revealed') && Math.abs(module.getBoundingClientRect().top - inset) <= 2
-    );
-    if (!page) return;
+    const page = pages.find(section => Math.abs(section.getBoundingClientRect().top - inset) <= 2);
+    if (!page || page === activePage) return;
 
-    const wait = nextRevealAt - performance.now();
-    if (wait > 0 && !preference.matches) {
-      revealTimer = window.setTimeout(revealAlignedPage, Math.ceil(wait));
-      return;
-    }
+    activePage.classList.remove('is-revealed');
     page.classList.add('is-revealed');
-    page.querySelectorAll('[data-media-group]').forEach(applyPlayback);
-    nextRevealAt = performance.now() + revealDuration + revealGap;
-    updatePlayback();
+    activePage = page;
+    refreshMotion();
   }
 
   function schedulePageReveal() {
