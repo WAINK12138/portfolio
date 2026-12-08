@@ -365,6 +365,13 @@ a.source:hover {background:var(--soft)}
  contain:inline-size;
  justify-content:center;
 }
+@media screen and (prefers-reduced-motion:no-preference) {
+ .research-hero > .shell,.portfolio-sidebar {animation:intro-fade-in .7s cubic-bezier(.2,.7,.25,1)}
+ @keyframes intro-fade-in {
+  from {opacity:0;transform:translateY(15px)}
+  to {opacity:1;transform:none}
+ }
+}
 @media(prefers-reduced-motion:no-preference){
  .scroll-reveal {opacity:0;transform:translateY(15px);transition:opacity .7s ease-out,transform .7s cubic-bezier(.2,.7,.25,1)}
  .scroll-reveal.in-view,.scroll-reveal:focus-within,.hardware-feature.scroll-reveal:target {opacity:1;transform:none}
