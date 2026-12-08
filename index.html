@@ -431,7 +431,11 @@ a.source:hover {background:var(--soft)}
  .data-flow {grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:960px) {
- html {scroll-padding-top:62px}
+ html {
+  scroll-padding-top:62px;
+  /* Expanding the directory shifts the content down, including after scrolling. */
+  overflow-anchor:none;
+ }
  .portfolio-layout {display:block;margin:0}
  .portfolio-sidebar {
   inset-block-start:0;
