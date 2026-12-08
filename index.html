@@ -406,8 +406,8 @@ a.source:hover {background:var(--soft)}
 }
 :root {--reveal-duration:1.2s;--reveal-gap:240ms}
 @media screen and (prefers-reduced-motion:no-preference) {
- .has-portfolio-reveal :is([data-reveal-intro],[data-reveal-heading]):not(.in-view,:focus-within) {opacity:0}
- [data-reveal-intro].in-view :is(.eyebrow,h1,.hero-abstract,.scroll-entry),.portfolio-sidebar,[data-reveal-heading].in-view {
+ .has-portfolio-reveal [data-reveal-heading]:not(.is-revealed,:focus-within) {opacity:0}
+ .research-hero :is(.eyebrow,h1,.hero-abstract,.scroll-entry),.portfolio-sidebar,[data-reveal-heading].is-revealed {
   animation:intro-fade-in var(--reveal-duration) ease-out backwards;
  }
  .research-hero :is(.hero-abstract,.scroll-entry) {animation-delay:var(--reveal-gap)}
@@ -417,7 +417,7 @@ a.source:hover {background:var(--soft)}
   opacity:0;
   transform:translateY(15px);
  }
- .has-portfolio-reveal .scroll-reveal:is(.in-view,:focus-within,:target) {
+ .has-portfolio-reveal .scroll-reveal:is(.is-revealed,:focus-within,:target) {
   opacity:1;
   transform:none;
   transition:opacity var(--reveal-duration) ease-out,transform var(--reveal-duration) ease-out;
@@ -592,7 +592,7 @@ a.source:hover {background:var(--soft)}
     </aside>
     <main id="main-content">
       <header class="intro research-hero" id="overview" aria-labelledby="page-title">
-        <div class="shell in-view" data-reveal-intro>
+        <div class="shell">
           <p class="eyebrow"><span></span>机器人研发实习<span></span></p>
           <h1 id="page-title"><span>个人作品集</span></h1>
           <p class="hero-abstract">NOVA5 机械臂的抓取、清洁与搭建，以及小车采集图像的处理与标注。</p>
@@ -1355,11 +1355,10 @@ function setGroupVisible(group, visible) {
   if (visible === visibleGroups.has(group)) return;
   if (visible) visibleGroups.add(group);
   else visibleGroups.delete(group);
-  group.classList.toggle('in-view', visible);
   applyPlayback(group);
 }
 if ('IntersectionObserver' in window) {
-  const revealTargets = [...document.querySelectorAll('[data-reveal-intro], [data-reveal-heading], #hardware .scroll-reveal')];
+  const revealTargets = [...document.querySelectorAll('[data-reveal-heading], #hardware .scroll-reveal')];
   const pendingReveals = new Set();
   const revealGap = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--reveal-gap'));
   let nextRevealAt = 0;
@@ -1374,14 +1373,6 @@ if ('IntersectionObserver' in window) {
     }
   }
 
-  function setRevealVisible(target, visible) {
-    if (target.classList.contains('scroll-reveal')) {
-      setGroupVisible(target, visible);
-    } else {
-      target.classList.toggle('in-view', visible);
-    }
-  }
-
   function showPendingReveals() {
     window.clearTimeout(revealTimer);
     for (const target of revealTargets) {
@@ -1392,7 +1383,9 @@ if ('IntersectionObserver' in window) {
         break;
       }
       pendingReveals.delete(target);
-      setRevealVisible(target, true);
+      target.classList.add('is-revealed');
+      if (target.classList.contains('scroll-reveal')) setGroupVisible(target, true);
+      else observer.unobserve(target);
       nextRevealAt = performance.now() + revealGap;
     }
     updatePlayback();
@@ -1401,11 +1394,13 @@ if ('IntersectionObserver' in window) {
   const observer = new IntersectionObserver(entries => {
     for (const {target, isIntersecting, intersectionRatio} of entries) {
       const media = target.classList.contains('scroll-reveal');
-      if (isIntersecting && (!media || intersectionRatio >= 0.08)) {
-        if (!target.classList.contains('in-view')) pendingReveals.add(target);
-      } else {
+      if (!isIntersecting || (media && intersectionRatio < 0.08)) {
         pendingReveals.delete(target);
-        setRevealVisible(target, false);
+        if (media) setGroupVisible(target, false);
+      } else if (!target.classList.contains('is-revealed')) {
+        pendingReveals.add(target);
+      } else if (media) {
+        setGroupVisible(target, true);
       }
     }
     showPendingReveals();
