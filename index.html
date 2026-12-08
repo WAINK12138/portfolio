@@ -11,6 +11,20 @@
       const saved = localStorage.getItem('portfolio-theme');
       document.documentElement.dataset.theme = saved || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
     } catch {}
+
+    if ('IntersectionObserver' in window) {
+      document.documentElement.classList.add('has-heading-reveal');
+      document.addEventListener('DOMContentLoaded', () => {
+        const observer = new IntersectionObserver(entries => {
+          for (const {target, isIntersecting} of entries) {
+            if (!isIntersecting) continue;
+            target.classList.add('in-view');
+            observer.unobserve(target);
+          }
+        });
+        document.querySelectorAll('[data-reveal-heading]').forEach(heading => observer.observe(heading));
+      }, {once: true});
+    }
   </script>
   <style>:root {
   color-scheme: light;
@@ -397,8 +411,8 @@ a.source:hover {background:var(--soft)}
  justify-content:center;
 }
 @media screen and (prefers-reduced-motion:no-preference) {
- .heading-reveal:not(.in-view,:focus-within) {opacity:0}
- .research-hero > .shell,.portfolio-sidebar,.heading-reveal.in-view {animation:intro-fade-in .7s cubic-bezier(.2,.7,.25,1)}
+ .has-heading-reveal [data-reveal-heading]:not(.in-view,:focus-within) {opacity:0}
+ .research-hero > .shell,.portfolio-sidebar,[data-reveal-heading].in-view {animation:intro-fade-in .7s cubic-bezier(.2,.7,.25,1)}
  @keyframes intro-fade-in {
   from {opacity:0;transform:translateY(15px)}
   to {opacity:1;transform:none}
@@ -1260,20 +1274,6 @@ simulationLink?.addEventListener('click', event => {
 if (document.readyState === 'complete') revealSimulationAnchor();
 else window.addEventListener('load', revealSimulationAnchor, {once:true});
 simulator.addEventListener('toggle', () => { if (!simulator.open) tourVideo.pause(); });
-
-if ('IntersectionObserver' in window) {
-  const headingObserver = new IntersectionObserver(entries => {
-    for (const {target, isIntersecting} of entries) {
-      if (!isIntersecting) continue;
-      target.classList.add('in-view');
-      headingObserver.unobserve(target);
-    }
-  });
-  for (const heading of document.querySelectorAll('[data-reveal-heading]')) {
-    heading.classList.add('heading-reveal');
-    headingObserver.observe(heading);
-  }
-}
 
 const hardware = byId('hardware');
 const playStatus = byId('hardware-play-status');
