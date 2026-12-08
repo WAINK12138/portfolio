@@ -67,7 +67,7 @@ h1 span {background:linear-gradient(104deg,#7254b2 3%,#497b9a 34%,#258780 56%,#b
 .section-heading {gap:12px}
 h2,h3,p {overflow-wrap:break-word}
 h2,h3 {line-height:1.4}
-h2 {margin:0;font-size:29px;letter-spacing:-.045em}
+h2,#catalog-title {margin:0;font-size:29px;line-height:1.4;letter-spacing:-.045em}
 .section-sub {color:var(--muted);font-size:14px}
 .search-wrap {gap:8px;width:262px;min-height:38px;background:var(--surface);border:1px solid var(--line);border-radius:9px;padding:0 10px;color:var(--muted)}
 .search-wrap:focus-within {border-color:var(--accent)}
@@ -112,7 +112,7 @@ kbd {border:1px solid var(--line);font:13px/1 monospace;color:var(--muted)}
 .card .tag+.tag::before {content:"·";margin-right:9px}
 .no-results {text-align:center;padding:50px 12px;border-top:1px solid var(--line);color:var(--body)}
 .no-results>.ic {width:32px;height:32px}
-.no-results h3 {font-size:18px;margin:8px 0 12px}
+.no-results p {font-size:18px;font-weight:700;margin:8px 0 12px}
 .footer {border-top:1px solid var(--line);padding:18px 0 30px;margin-top:38px;color:var(--muted);font-size:13px}
 dialog {padding:0;max-width:calc(100% - 28px);max-height:calc(100dvh - 36px);background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:19px;box-shadow:0 28px 110px #10142240;overscroll-behavior:contain}
 dialog::backdrop {background:#0c111bb3}
@@ -166,7 +166,7 @@ a.source:hover {background:var(--soft)}
  .catalog {padding-top:25px;margin-top:36px}
  .catalog-head {display:block}
  .section-heading {gap:9px}
- h2 {font-size:25px}
+ h2,#catalog-title {font-size:25px}
  .search-wrap {width:100%;margin-top:12px}
  .filters {gap:18px;margin:13px 0 0}
  .filter {padding:5px 1px 7px;font-size:14px;gap:5px}
@@ -194,7 +194,7 @@ a.source:hover {background:var(--soft)}
  width:min(1512px,calc(100% - 64px));
  margin-inline:auto;
  display:grid;
- grid-template-columns:clamp(135px,11.6vw,169px) minmax(0,1fr);
+ grid-template-columns:clamp(202px,15vw,218px) minmax(0,1fr);
  gap:clamp(21px,2.7vw,40px);
 }
 .portfolio-layout main {min-width:0}
@@ -205,35 +205,80 @@ a.source:hover {background:var(--soft)}
  align-self:start;
  margin-top:clamp(37px,5vw,72px);
 }
-.portfolio-toc-label {margin:0 0 10px;color:var(--muted);font-size:12px;font-weight:700;letter-spacing:.12em}
-.portfolio-toc ul {display:grid;gap:2px;list-style:none;padding:0;margin:0;border-inline-start:1px solid var(--line)}
+.portfolio-toc-label {margin:0 0 6px;padding-inline-start:12px;color:var(--muted);font-size:13px;font-weight:650;letter-spacing:.11em}
+.portfolio-toc-toggle {display:none}
+.portfolio-toc {
+ max-block-size:calc(100dvh - 65px);
+ overflow-y:auto;
+ overscroll-behavior:contain;
+ padding:4px;
+ scrollbar-width:thin;
+}
+.portfolio-toc ul {list-style:none;padding:0;margin:0}
+.portfolio-toc ul ul {
+ margin:3px 0 3px 11px;
+ padding-inline-start:9px;
+ border-inline-start:1px solid var(--line);
+}
+.portfolio-toc ul.portfolio-toc-branches {margin-inline-start:22px}
 .portfolio-toc a {
- display:block;
- position:relative;
- padding:7px 9px 7px 12px;
- border-radius:0 6px 6px 0;
+ display:flex;
+ align-items:center;
+ gap:8px;
+ min-block-size:35px;
+ padding:6px 8px;
+ border-radius:8px;
  color:var(--body);
- font-size:14px;
- line-height:1.55;
+ font-size:15px;
+ line-height:1.4;
 }
-.portfolio-toc a:hover,.portfolio-toc a[aria-current="location"] {
+.portfolio-toc a:focus-visible {outline-offset:-2px}
+.portfolio-toc a:is(:hover,[aria-current="location"]) {
  color:var(--accent);
- background:color-mix(in srgb,var(--accent) 8%,var(--page));
+ background:color-mix(in srgb,var(--accent) 10%,var(--page));
 }
-.portfolio-toc a[aria-current="location"] {font-weight:730}
-.portfolio-toc a[aria-current="location"]::before {
+.portfolio-toc a[aria-current="location"] {font-weight:750}
+.portfolio-toc li:has([aria-current="location"]) > :is(.portfolio-toc-branch,.portfolio-toc-entry) {color:var(--accent)}
+.portfolio-toc a.portfolio-toc-root {min-block-size:48px;font-size:18px;font-weight:750;color:var(--ink)}
+.portfolio-toc a.portfolio-toc-branch,
+.portfolio-toc a.portfolio-toc-entry {font-size:16px;font-weight:650}
+.portfolio-toc a.portfolio-toc-branch {min-block-size:38px}
+.portfolio-toc .ic {width:16px;height:16px}
+.portfolio-toc-mark {
+ display:grid;
+ place-items:center;
+ flex:none;
+ inline-size:30px;
+ block-size:30px;
+ border-radius:9px;
+ color:var(--accent);
+ background:color-mix(in srgb,var(--accent) 14%,var(--page));
+}
+.portfolio-toc-mark .ic {width:18px;height:18px}
+.portfolio-toc-sections a::before {
  content:"";
- position:absolute;
- top:7px;
- bottom:7px;
- left:-1px;
- width:2px;
- background:var(--accent);
- border-radius:2px;
+ flex:none;
+ inline-size:5px;
+ block-size:5px;
+ border-radius:50%;
+ background:color-mix(in srgb,var(--accent) 40%,var(--line));
 }
+.portfolio-toc-sections a[aria-current="location"]::before {background:currentColor}
+.portfolio-chapter {
+ width:min(1190px,calc(100% - 40px));
+ border-block-start:1px solid var(--line);
+ padding-block-start:clamp(16px,2vw,26px);
+}
+.portfolio-chapter h2 {font-size:clamp(22px,2vw,27px)}
+.portfolio-entry {border:0;padding-block-start:10px}
+.portfolio-entry h3 {margin:0;color:var(--body);font-size:clamp(17px,1.5vw,20px);font-weight:650}
+.portfolio-projects {margin-block-start:clamp(48px,7vw,100px);min-block-size:clamp(165px,39svh,300px)}
+#shanghai-dansheng > #arm {margin-block-start:clamp(28px,4.5vw,62px)}
+.portfolio-layout :is(#internships,#shanghai-dansheng,#project-experience) {scroll-margin-top:14px}
 @media(min-width:961px) {
  .portfolio-layout main :is(.track,.catalog) {width:min(1040px,100%)}
  .portfolio-layout main #arm {width:min(1190px,100%)}
+ .portfolio-chapter {width:min(1190px,100%)}
 }
 .portfolio-layout #hardware-group-1 {scroll-margin-top:20px}
 .scroll-entry {display:inline-flex;align-items:center;gap:.6em;margin-top:24px;padding:8px 16px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--body);font-size:14px;font-weight:600}
@@ -256,20 +301,20 @@ a.source:hover {background:var(--soft)}
 .track,.catalog {width:min(1040px,calc(100% - 76px))}
 .track {padding:0;margin:clamp(64px,7vw,100px) auto;scroll-margin-top:clamp(20px,3vw,44px)}
 .section-heading-open {max-width:56rem;margin:0 auto clamp(28px,3.4vw,48px);text-align:center}
-.section-heading-open h2 {margin:0;font-size:clamp(32px,4vw,54px);font-weight:770;line-height:1.22;letter-spacing:-.045em;text-wrap:balance}
-.section-heading-open h2::after {content:"";display:block;width:clamp(56px,6vw,80px);height:4px;margin:17px auto 0;border-radius:2px;background:linear-gradient(95deg,#795faf,#438d94 65%,#c98a47)}
+.section-heading-open h4 {margin:0;font-size:clamp(32px,4vw,54px);font-weight:770;line-height:1.22;letter-spacing:-.045em;text-wrap:balance}
+.section-heading-open h4::after {content:"";display:block;width:clamp(56px,6vw,80px);height:4px;margin:17px auto 0;border-radius:2px;background:linear-gradient(95deg,#795faf,#438d94 65%,#c98a47)}
 .section-heading-open p {max-width:49em;margin:20px auto 0;font-size:clamp(15px,1.3vw,18px);line-height:1.9;color:var(--body);text-wrap:balance}
 .data-flow {list-style:none;padding:0;margin:17px 0 18px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,2.4vw,32px)}
 .data-flow li {position:relative;border-top:1px solid color-mix(in srgb,var(--tone) 50%,var(--line));padding:14px 0 13px;min-width:0}
 .flow-num {display:block;color:var(--tone);font:600 13px/1.3 ui-monospace,monospace}
-.data-flow h3,.subhead,.sim-content h3,.sim-content h4 {margin:0;color:var(--ink)}
-.data-flow h3 {font-size:17px;margin:7px 0 5px}
+.data-flow h5,.subhead,.sim-content h4,.sim-content h5 {margin:0;color:var(--ink)}
+.data-flow h5 {font-size:17px;line-height:1.4;margin:7px 0 5px}
 .data-flow p,.recording-slot p,.sim-content p {margin:0;color:var(--body);font-size:15px;line-height:1.75}
 .recording-slot {min-width:0;padding:12px 0}
 .slot-heading,.slot-kind {display:flex;align-items:center;gap:8px}
 .slot-heading {justify-content:space-between;flex-wrap:wrap;row-gap:6px;margin-bottom:7px}
 .slot-kind .ic {width:17px;height:17px;color:var(--tone)}
-.slot-kind h3,.slot-kind h5 {margin:0;font-size:16px;letter-spacing:-.015em;line-height:1.5}
+.slot-kind h5,.slot-kind strong {margin:0;font-size:16px;letter-spacing:-.015em;line-height:1.5}
 .pending {font-size:12px;line-height:1.5;color:var(--muted);white-space:nowrap}
 .track-actions {margin-top:14px;gap:15px}
 .text-link,.inline-link {color:var(--tone,var(--accent));font-size:14px;font-weight:600;text-underline-offset:.25em}
@@ -326,14 +371,14 @@ a.source:hover {background:var(--soft)}
 .hardware-group-title::after {content:"";height:1px;flex:1;background:var(--line)}
 .feature-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,3.4vw,46px) clamp(30px,5vw,76px);align-items:stretch}
 .hardware-feature {min-width:0;display:flex;flex-direction:column;scroll-margin-top:85px;padding:0}
-.hardware-feature:target h4 {color:var(--tone)}
-.hardware-feature h4 {margin:0;color:var(--ink);font-size:clamp(19px,1.7vw,23px);letter-spacing:-.035em;line-height:1.45}
+.hardware-feature:target h6 {color:var(--tone)}
+.hardware-feature h6 {margin:0;color:var(--ink);font-size:clamp(19px,1.7vw,23px);letter-spacing:-.035em;line-height:1.45}
 .feature-description {margin:6px 0 14px;color:var(--body);font-size:15px;line-height:1.7}
 .recording-pair {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:auto}
 .hardware-feature .recording-slot {align-self:start;padding:0;scroll-margin-top:92px}
 .hardware-feature .slot-heading {align-items:baseline;justify-content:flex-start;gap:3px 8px;margin:0}
 .hardware-feature .slot-kind {gap:5px}
-.hardware-feature .slot-kind h5 {font-size:14px}
+.hardware-feature .slot-kind strong {font-size:14px}
 .hardware-feature .pending {margin:0;line-height:1.6;font-size:12px}
 .clip-frame:has(video) {margin-top:8px}
 .clip-frame video {display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#161b20;border-radius:5px}
@@ -365,8 +410,8 @@ a.source:hover {background:var(--soft)}
 .simulation[open] .sim-toggle .ic {transform:rotate(-90deg)}
 .simulation:not([open]) .open-text,.simulation[open] .closed-text {display:none}
 .sim-content {padding:12px 0}
-.sim-content h3 {font-size:21px;margin-bottom:5px}
-.sim-content h4 {font-size:16px}
+.sim-content h4 {font-size:21px;line-height:1.4;margin-bottom:5px}
+.sim-content h5 {font-size:16px}
 .tour {margin:14px 0 15px;overflow:hidden}
 .tour video {display:block;width:100%;height:auto;aspect-ratio:16/9;max-height:min(490px,70vh);object-fit:contain;background:#161b20}
 .tour figcaption {display:flex;align-items:baseline;gap:5px 10px;flex-wrap:wrap;padding:10px 0;font-size:14px;color:var(--muted)}
@@ -388,33 +433,49 @@ a.source:hover {background:var(--soft)}
   top:0;
   z-index:4;
   margin:0;
-  padding:4px 12px;
-  padding-inline-end:max(64px,calc(env(safe-area-inset-right,0px) + 60px));
+  padding:8px 12px;
   border-bottom:1px solid var(--line);
   background:var(--page);
  }
  .portfolio-toc-label {display:none}
  .portfolio-theme {inset-block-start:max(8px,env(safe-area-inset-top,0px));inset-inline-end:max(12px,env(safe-area-inset-right,0px))}
- .portfolio-toc ul {display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px;border:0}
- .portfolio-toc a {padding:8px 3px;border-radius:6px;text-align:center;font-size:13px}
- .portfolio-toc a[aria-current="location"]::before {
-  top:auto;bottom:3px;left:50%;width:13px;height:2px;transform:translateX(-50%);
+ .portfolio-toc-toggle {
+  display:flex;
+  align-items:center;
+  gap:7px;
+  min-height:40px;
+  padding:0 10px;
+  border:1px solid var(--line);
+  border-radius:10px;
+  background:var(--surface);
+  font-size:15px;
+  font-weight:650;
+ }
+ .portfolio-toc-toggle .ic {width:16px;height:16px;color:var(--accent)}
+ .portfolio-toc-chevron {transform:rotate(90deg)}
+ .portfolio-toc-toggle[aria-expanded="true"] .portfolio-toc-chevron {transform:rotate(-90deg)}
+ .portfolio-toc-toggle[aria-expanded="false"]:not([hidden]) + .portfolio-toc {display:none}
+ .portfolio-toc-toggle:not([hidden]) + .portfolio-toc {
+  position:absolute;
+  inset:calc(100% + 6px) auto auto 12px;
+  width:min(280px,calc(100vw - 24px));
+  max-block-size:calc(100dvh - 76px);
+  padding:7px;
+  border:1px solid var(--line);
+  border-radius:14px;
+  background:var(--surface);
+  box-shadow:var(--shadow),0 14px 38px #15152718;
  }
  .portfolio-layout :is(#hardware,#arm,#vehicle,#catalog,#hardware-group-1) {scroll-margin-top:12px}
-}
-@media(max-width:480px) {
- html {scroll-padding-top:86px}
- .portfolio-toc ul {display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
- .portfolio-toc a {padding:7px 3px}
 }
 @media(max-width:650px){
  .track,.catalog {width:calc(100% - 32px)}
  .research-hero {padding:30px 0 15px}.research-subtitle{font-size:clamp(20px,5.5vw,28px)}
  .hero-abstract,.track-intro {font-size:15px}.hero-actions {margin-top:14px}
  .track {margin:52px auto}
- .section-heading-open h2 {font-size:clamp(28px,7.6vw,40px)}.section-heading-open p {margin-top:14px}
+ .section-heading-open h4 {font-size:clamp(28px,7.6vw,40px)}.section-heading-open p {margin-top:14px}
  .data-flow {gap:14px;margin:10px 0 13px}.data-flow li {padding:10px 0}
- .data-flow h3 {font-size:16px}.data-flow p,.recording-slot p {font-size:14px}
+ .data-flow h5 {font-size:16px}.data-flow p,.recording-slot p {font-size:14px}
  #arm {width:calc(100% - 36px)}
  .feature-grid {grid-template-columns:1fr;gap:28px}
  .hardware-feature {scroll-margin-top:88px}.feature-description {font-size:14px;margin-bottom:11px}
@@ -440,36 +501,62 @@ a.source:hover {background:var(--soft)}
 </style>
 </head>
 <body id="top">
-  <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true"><defs><symbol id="i-grid" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.3"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.3"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.3"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.3"/></symbol><symbol id="i-arm" viewBox="0 0 24 24"><path d="M3 21h14M6 21v-3.5l4.6-5.9M11.7 7.6l4.1-2.1m-4 5.1 5-2.5m1.4.8.4 3.1 2 1.1 1.4-1.9M7.7 17.7l5.3 3"/><circle cx="10.4" cy="9.8" r="2.8"/><circle cx="17.8" cy="6.1" r="2.5"/></symbol><symbol id="i-scan" viewBox="0 0 24 24"><path d="M3 8V4h4m10 0h4v4m0 8v4h-4M7 20H3v-4"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1"/></symbol><symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5m-18 4 9 5 9-5"/></symbol><symbol id="i-cube" viewBox="0 0 24 24"><path d="m12 2.5 8.5 4.8v9.4l-8.5 4.8-8.5-4.8V7.3L12 2.5Zm0 10.1 8.5-5.3m-8.5 5.3L3.5 7.3m8.5 5.3v8.9"/></symbol><symbol id="i-expand" viewBox="0 0 24 24"><path d="M14 4h6v6m-10 10H4v-6m16-10-6 6m-4 4-6 6"/></symbol><symbol id="i-images" viewBox="0 0 24 24"><rect x="6" y="4" width="15" height="14" rx="2"/><path d="M3 8v11a2 2 0 0 0 2 2h12m-11-7 4-4 4 4 2-2 5 5"/><circle cx="15.5" cy="8.2" r="1"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.8 4.8"/></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.7 14A8.9 8.9 0 0 1 10 3.3 9 9 0 1 0 20.7 14Z"/></symbol><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></symbol><symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol><symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2.5H6.5a1 1 0 0 0-1 1v17a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1V7Zm0 0V8h4.5M8.5 12.5h7m-7 4h5"/></symbol><symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></symbol><symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7V5a1 1 0 0 1 1-1h6l2 3h8a1 1 0 0 1 1 1v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/></symbol><symbol id="i-prev" viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></symbol><symbol id="i-next" viewBox="0 0 24 24"><path d="m10 6 6 6-6 6"/></symbol><symbol id="i-vehicle" viewBox="0 0 24 24"><path d="m3 14 1.5-5H15l3.5 5H21v4h-2m-13 0H3v-4h15M8 9l-1 5"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/><path d="M9 18h6"/></symbol><symbol id="i-screen" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></symbol><symbol id="i-camera" viewBox="0 0 24 24"><rect x="2.5" y="6" width="13" height="12" rx="2"/><path d="m15.5 10 5.5-3v10l-5.5-3"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><path d="M7 3.7v16.6L20 12 7 3.7Z"/></symbol></defs></svg>
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true"><defs><symbol id="i-grid" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.3"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.3"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.3"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.3"/></symbol><symbol id="i-arm" viewBox="0 0 24 24"><path d="M3 21h14M6 21v-3.5l4.6-5.9M11.7 7.6l4.1-2.1m-4 5.1 5-2.5m1.4.8.4 3.1 2 1.1 1.4-1.9M7.7 17.7l5.3 3"/><circle cx="10.4" cy="9.8" r="2.8"/><circle cx="17.8" cy="6.1" r="2.5"/></symbol><symbol id="i-scan" viewBox="0 0 24 24"><path d="M3 8V4h4m10 0h4v4m0 8v4h-4M7 20H3v-4"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1"/></symbol><symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5m-18 4 9 5 9-5"/></symbol><symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></symbol><symbol id="i-cube" viewBox="0 0 24 24"><path d="m12 2.5 8.5 4.8v9.4l-8.5 4.8-8.5-4.8V7.3L12 2.5Zm0 10.1 8.5-5.3m-8.5 5.3L3.5 7.3m8.5 5.3v8.9"/></symbol><symbol id="i-expand" viewBox="0 0 24 24"><path d="M14 4h6v6m-10 10H4v-6m16-10-6 6m-4 4-6 6"/></symbol><symbol id="i-images" viewBox="0 0 24 24"><rect x="6" y="4" width="15" height="14" rx="2"/><path d="M3 8v11a2 2 0 0 0 2 2h12m-11-7 4-4 4 4 2-2 5 5"/><circle cx="15.5" cy="8.2" r="1"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.8 4.8"/></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.7 14A8.9 8.9 0 0 1 10 3.3 9 9 0 1 0 20.7 14Z"/></symbol><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></symbol><symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol><symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2.5H6.5a1 1 0 0 0-1 1v17a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1V7Zm0 0V8h4.5M8.5 12.5h7m-7 4h5"/></symbol><symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></symbol><symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7V5a1 1 0 0 1 1-1h6l2 3h8a1 1 0 0 1 1 1v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/></symbol><symbol id="i-prev" viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></symbol><symbol id="i-next" viewBox="0 0 24 24"><path d="m10 6 6 6-6 6"/></symbol><symbol id="i-vehicle" viewBox="0 0 24 24"><path d="m3 14 1.5-5H15l3.5 5H21v4h-2m-13 0H3v-4h15M8 9l-1 5"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/><path d="M9 18h6"/></symbol><symbol id="i-screen" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></symbol><symbol id="i-camera" viewBox="0 0 24 24"><rect x="2.5" y="6" width="13" height="12" rx="2"/><path d="m15.5 10 5.5-3v10l-5.5-3"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><path d="M7 3.7v16.6L20 12 7 3.7Z"/></symbol></defs></svg>
   <a class="skip" href="#main-content">跳到主要内容</a>
   <button class="icon-btn portfolio-theme" type="button" aria-label="切换主题" title="切换主题" id="theme"></button>
   <div class="portfolio-layout">
     <aside class="portfolio-sidebar">
       <p class="portfolio-toc-label">目录</p>
+      <button class="portfolio-toc-toggle" type="button" aria-controls="portfolio-toc" aria-expanded="false" hidden>
+        <svg class="ic" aria-hidden="true"><use href="#i-list"/></svg>
+        目录
+        <svg class="ic portfolio-toc-chevron" aria-hidden="true"><use href="#i-next"/></svg>
+      </button>
       <nav class="portfolio-toc" id="portfolio-toc" aria-label="页面目录">
         <ul>
-          <li><a href="#overview" aria-current="location">概览</a></li>
-          <li><a href="#hardware">实机演示</a></li>
-          <li><a href="#hardware-group-1">功能说明</a></li>
-          <li><a href="#simulator">模拟器</a></li>
-          <li><a href="#vehicle">小车数据</a></li>
-          <li><a href="#catalog">项目索引</a></li>
+          <li>
+            <a class="portfolio-toc-root" href="#overview" aria-current="location">
+              <span class="portfolio-toc-mark"><svg class="ic" aria-hidden="true"><use href="#i-layers"/></svg></span>个人作品集
+            </a>
+            <ul class="portfolio-toc-branches">
+              <li>
+                <a class="portfolio-toc-branch" href="#internships"><svg class="ic" aria-hidden="true"><use href="#i-folder"/></svg>实习经历</a>
+                <ul>
+                  <li>
+                    <a class="portfolio-toc-entry" href="#shanghai-dansheng"><svg class="ic" aria-hidden="true"><use href="#i-file"/></svg>上海旦生实习</a>
+                    <ul class="portfolio-toc-sections">
+                      <li><a href="#hardware">实机演示</a></li>
+                      <li><a href="#hardware-group-1">功能说明</a></li>
+                      <li><a href="#simulator">模拟器</a></li>
+                      <li><a href="#vehicle">小车数据</a></li>
+                      <li><a href="#catalog">项目索引</a></li>
+                    </ul>
+                  </li>
+                </ul>
+              </li>
+              <li><a class="portfolio-toc-branch" href="#project-experience"><svg class="ic" aria-hidden="true"><use href="#i-folder"/></svg>项目经历</a></li>
+            </ul>
+          </li>
         </ul>
       </nav>
     </aside>
     <main id="main-content">
-    <header class="intro research-hero" id="overview" aria-labelledby="page-title">
-      <div class="shell">
-        <p class="eyebrow"><span></span>机器人研发实习<span></span></p>
-        <h1 id="page-title"><span>个人作品集</span></h1>
-        <p class="hero-abstract">NOVA5 机械臂的抓取、清洁与搭建，以及小车采集图像的处理与标注。</p>
-        <a class="scroll-entry" href="#hardware">浏览机械臂实机功能 <span aria-hidden="true">↓</span></a>
-      </div>
-    </header>
-    <section class="shell track" id="arm" data-cat="arm" aria-labelledby="arm-title">
+      <header class="intro research-hero" id="overview" aria-labelledby="page-title">
+        <div class="shell">
+          <p class="eyebrow"><span></span>机器人研发实习<span></span></p>
+          <h1 id="page-title"><span>个人作品集</span></h1>
+          <p class="hero-abstract">NOVA5 机械臂的抓取、清洁与搭建，以及小车采集图像的处理与标注。</p>
+          <a class="scroll-entry" href="#hardware">浏览机械臂实机功能 <span aria-hidden="true">↓</span></a>
+        </div>
+      </header>
+      <section id="internships" aria-labelledby="internship-title">
+        <header class="shell portfolio-chapter"><h2 id="internship-title">实习经历</h2></header>
+        <section id="shanghai-dansheng" aria-labelledby="internship-entry-title">
+          <header class="shell portfolio-chapter portfolio-entry"><h3 id="internship-entry-title">上海旦生实习</h3></header>
+          <section class="shell track" id="arm" data-cat="arm" aria-labelledby="arm-title">
       <div id="hardware" class="hardware-block">
         <header class="section-heading-open" id="hardware-title">
-          <h2 id="arm-title">机械臂实机功能</h2>
+          <h4 id="arm-title">机械臂实机功能</h4>
           <p>观看 NOVA5 分类投放物品、擦拭台面、刷洗坐圈、倒茶，以及按图搭建和逐层叠高积木。</p>
         </header>
         <section id="motion-showcase" aria-label="机械臂功能动态预览">
@@ -501,136 +588,136 @@ a.source:hover {background:var(--soft)}
         </section>
         <p id="hardware-play-status" aria-live="polite"></p>
         <section class="hardware-group" aria-labelledby="hardware-group-1">
-            <h3 class="hardware-group-title" id="hardware-group-1">作业与互动</h3>
+            <h5 class="hardware-group-title" id="hardware-group-1">作业与互动</h5>
             <div class="feature-grid"><article id="arm-sorting" class="hardware-feature" aria-labelledby="arm-sorting-title">
-                <h4 id="arm-sorting-title">视觉分类抓取</h4><p class="feature-description">腕部相机识别桌面物品，机械臂夹起选中的目标，放到该类别预先示教的位置。工作台支持指定类别、按队列抓取，也可以连续运行。</p>
+                <h6 id="arm-sorting-title">视觉分类抓取</h6><p class="feature-description">腕部相机识别桌面物品，机械臂夹起选中的目标，放到该类别预先示教的位置。工作台支持指定类别、按队列抓取，也可以连续运行。</p>
                 <div class="recording-pair"><div class="recording-slot" data-recording="arm-sorting-physical" data-slot="hardware-video" data-media-kind="physical" id="hardware-video">
-                  <div class="slot-heading"><div class="slot-kind"><svg class="ic" aria-hidden="true"><use href="#i-camera"/></svg><h5>实机录像</h5></div><span class="pending">可播放</span></div>
+                  <div class="slot-heading"><div class="slot-kind"><svg class="ic" aria-hidden="true"><use href="#i-camera"/></svg><strong>实机录像</strong></div><span class="pending">可播放</span></div>
                   <div class="clip-frame"><video controls muted playsinline preload="none" width="568" height="320" data-orientation="landscape" aria-label="视觉分类抓取 · 实机录像" data-showcase-source="arm-sorting"></video></div>
                 </div><div class="recording-slot" data-recording="arm-sorting-gui" data-slot="gui" data-media-kind="gui" id="gui">
-                  <div class="slot-heading"><div class="slot-kind"><svg class="ic" aria-hidden="true"><use href="#i-screen"/></svg><h5>GUI 录屏</h5></div><span class="pending">待补录屏</span></div>
+                  <div class="slot-heading"><div class="slot-kind"><svg class="ic" aria-hidden="true"><use href="#i-screen"/></svg><strong>GUI 录屏</strong></div><span class="pending">待补录屏</span></div>
                   <div class="clip-frame"></div>
                 </div></div>
                 <details class="filming-notes"><summary>拍摄说明</summary><dl><dt>实机录像</dt><dd>让取料区和两个分类放置位同时入镜，拍下机械臂把不同物品分别放到对应位置。</dd><dt>GUI 录屏</dt><dd>录下腕部画面中的识别框、选中的类别和对应放置位，再跟随日志看完一次抓放。</dd></dl></details>
                 <div class="capability-list"><span>相关项目</span><button type="button" data-project="grasp" aria-haspopup="dialog">NOVA5 视觉抓取工作台</button></div></article><article id="arm-countertop" class="hardware-feature" aria-labelledby="arm-countertop-title">
-                <h4 id="arm-countertop-title">台面水渍擦拭</h4><p class="feature-description">在泡沫台面模型上识别水渍。程序取水渍与台面的重叠区域，再按毛巾宽度规划往返擦拭路线。</p>
+                <h6 id="arm-countertop-title">台面水渍擦拭</h6><p class="feature-description">在泡沫台面模型上识别水渍。程序取水渍与台面的重叠区域，再按毛巾宽度规划往返擦拭路线。</p>
                 <div class="recording-pair"><div class="recording-slot" data-recording="arm-countertop-physical" data-slot="hardware-video" data-media-kind="physical">
-                  <div class="slot-heading"><div class="slot-kind"><svg class="ic" aria-hidden="true"><use href="#i-camera"/></svg><h5>实机录像</h5></div><span class="pending">可播放</span></div>
+                  <div class="slot-heading"><div class="slot-kind"><svg class="ic" aria-hidden="true"><use href="#i-camera"/></svg><strong>实机录像</strong></div><span class="pending">可播放</span></div>
                   <div class="clip-frame"><video controls muted playsinline preload="none" width="568" height="320" data-orientation="landscape" aria-label="台面水渍擦拭 · 实机录像" data-showcase-source="arm-countertop"></video></div>
                 </div><div class="recording-slot" data-recording="arm-countertop-gui" data-slot="gui" data-media-kind="gui">
-                  <div class="slot-heading"><div class="slot-kind"><svg class="ic" aria-hidden="true"><use href="#i-screen"/></svg><h5>GUI 录屏</h5></div><span class="pending">待补录屏</span></div>
+                  <div class="slot-heading"><div class="slot-kind"><svg class="ic" aria-hidden="true"><use href="#i-screen"/></svg><strong>GUI 录屏</strong></div><span class="pending">待补录屏</span></div>
                   <div class="clip-frame"></div>
                 </div></div>
                 <details class="filming-notes"><summary>拍摄说明</summary><dl><dt>实机录像</dt><dd>从斜上方拍清水渍和毛巾的位置，记录机械臂取毛巾、移到水渍上方并沿路线擦拭。</dd><dt>GUI 录屏</dt><dd>在清洁页同时放大腕部画面和任务状态，展示水渍轮廓、生成的擦拭路线及覆盖进度。</dd></dl></details>
                 <div class="capability-list"><span>相关项目</span><button type="button" data-project="cleaning" aria-haspopup="dialog">NOVA5 台面与坐圈清洁</button></div></article><article id="arm-seat" class="hardware-feature" aria-labelledby="arm-seat-title">
-                <h4 id="arm-seat-title">坐圈刷洗与擦拭</h4><p class="feature-description">根据坐圈模型的外轮廓和实测圈宽确定清洁区域。可用刷子刷洗、用毛巾擦拭，也可以先刷后擦，由机械臂依次取用两件工具。</p>
+                <h6 id="arm-seat-title">坐圈刷洗与擦拭</h6><p class="feature-description">根据坐圈模型的外轮廓和实测圈宽确定清洁区域。可用刷子刷洗、用毛巾擦拭，也可以先刷后擦，由机械臂依次取用两件工具。</p>
                 <div class="recording-pair"><div class="recording-slot" data-recording="arm-seat-physical" data-slot="hardware-video" data-media-kind="physical">
-                  <div class="slot-heading"><div class="slot-kind"><svg class="ic" aria-hidden="true"><use href="#i-camera"/></svg><h5>实机录像</h5></div><span class="pending">可播放</span></div>
+                  <div class="slot-heading"><div class="slot-kind"><svg class="ic" aria-hidden="true"><use href="#i-camera"/></svg><strong>实机录像</strong></div><span class="pending">可播放</span></div>
                   <div class="clip-frame"><video controls muted playsinline preload="none" width="568" height="320" data-orientation="landscape" aria-label="坐圈刷洗与擦拭 · 实机录像" data-showcase-source="arm-seat"></video></div>
                 </div><div class="recording-slot" data-recording="arm-seat-gui" data-slot="gui" data-media-kind="gui">
-                  <div class="slot-heading"><div class="slot-kind"><svg class="ic" aria-hidden="true"><use href="#i-screen"/></svg><h5>GUI 录屏</h5></div><span class="pending">待补录屏</span></div>
+                  <div class="slot-heading"><div class="slot-kind"><svg class="ic" aria-hidden="true"><use href="#i-screen"/></svg><strong>GUI 录屏</strong></div><span class="pending">待补录屏</span></div>
                   <div class="clip-frame"></div>
                 </div></div>
                 <details class="filming-notes"><summary>拍摄说明</summary><dl><dt>实机录像</dt><dd>让坐圈和工具架同时入镜，拍下刷子沿圈面移动、放回刷子，以及换毛巾擦拭的过程。</dd><dt>GUI 录屏</dt><dd>录下「先刷后擦」策略，保留坐圈识别轮廓、工具切换提示和两段路线的覆盖进度。</dd></dl></details>
                 <div class="capability-list"><span>相关项目</span><button type="button" data-project="cleaning" aria-haspopup="dialog">NOVA5 台面与坐圈清洁</button></div></article><article id="arm-pour" class="hardware-feature" aria-labelledby="arm-pour-title">
-                <h4 id="arm-pour-title">沏茶倒水</h4><p class="feature-description">沿安全点、夹取点、抬起点和倒水点四个示教位置运行。机械臂夹起杯子，倾斜停留后回正，把杯子放回原位。</p>
+                <h6 id="arm-pour-title">沏茶倒水</h6><p class="feature-description">沿安全点、夹取点、抬起点和倒水点四个示教位置运行。机械臂夹起杯子，倾斜停留后回正，把杯子放回原位。</p>
                 <div class="recording-pair"><div class="recording-slot" data-recording="arm-pour-physical" data-slot="hardware-video" data-media-kind="physical">
-                  <div class="slot-heading"><div class="slot-kind"><svg class="ic" aria-hidden="true"><use href="#i-camera"/></svg><h5>实机录像</h5></div><span class="pending">可播放</span></div>
+                  <div class="slot-heading"><div class="slot-kind"><svg class="ic" aria-hidden="true"><use href="#i-camera"/></svg><strong>实机录像</strong></div><span class="pending">可播放</span></div>
                   <div class="clip-frame"><video controls muted playsinline preload="none" width="320" height="568" data-orientation="portrait" aria-label="沏茶倒水 · 实机录像" data-showcase-source="arm-pour"></video></div>
                 </div><div class="recording-slot" data-recording="arm-pour-gui" data-slot="gui" data-media-kind="gui">
-                  <div class="slot-heading"><div class="slot-kind"><svg class="ic" aria-hidden="true"><use href="#i-screen"/></svg><h5>GUI 录屏</h5></div><span class="pending">待补录屏</span></div>
+                  <div class="slot-heading"><div class="slot-kind"><svg class="ic" aria-hidden="true"><use href="#i-screen"/></svg><strong>GUI 录屏</strong></div><span class="pending">待补录屏</span></div>
                   <div class="clip-frame"></div>
                 </div></div>
                 <details class="filming-notes"><summary>拍摄说明</summary><dl><dt>实机录像</dt><dd>侧拍取杯与接水容器，连续拍清夹杯、倾倒和放杯，让杯口与水流同时可见。</dd><dt>GUI 录屏</dt><dd>在「沏茶」页展示四个已记录的点位、倒水停留时间和任务状态，保留运行时的腕部视角。</dd></dl></details>
                 <div class="capability-list"><span>相关项目</span><button type="button" data-project="pour" aria-haspopup="dialog">四点示教沏茶</button></div></article><article id="arm-tower" class="hardware-feature" aria-labelledby="arm-tower-title">
-                <h4 id="arm-tower-title">积木叠高</h4><p class="feature-description">通过腕部相机定位散放的方块，或从逐格示教的取料位取块。机械臂围绕同一个底座中心逐层叠放。</p>
+                <h6 id="arm-tower-title">积木叠高</h6><p class="feature-description">通过腕部相机定位散放的方块，或从逐格示教的取料位取块。机械臂围绕同一个底座中心逐层叠放。</p>
                 <div class="recording-pair"><div class="recording-slot" data-recording="arm-tower-physical" data-slot="hardware-video" data-media-kind="physical">
-                  <div class="slot-heading"><div class="slot-kind"><svg class="ic" aria-hidden="true"><use href="#i-camera"/></svg><h5>实机录像</h5></div><span class="pending">可播放</span></div>
+                  <div class="slot-heading"><div class="slot-kind"><svg class="ic" aria-hidden="true"><use href="#i-camera"/></svg><strong>实机录像</strong></div><span class="pending">可播放</span></div>
                   <div class="clip-frame"><video controls muted playsinline preload="none" width="540" height="960" data-orientation="portrait" aria-label="积木叠高 · 实机录像" data-showcase-source="arm-tower"></video></div>
                 </div><div class="recording-slot" data-recording="arm-tower-gui" data-slot="gui" data-media-kind="gui">
-                  <div class="slot-heading"><div class="slot-kind"><svg class="ic" aria-hidden="true"><use href="#i-screen"/></svg><h5>GUI 录屏</h5></div><span class="pending">待补录屏</span></div>
+                  <div class="slot-heading"><div class="slot-kind"><svg class="ic" aria-hidden="true"><use href="#i-screen"/></svg><strong>GUI 录屏</strong></div><span class="pending">待补录屏</span></div>
                   <div class="clip-frame"></div>
                 </div></div>
                 <details class="filming-notes"><summary>拍摄说明</summary><dl><dt>实机录像</dt><dd>固定侧面机位，让散块和底座同时入镜，连续拍下相邻两层的取料和落位。</dd><dt>GUI 录屏</dt><dd>展示使用的取料方式。使用视觉取料时，录下腕部清点画面、选中的方块和层数变化。</dd></dl></details>
                 <div class="capability-list"><span>相关项目</span><button type="button" data-project="stack" aria-haspopup="dialog">叠高挑战与按图搭建</button></div></article><article id="arm-blocks" class="hardware-feature" aria-labelledby="arm-blocks-title">
-                <h4 id="arm-blocks-title">按图搭积木</h4><p class="feature-description">选择预设金字塔或编辑自己的图纸。程序将图纸里的格位换算为放置点，从视觉识别的散块区或等间距料盘中取块，按布局搭建。</p>
+                <h6 id="arm-blocks-title">按图搭积木</h6><p class="feature-description">选择预设金字塔或编辑自己的图纸。程序将图纸里的格位换算为放置点，从视觉识别的散块区或等间距料盘中取块，按布局搭建。</p>
                 <div class="recording-pair"><div class="recording-slot" data-recording="arm-blocks-physical" data-slot="hardware-video" data-media-kind="physical">
-                  <div class="slot-heading"><div class="slot-kind"><svg class="ic" aria-hidden="true"><use href="#i-camera"/></svg><h5>实机录像</h5></div><span class="pending">可播放</span></div>
+                  <div class="slot-heading"><div class="slot-kind"><svg class="ic" aria-hidden="true"><use href="#i-camera"/></svg><strong>实机录像</strong></div><span class="pending">可播放</span></div>
                   <div class="clip-frame"><video controls muted playsinline preload="none" width="216" height="480" data-orientation="portrait" aria-label="按图搭积木 · 实机录像" data-showcase-source="arm-blocks"></video></div>
                 </div><div class="recording-slot" data-recording="arm-blocks-gui" data-slot="gui" data-media-kind="gui">
-                  <div class="slot-heading"><div class="slot-kind"><svg class="ic" aria-hidden="true"><use href="#i-screen"/></svg><h5>GUI 录屏</h5></div><span class="pending">待补录屏</span></div>
+                  <div class="slot-heading"><div class="slot-kind"><svg class="ic" aria-hidden="true"><use href="#i-screen"/></svg><strong>GUI 录屏</strong></div><span class="pending">待补录屏</span></div>
                   <div class="clip-frame"></div>
                 </div></div>
                 <details class="filming-notes"><summary>拍摄说明</summary><dl><dt>实机录像</dt><dd>从正面拍下底层横向排布和上一层的落位，最后让镜头对准与图纸同方向的成品。</dd><dt>GUI 录屏</dt><dd>展示所选图纸、取料布局和当前放置的格号，保留从一层切换到下一层的过程。</dd></dl></details>
                 <div class="capability-list"><span>相关项目</span><button type="button" data-project="stack" aria-haspopup="dialog">叠高挑战与按图搭建</button></div></article><article id="arm-gestures" class="hardware-feature" aria-labelledby="arm-gestures-title">
-                <h4 id="arm-gestures-title">问候与舞蹈</h4><p class="feature-description">「你好」和「再见」调用示教姿势完成点头和摆手。跳舞页可以调整舞姿顺序和循环区间，再让机械臂播放整段动作。</p>
+                <h6 id="arm-gestures-title">问候与舞蹈</h6><p class="feature-description">「你好」和「再见」调用示教姿势完成点头和摆手。跳舞页可以调整舞姿顺序和循环区间，再让机械臂播放整段动作。</p>
                 <div class="recording-pair"><div class="recording-slot" data-recording="arm-gestures-physical" data-slot="hardware-video" data-media-kind="physical">
-                  <div class="slot-heading"><div class="slot-kind"><svg class="ic" aria-hidden="true"><use href="#i-camera"/></svg><h5>实机录像</h5></div><span class="pending">待补录像</span></div>
+                  <div class="slot-heading"><div class="slot-kind"><svg class="ic" aria-hidden="true"><use href="#i-camera"/></svg><strong>实机录像</strong></div><span class="pending">待补录像</span></div>
                   <div class="clip-frame"></div>
                 </div><div class="recording-slot" data-recording="arm-gestures-gui" data-slot="gui" data-media-kind="gui">
-                  <div class="slot-heading"><div class="slot-kind"><svg class="ic" aria-hidden="true"><use href="#i-screen"/></svg><h5>GUI 录屏</h5></div><span class="pending">待补录屏</span></div>
+                  <div class="slot-heading"><div class="slot-kind"><svg class="ic" aria-hidden="true"><use href="#i-screen"/></svg><strong>GUI 录屏</strong></div><span class="pending">待补录屏</span></div>
                   <div class="clip-frame"></div>
                 </div></div>
                 <details class="filming-notes"><summary>拍摄说明</summary><dl><dt>实机录像</dt><dd>把整条机械臂放进画面，拍一段点头或摆手，再录一组能看清节奏变化的连续舞步。</dd><dt>GUI 录屏</dt><dd>展示当前编排、选中的舞姿及循环区间，录下实机执行时模型跟随关节反馈的画面。</dd></dl></details>
                 <div class="capability-list"><span>相关项目</span><button type="button" data-project="gesture" aria-haspopup="dialog">点头、摆手与舞蹈</button></div></article></div></section><section class="hardware-group" aria-labelledby="hardware-group-2">
-            <h3 class="hardware-group-title" id="hardware-group-2">操控、标定与数据</h3>
+            <h5 class="hardware-group-title" id="hardware-group-2">操控、标定与数据</h5>
             <div class="feature-grid"><article id="arm-manual" class="hardware-feature" aria-labelledby="arm-manual-title">
-                <h4 id="arm-manual-title">手动操控与夹爪</h4><p class="feature-description">设备工作台支持关节点动和拖拽示教。手柄可以连续移动或按固定步长调整末端，也能控制夹爪开合。</p>
+                <h6 id="arm-manual-title">手动操控与夹爪</h6><p class="feature-description">设备工作台支持关节点动和拖拽示教。手柄可以连续移动或按固定步长调整末端，也能控制夹爪开合。</p>
                 <div class="recording-pair"><div class="recording-slot" data-recording="arm-manual-physical" data-slot="hardware-video" data-media-kind="physical">
-                  <div class="slot-heading"><div class="slot-kind"><svg class="ic" aria-hidden="true"><use href="#i-camera"/></svg><h5>实机录像</h5></div><span class="pending">待补录像</span></div>
+                  <div class="slot-heading"><div class="slot-kind"><svg class="ic" aria-hidden="true"><use href="#i-camera"/></svg><strong>实机录像</strong></div><span class="pending">待补录像</span></div>
                   <div class="clip-frame"></div>
                 </div><div class="recording-slot" data-recording="arm-manual-gui" data-slot="gui" data-media-kind="gui">
-                  <div class="slot-heading"><div class="slot-kind"><svg class="ic" aria-hidden="true"><use href="#i-screen"/></svg><h5>GUI 录屏</h5></div><span class="pending">待补录屏</span></div>
+                  <div class="slot-heading"><div class="slot-kind"><svg class="ic" aria-hidden="true"><use href="#i-screen"/></svg><strong>GUI 录屏</strong></div><span class="pending">待补录屏</span></div>
                   <div class="clip-frame"></div>
                 </div></div>
                 <details class="filming-notes"><summary>拍摄说明</summary><dl><dt>实机录像</dt><dd>同时拍到手柄和末端，让观众看清一次短距离点动、一次姿态调整和夹爪开合。</dd><dt>GUI 录屏</dt><dd>录下手柄控制模式、步长，以及操作前后变化的关节角和末端位姿。</dd></dl></details>
                 <div class="capability-list"><span>相关项目</span><button type="button" data-project="manual" aria-haspopup="dialog">手柄、拖拽与工位调试</button></div></article><article id="arm-calibration" class="hardware-feature" aria-labelledby="arm-calibration-title">
-                <h4 id="arm-calibration-title">相机、手眼与 TCP 标定</h4><p class="feature-description">相机内参由棋盘格图像求得。手眼标定将腕部图像与法兰位姿配对，计算相机相对法兰的位置和方向。独立的 TCP 工具通过多姿态对点确定夹爪的工具中心。</p>
+                <h6 id="arm-calibration-title">相机、手眼与 TCP 标定</h6><p class="feature-description">相机内参由棋盘格图像求得。手眼标定将腕部图像与法兰位姿配对，计算相机相对法兰的位置和方向。独立的 TCP 工具通过多姿态对点确定夹爪的工具中心。</p>
                 <div class="recording-pair"><div class="recording-slot" data-recording="arm-calibration-physical" data-slot="hardware-video" data-media-kind="physical">
-                  <div class="slot-heading"><div class="slot-kind"><svg class="ic" aria-hidden="true"><use href="#i-camera"/></svg><h5>实机录像</h5></div><span class="pending">待补录像</span></div>
+                  <div class="slot-heading"><div class="slot-kind"><svg class="ic" aria-hidden="true"><use href="#i-camera"/></svg><strong>实机录像</strong></div><span class="pending">待补录像</span></div>
                   <div class="clip-frame"></div>
                 </div><div class="recording-slot" data-recording="arm-calibration-gui" data-slot="gui" data-media-kind="gui">
-                  <div class="slot-heading"><div class="slot-kind"><svg class="ic" aria-hidden="true"><use href="#i-screen"/></svg><h5>GUI 录屏</h5></div><span class="pending">待补录屏</span></div>
+                  <div class="slot-heading"><div class="slot-kind"><svg class="ic" aria-hidden="true"><use href="#i-screen"/></svg><strong>GUI 录屏</strong></div><span class="pending">待补录屏</span></div>
                   <div class="clip-frame"></div>
                 </div></div>
                 <details class="filming-notes"><summary>拍摄说明</summary><dl><dt>实机录像</dt><dd>标定板固定后拍下机械臂换姿采样。另拍一小段夹爪从不同角度对准同一参考点的过程。</dd><dt>GUI 录屏</dt><dd>分别录下角点检测、图像与位姿配对样本，以及 TCP 对点采集和求解结果。</dd></dl></details>
                 <div class="capability-list"><span>相关项目</span><button type="button" data-project="calibration" aria-haspopup="dialog">相机与手眼标定</button><button type="button" data-project="tcp" aria-haspopup="dialog">工具中心点 TCP 标定</button></div></article><article id="arm-capture" class="hardware-feature" aria-labelledby="arm-capture-title">
-                <h4 id="arm-capture-title">双相机示教采集</h4><p class="feature-description">同步记录腕部、桌面两路图像，以及机械臂关节和夹爪指令。录制结束后可对齐回看、裁剪片段，并导出 LeRobot 数据集。</p>
+                <h6 id="arm-capture-title">双相机示教采集</h6><p class="feature-description">同步记录腕部、桌面两路图像，以及机械臂关节和夹爪指令。录制结束后可对齐回看、裁剪片段，并导出 LeRobot 数据集。</p>
                 <div class="recording-pair"><div class="recording-slot" data-recording="arm-capture-physical" data-slot="hardware-video" data-media-kind="physical">
-                  <div class="slot-heading"><div class="slot-kind"><svg class="ic" aria-hidden="true"><use href="#i-camera"/></svg><h5>实机录像</h5></div><span class="pending">待补录像</span></div>
+                  <div class="slot-heading"><div class="slot-kind"><svg class="ic" aria-hidden="true"><use href="#i-camera"/></svg><strong>实机录像</strong></div><span class="pending">待补录像</span></div>
                   <div class="clip-frame"></div>
                 </div><div class="recording-slot" data-recording="arm-capture-gui" data-slot="gui" data-media-kind="gui">
-                  <div class="slot-heading"><div class="slot-kind"><svg class="ic" aria-hidden="true"><use href="#i-screen"/></svg><h5>GUI 录屏</h5></div><span class="pending">待补录屏</span></div>
+                  <div class="slot-heading"><div class="slot-kind"><svg class="ic" aria-hidden="true"><use href="#i-screen"/></svg><strong>GUI 录屏</strong></div><span class="pending">待补录屏</span></div>
                   <div class="clip-frame"></div>
                 </div></div>
                 <details class="filming-notes"><summary>拍摄说明</summary><dl><dt>实机录像</dt><dd>拍下操作者用手柄完成一段动作，让观众能对照桌面相机和腕部相机各自看到的内容。</dd><dt>GUI 录屏</dt><dd>从开始录制切到双画面同步回看，标记一处裁剪边界，最后展示选中片段的导出结果。</dd></dl></details>
                 <div class="capability-list"><span>相关项目</span><button type="button" data-project="demo" aria-haspopup="dialog">双相机示教采集</button></div></article><article id="arm-multiview" class="hardware-feature" aria-labelledby="arm-multiview-title">
-                <h4 id="arm-multiview-title">多视角训练采图</h4><p class="feature-description">先示教并保存多个拍摄位置，再让机械臂按顺序移动，以腕部相机从不同视角采集同一现场的训练图像。</p>
+                <h6 id="arm-multiview-title">多视角训练采图</h6><p class="feature-description">先示教并保存多个拍摄位置，再让机械臂按顺序移动，以腕部相机从不同视角采集同一现场的训练图像。</p>
                 <div class="recording-pair"><div class="recording-slot" data-recording="arm-multiview-physical" data-slot="hardware-video" data-media-kind="physical">
-                  <div class="slot-heading"><div class="slot-kind"><svg class="ic" aria-hidden="true"><use href="#i-camera"/></svg><h5>实机录像</h5></div><span class="pending">待补录像</span></div>
+                  <div class="slot-heading"><div class="slot-kind"><svg class="ic" aria-hidden="true"><use href="#i-camera"/></svg><strong>实机录像</strong></div><span class="pending">待补录像</span></div>
                   <div class="clip-frame"></div>
                 </div><div class="recording-slot" data-recording="arm-multiview-gui" data-slot="gui" data-media-kind="gui">
-                  <div class="slot-heading"><div class="slot-kind"><svg class="ic" aria-hidden="true"><use href="#i-screen"/></svg><h5>GUI 录屏</h5></div><span class="pending">待补录屏</span></div>
+                  <div class="slot-heading"><div class="slot-kind"><svg class="ic" aria-hidden="true"><use href="#i-screen"/></svg><strong>GUI 录屏</strong></div><span class="pending">待补录屏</span></div>
                   <div class="clip-frame"></div>
                 </div></div>
                 <details class="filming-notes"><summary>拍摄说明</summary><dl><dt>实机录像</dt><dd>让目标物保持不动，拍下腕部相机从一个已记录视角移动到另一个视角。</dd><dt>GUI 录屏</dt><dd>展示采集点列表、自动采集进度，以及两个不同视角保存下来的图像。</dd></dl></details>
                 <div class="capability-list"><span>相关项目</span><button type="button" data-project="multiview" aria-haspopup="dialog">实机多视角训练采图</button></div></article><article id="arm-act" class="hardware-feature" aria-labelledby="arm-act-title">
-                <h4 id="arm-act-title">ACT 清洁策略推理</h4><p class="feature-description">实机推理入口读取腕部和桌面图像、关节与夹爪反馈，由 ACT 预测一段动作。程序执行其中一小段，再取新的现场观测继续预测。</p>
+                <h6 id="arm-act-title">ACT 清洁策略推理</h6><p class="feature-description">实机推理入口读取腕部和桌面图像、关节与夹爪反馈，由 ACT 预测一段动作。程序执行其中一小段，再取新的现场观测继续预测。</p>
                 <div class="recording-pair"><div class="recording-slot" data-recording="arm-act-physical" data-slot="hardware-video" data-media-kind="physical">
-                  <div class="slot-heading"><div class="slot-kind"><svg class="ic" aria-hidden="true"><use href="#i-camera"/></svg><h5>实机录像</h5></div><span class="pending">待补录像</span></div>
+                  <div class="slot-heading"><div class="slot-kind"><svg class="ic" aria-hidden="true"><use href="#i-camera"/></svg><strong>实机录像</strong></div><span class="pending">待补录像</span></div>
                   <div class="clip-frame"></div>
                 </div><div class="recording-slot" data-recording="arm-act-gui" data-slot="gui" data-media-kind="gui">
-                  <div class="slot-heading"><div class="slot-kind"><svg class="ic" aria-hidden="true"><use href="#i-screen"/></svg><h5>GUI 录屏</h5></div><span class="pending">待补录屏</span></div>
+                  <div class="slot-heading"><div class="slot-kind"><svg class="ic" aria-hidden="true"><use href="#i-screen"/></svg><strong>GUI 录屏</strong></div><span class="pending">待补录屏</span></div>
                   <div class="clip-frame"></div>
                 </div></div>
                 <details class="filming-notes"><summary>拍摄说明</summary><dl><dt>实机录像</dt><dd>拍摄一段由策略驱动的机械臂动作，让工具、工作面和夹爪同时可见。</dd><dt>GUI 录屏</dt><dd>在「ACT 推理」页录下双相机输入和「真机执行」状态，让预测更新与同一时刻的机械臂动作对应。</dd></dl></details>
                 <div class="capability-list"><span>相关项目</span><button type="button" data-project="act" aria-haspopup="dialog">ACT 清洁策略推理</button></div></article><article id="arm-voice" class="hardware-feature" aria-labelledby="arm-voice-title">
-                <h4 id="arm-voice-title">语音任务控制</h4><p class="feature-description">工作台把口头请求对应到已有任务，在取得操作许可并通过设备检查后启动。运行中可以查询状态或发出停止指令。</p>
+                <h6 id="arm-voice-title">语音任务控制</h6><p class="feature-description">工作台把口头请求对应到已有任务，在取得操作许可并通过设备检查后启动。运行中可以查询状态或发出停止指令。</p>
                 <div class="recording-pair"><div class="recording-slot" data-recording="arm-voice-physical" data-slot="hardware-video" data-media-kind="physical">
-                  <div class="slot-heading"><div class="slot-kind"><svg class="ic" aria-hidden="true"><use href="#i-camera"/></svg><h5>实机录像</h5></div><span class="pending">待补录像</span></div>
+                  <div class="slot-heading"><div class="slot-kind"><svg class="ic" aria-hidden="true"><use href="#i-camera"/></svg><strong>实机录像</strong></div><span class="pending">待补录像</span></div>
                   <div class="clip-frame"></div>
                 </div><div class="recording-slot" data-recording="arm-voice-gui" data-slot="gui" data-media-kind="gui">
-                  <div class="slot-heading"><div class="slot-kind"><svg class="ic" aria-hidden="true"><use href="#i-screen"/></svg><h5>GUI 录屏</h5></div><span class="pending">待补录屏</span></div>
+                  <div class="slot-heading"><div class="slot-kind"><svg class="ic" aria-hidden="true"><use href="#i-screen"/></svg><strong>GUI 录屏</strong></div><span class="pending">待补录屏</span></div>
                   <div class="clip-frame"></div>
                 </div></div>
                 <details class="filming-notes"><summary>拍摄说明</summary><dl><dt>实机录像</dt><dd>保留现场声音，录下「小诺，和大家说你好」与机械臂点头的完整过程。</dd><dt>GUI 录屏</dt><dd>同步录下语音转写、识别出的任务、执行状态和播报，让一句指令的处理过程可见。</dd></dl></details>
@@ -640,7 +727,7 @@ a.source:hover {background:var(--soft)}
         <summary><span class="sim-summary"><svg class="ic" aria-hidden="true"><use href="#i-cube"/></svg><span><strong>模拟器</strong><small>Isaac Sim 整机与工位仿真</small></span></span><span class="sim-toggle"><span class="closed-text">展开演示</span><span class="open-text">收起演示</span><svg class="ic" aria-hidden="true"><use href="#i-next"/></svg></span></summary>
         <div class="sim-content">
           <section id="gallery" aria-labelledby="sim-demo-title">
-            <h3 id="sim-demo-title">模拟器场景演示</h3>
+            <h4 id="sim-demo-title">模拟器场景演示</h4>
             <p>R680 底盘搭载 NOVA5 机械臂，在清洁、分拣和沏茶三个虚拟工位之间移动。</p>
             <figure class="tour">
               <video id="scene-tour" controls playsinline preload="none" aria-label="24 秒仿真截图导览，无声短片" aria-describedby="tour-caption" width="960" height="540">
@@ -649,9 +736,9 @@ a.source:hover {background:var(--soft)}
               <figcaption id="tour-caption"><strong>仿真截图导览</strong><span>24 秒 · 六张仿真截图剪辑 · 无声</span></figcaption>
             </figure>
           </section>
-          <div class="sim-example" id="method"><h4>视觉分拣流程</h4><p>腕部相机定位物品，机械臂夹起后核对类别，物品在对应框内落稳后更新进度。</p></div>
-          <div id="results" class="sim-example"><h4>分拣终态</h4><p>示例画面中，纸团、薯片袋、快递纸箱、牛奶盒和瓶子分别落在五个分类框内。<button type="button" class="inline-link" data-open-photo="1">放大终态图</button></p></div>
-          <div class="demo-list-heading"><h4>工位图集</h4><button id="gallery-open" class="gallery-link" type="button">浏览全部 <span id="gallery-count"></span> 张<svg class="ic" aria-hidden="true"><use href="#i-expand"/></svg></button></div>
+          <div class="sim-example" id="method"><h5>视觉分拣流程</h5><p>腕部相机定位物品，机械臂夹起后核对类别，物品在对应框内落稳后更新进度。</p></div>
+          <div id="results" class="sim-example"><h5>分拣终态</h5><p>示例画面中，纸团、薯片袋、快递纸箱、牛奶盒和瓶子分别落在五个分类框内。<button type="button" class="inline-link" data-open-photo="1">放大终态图</button></p></div>
+          <div class="demo-list-heading"><h5>工位图集</h5><button id="gallery-open" class="gallery-link" type="button">浏览全部 <span id="gallery-count"></span> 张<svg class="ic" aria-hidden="true"><use href="#i-expand"/></svg></button></div>
           <div class="gallery-strip demo-strip" id="gallery-strip"></div>
         </div>
       </details>
@@ -659,36 +746,41 @@ a.source:hover {background:var(--soft)}
     </section>
     <section class="shell track" id="vehicle" data-cat="vehicle" aria-labelledby="vehicle-title">
       <header class="section-heading-open">
-        <h2 id="vehicle-title">小车辅助标注与数据处理</h2>
+        <h4 id="vehicle-title">小车辅助标注与数据处理</h4>
         <p>从小车摄像头抽取地面画面，筛出清晰样本，给固体污渍和液体湿痕生成候选框，再由人工检查。</p>
       </header>
       <ol class="data-flow" aria-label="小车图像处理流程">
-        <li><span class="flow-num">01</span><h3>定时抽帧</h3><p>按设定间隔采集摄像头画面，得到原始图像。</p></li>
-        <li><span class="flow-num">02</span><h3>质检与去重</h3><p>过滤黑屏、过曝、模糊等异常帧，用感知哈希去除相邻近似图。</p></li>
-        <li><span class="flow-num">03</span><h3>模型预标注</h3><p>用 Qwen-VL 或 YOLO 框选污渍，生成带类别的矩形框。</p></li>
-        <li><span class="flow-num">04</span><h3>人工复核</h3><p>在 Labelme 调整边界、补标漏检、删除误框，保存标注 JSON。</p></li>
+        <li><span class="flow-num">01</span><h5>定时抽帧</h5><p>按设定间隔采集摄像头画面，得到原始图像。</p></li>
+        <li><span class="flow-num">02</span><h5>质检与去重</h5><p>过滤黑屏、过曝、模糊等异常帧，用感知哈希去除相邻近似图。</p></li>
+        <li><span class="flow-num">03</span><h5>模型预标注</h5><p>用 Qwen-VL 或 YOLO 框选污渍，生成带类别的矩形框。</p></li>
+        <li><span class="flow-num">04</span><h5>人工复核</h5><p>在 Labelme 调整边界、补标漏检、删除误框，保存标注 JSON。</p></li>
       </ol>
       <article class="recording-slot vehicle-slot" data-recording="vehicle-annotation" aria-labelledby="vehicle-recording-title">
-        <div class="slot-heading"><div class="slot-kind"><svg class="ic" aria-hidden="true"><use href="#i-screen"/></svg><h3 id="vehicle-recording-title">小车标注流程录屏</h3></div><span class="pending">待补录屏</span></div>
+        <div class="slot-heading"><div class="slot-kind"><svg class="ic" aria-hidden="true"><use href="#i-screen"/></svg><h5 id="vehicle-recording-title">小车标注流程录屏</h5></div><span class="pending">待补录屏</span></div>
         <p>建议选同一张地面图，依次展示原始画面、模型预标注和人工修正后的标注。最后放大一处修正过的框，展示保存后的类别和边界。</p>
       </article>
       <div class="track-actions"><button type="button" class="chapter-link" data-project="stain">查看辅助标注项目</button><a class="text-link" href="#catalog" data-filter-group="vehicle">浏览小车全部条目</a></div>
     </section>
-    <section class="shell catalog" id="catalog" aria-labelledby="catalog-title">
-      <div class="catalog-head">
-        <div class="section-heading"><h2 id="catalog-title">项目索引</h2><span class="section-sub" id="catalog-count"></span></div>
-        <div class="search-wrap">
-          <svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>
-          <input id="search" type="search" placeholder="搜索项目、技术或标签" aria-label="搜索项目、技术或标签" autocomplete="off" spellcheck="false">
-          <kbd id="search-key" aria-hidden="true">/</kbd>
-          <button id="clear-search" class="small-icon" type="button" aria-label="清空搜索" hidden><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button>
-        </div>
-      </div>
-      <div class="filters" id="filters" role="group" aria-label="按项目方向筛选"></div>
-      <p id="result-status" class="sr" aria-live="polite"></p>
-      <div class="grid" id="projects"></div>
-      <div class="no-results" id="no-results" hidden><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg><h3>没有找到匹配的项目</h3><button class="action" id="reset" type="button">查看全部项目</button></div>
-    </section>
+          <section class="shell catalog" id="catalog" aria-labelledby="catalog-title">
+            <div class="catalog-head">
+              <div class="section-heading"><h4 id="catalog-title">项目索引</h4><span class="section-sub" id="catalog-count"></span></div>
+              <div class="search-wrap">
+                <svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>
+                <input id="search" type="search" placeholder="搜索项目、技术或标签" aria-label="搜索项目、技术或标签" autocomplete="off" spellcheck="false">
+                <kbd id="search-key" aria-hidden="true">/</kbd>
+                <button id="clear-search" class="small-icon" type="button" aria-label="清空搜索" hidden><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button>
+              </div>
+            </div>
+            <div class="filters" id="filters" role="group" aria-label="按项目方向筛选"></div>
+            <p id="result-status" class="sr" aria-live="polite"></p>
+            <div class="grid" id="projects"></div>
+            <div class="no-results" id="no-results" hidden><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg><p>没有找到匹配的项目</p><button class="action" id="reset" type="button">查看全部项目</button></div>
+          </section>
+        </section>
+      </section>
+      <section class="shell portfolio-chapter portfolio-projects" id="project-experience" aria-labelledby="project-experience-title">
+        <h2 id="project-experience-title">项目经历</h2>
+      </section>
     </main>
   </div>
   <footer class="shell footer"><a href="#top">回到顶部</a></footer>
@@ -1278,13 +1370,12 @@ function bindPortfolioToc(nav) {
   function update() {
     scheduled = false;
     const root = document.documentElement;
-    const readingLine = Math.min(window.innerHeight * 0.24, 180);
     const padding = parseFloat(getComputedStyle(root).scrollPaddingTop) || 0;
     let next = entries[0];
     if (window.scrollY > 1) {
       for (const entry of entries) {
         const margin = parseFloat(getComputedStyle(entry.section).scrollMarginTop) || 0;
-        if (entry.section.getBoundingClientRect().top > Math.max(readingLine, padding + margin + 2)) break;
+        if (entry.section.getBoundingClientRect().top > padding + margin + 8) break;
         next = entry;
       }
       if (Math.ceil(window.scrollY + window.innerHeight) >= root.scrollHeight) {
@@ -1311,8 +1402,34 @@ function bindPortfolioToc(nav) {
   document.addEventListener('toggle', schedule, true);
   update();
 }
+
+function bindTocToggle(nav, button) {
+  const expanded = () => button.getAttribute('aria-expanded') === 'true';
+  const setExpanded = open => button.setAttribute('aria-expanded', String(open));
+  button.hidden = false;
+  button.addEventListener('click', () => setExpanded(!expanded()));
+  nav.addEventListener('click', event => {
+    if (event.target.closest('a') && !event.defaultPrevented && event.button === 0 &&
+        !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
+      setExpanded(false);
+    }
+  });
+  document.addEventListener('click', event => {
+    if (expanded() && !nav.contains(event.target) && !button.contains(event.target)) setExpanded(false);
+  });
+  button.parentElement.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && expanded() && button.getClientRects().length) {
+      setExpanded(false);
+      button.focus();
+    }
+  });
+}
+
 const portfolioToc = document.querySelector('nav#portfolio-toc');
-if (portfolioToc) bindPortfolioToc(portfolioToc);
+if (portfolioToc) {
+  bindPortfolioToc(portfolioToc);
+  bindTocToggle(portfolioToc, document.querySelector('.portfolio-toc-toggle'));
+}
 
 byId('gallery-count').textContent = photos.length;
 byId('gallery-strip').addEventListener('click', event => {
