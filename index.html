@@ -300,16 +300,19 @@ html {scroll-snap-type:y mandatory;scroll-padding-top:var(--portfolio-page-top)}
  padding-block-start:clamp(16px,2vw,26px);
 }
 .portfolio-chapter h2 {font-size:clamp(22px,2vw,27px)}
-.internship-heading {display:flex;align-items:center;gap:10px}
-.internship-heading h2 {color:var(--body);font-size:clamp(14px,1.2vw,17px);font-weight:650;letter-spacing:.08em}
+.internship-heading h2 {
+ font-size:clamp(27px,4vw,50px);
+ font-weight:760;
+ line-height:1.2;
+ letter-spacing:-.04em;
+ text-wrap:balance;
+}
+.internship-heading h2 span {display:inline-block;max-inline-size:100%}
 .chapter-index {
- padding-inline-end:10px;
- border-inline-end:1px solid var(--line);
+ margin:0 0 8px;
  color:var(--accent);
  font:650 14px/1.4 ui-monospace,monospace;
 }
-.portfolio-entry {border:0;padding-block-start:8px}
-.portfolio-entry h3 {margin:0;font-size:clamp(27px,4vw,50px);font-weight:760;line-height:1.2;letter-spacing:-.04em;text-wrap:balance}
 .portfolio-layout .portfolio-module {
  block-size:calc(100dvh - var(--portfolio-page-top));
  margin-block:0;
@@ -627,13 +630,12 @@ html {scroll-snap-type:y mandatory;scroll-padding-top:var(--portfolio-page-top)}
         <section aria-labelledby="internship-entry-title">
           <section class="shell track" id="arm" data-cat="arm" aria-labelledby="arm-title">
       <div data-hardware-content>
-        <div class="portfolio-module hardware-demo" role="region" aria-labelledby="internship-title internship-entry-title" data-reveal-module tabindex="0">
+        <div class="portfolio-module hardware-demo" role="region" aria-labelledby="internship-title" data-reveal-module tabindex="0">
           <header class="shell portfolio-chapter internship-heading" id="internships">
-            <span class="chapter-index">01</span>
-            <h2 id="internship-title">实习经历</h2>
-          </header>
-          <header class="shell portfolio-chapter portfolio-entry" id="shanghai-dansheng">
-            <h3 id="internship-entry-title">上海旦生进化有限公司</h3>
+            <p class="chapter-index">01</p>
+            <div id="shanghai-dansheng">
+              <h2 id="internship-title">实习经历 - <span id="internship-entry-title">上海旦生进化有限公司</span></h2>
+            </div>
           </header>
           <div id="hardware" class="hardware-block">
             <header class="section-heading-open" id="hardware-title">
