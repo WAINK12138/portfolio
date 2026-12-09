@@ -477,6 +477,59 @@ html {scroll-snap-type:y mandatory;scroll-padding-top:var(--portfolio-page-top)}
   align-content:center;
  }
 }
+.portfolio-layout .sorting-module {
+ display:grid;
+ align-content:safe center;
+ gap:clamp(18px,3dvh,34px);
+}
+.sorting-module .section-heading-open {margin:0 auto}
+.sorting-detail-grid {
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr)) minmax(215px,.8fr);
+ align-items:start;
+ gap:clamp(14px,1.8vw,24px);
+}
+.sorting-clip {min-width:0;margin:0}
+.sorting-clip figcaption,.sorting-explanation h5 {
+ margin:0 0 8px;
+ font-size:clamp(14px,1.25vw,18px);
+ font-weight:700;
+ line-height:1.4;
+}
+.sorting-clip video {
+ display:block;
+ width:100%;
+ height:auto;
+ aspect-ratio:16/9;
+ object-fit:contain;
+ border-radius:8px;
+ background:#161b20;
+}
+.sorting-explanation {
+ min-width:0;
+ padding-inline-start:clamp(10px,1.5vw,20px);
+ border-inline-start:1px solid var(--line);
+}
+.sorting-explanation p {margin:0;color:var(--body);font-size:clamp(14px,1.2vw,16px);line-height:1.7}
+.sorting-explanation p+p {margin-block-start:9px}
+@media (max-width:960px) {
+ .sorting-detail-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+ .sorting-explanation {
+  grid-column:1 / -1;
+  padding:10px 0 0;
+  border-inline-start:0;
+  border-block-start:1px solid var(--line);
+ }
+}
+@media (max-width:600px) {
+ .portfolio-layout .sorting-module {gap:14px}
+ .sorting-detail-grid {grid-template-columns:minmax(0,1fr);gap:12px}
+ .sorting-clip video {max-block-size:min(22dvh,195px)}
+ .sorting-explanation p {line-height:1.55}
+}
+@media (max-width:600px) and (max-height:730px) {
+ .sorting-clip video {max-block-size:20dvh}
+}
 :root {--reveal-duration:1s;--reveal-gap:240ms}
 @media screen and (prefers-reduced-motion:no-preference) {
  .has-portfolio-reveal :is(.research-hero,[data-reveal-module]):not(.is-revealed,:focus-visible,:has(:focus-visible)) {opacity:0}
@@ -484,6 +537,12 @@ html {scroll-snap-type:y mandatory;scroll-padding-top:var(--portfolio-page-top)}
   animation:portfolio-fade-in var(--reveal-duration) ease-out backwards;
  }
  [data-reveal-module].is-revealed {animation:portfolio-page-fade-in var(--reveal-duration) ease-out backwards}
+ .sorting-module.is-revealed {animation:none}
+ .sorting-module.is-revealed .sorting-detail-grid > * {
+  animation:portfolio-page-fade-in var(--reveal-duration) ease-out backwards;
+ }
+ .sorting-module.is-revealed .sorting-detail-grid > :nth-child(2) {animation-delay:220ms}
+ .sorting-module.is-revealed .sorting-detail-grid > :nth-child(3) {animation-delay:440ms}
  .research-hero.is-revealed > .shell {animation-duration:1.2s}
  .portfolio-sidebar {animation-delay:var(--reveal-gap)}
  .portfolio-sidebar:focus-within {animation-delay:0s}
@@ -651,6 +710,7 @@ html {scroll-snap-type:y mandatory;scroll-padding-top:var(--portfolio-page-top)}
                     <a class="portfolio-toc-entry" href="#shanghai-dansheng"><svg class="ic" aria-hidden="true"><use href="#i-file"/></svg>上海旦生实习</a>
                     <ul class="portfolio-toc-sections">
                       <li><a href="#hardware">实机演示</a></li>
+                      <li><a href="#arm-sorting">分类抓取详情</a></li>
                       <li><a href="#hardware-group-1">功能说明</a></li>
                       <li><a href="#simulator">模拟器</a></li>
                       <li><a href="#vehicle">小车数据</a></li>
@@ -719,19 +779,29 @@ html {scroll-snap-type:y mandatory;scroll-padding-top:var(--portfolio-page-top)}
             <p id="hardware-play-status" aria-live="polite"></p>
           </div>
         </div>
+        <section class="portfolio-module sorting-module" id="arm-sorting" aria-labelledby="arm-sorting-title" data-reveal-module tabindex="0">
+          <header class="section-heading-open">
+            <h4 id="arm-sorting-title">分类抓取</h4>
+          </header>
+          <div class="sorting-detail-grid">
+            <figure class="sorting-clip" id="hardware-video" data-media-group>
+              <figcaption>实机演示</figcaption>
+              <video controls muted loop playsinline preload="none" width="568" height="320" aria-label="分类抓取实机演示" data-showcase-source="arm-sorting"></video>
+            </figure>
+            <figure class="sorting-clip" id="gui" data-media-group>
+              <figcaption>电脑端 GUI 录屏</figcaption>
+              <video controls muted loop playsinline preload="none" aria-label="电脑端分类抓取 GUI 录屏" src="media/hardware/arm-sorting-gui.mp4?v=4af76d82fb57" poster="media/hardware/arm-sorting-gui.jpg?v=2e8533d52d72"></video>
+            </figure>
+            <div class="sorting-explanation">
+              <h5>功能与实现</h5>
+              <p>NOVA5 用腕部相机识别桌面物品。操作者可在工作台选择类别、预览抓取目标与顺序，再启动任务。</p>
+              <p>程序结合相机内参、手眼标定和机械臂位姿，把识别结果换算到机械臂坐标系。使用分割模型时，还可依据物体轮廓修正抓取点和夹爪朝向。机械臂抓起物品后，按类别放到预先示教的放置点。</p>
+            </div>
+          </div>
+        </section>
         <section class="hardware-group portfolio-module" aria-labelledby="hardware-group-1" data-reveal-module tabindex="0">
             <h5 class="hardware-group-title" id="hardware-group-1">作业与互动</h5>
-            <div class="feature-grid"><article id="arm-sorting" class="hardware-feature" aria-labelledby="arm-sorting-title" data-media-group>
-                <h6 id="arm-sorting-title">视觉分类抓取</h6><p class="feature-description">腕部相机识别桌面物品，机械臂夹起选中的目标，放到该类别预先示教的位置。工作台支持指定类别、按队列抓取，也可以连续运行。</p>
-                <div class="recording-pair"><div class="recording-slot" data-recording="arm-sorting-physical" data-slot="hardware-video" data-media-kind="physical" id="hardware-video">
-                  <div class="slot-heading"><div class="slot-kind"><svg class="ic" aria-hidden="true"><use href="#i-camera"/></svg><strong>实机录像</strong></div><span class="pending">可播放</span></div>
-                  <div class="clip-frame"><video controls muted playsinline preload="none" width="568" height="320" data-orientation="landscape" aria-label="视觉分类抓取 · 实机录像" data-showcase-source="arm-sorting"></video></div>
-                </div><div class="recording-slot" data-recording="arm-sorting-gui" data-slot="gui" data-media-kind="gui" id="gui">
-                  <div class="slot-heading"><div class="slot-kind"><svg class="ic" aria-hidden="true"><use href="#i-screen"/></svg><strong>GUI 录屏</strong></div><span class="pending">待补录屏</span></div>
-                  <div class="clip-frame"></div>
-                </div></div>
-                <details class="filming-notes"><summary>拍摄说明</summary><dl><dt>实机录像</dt><dd>让取料区和两个分类放置位同时入镜，拍下机械臂把不同物品分别放到对应位置。</dd><dt>GUI 录屏</dt><dd>录下腕部画面中的识别框、选中的类别和对应放置位，再跟随日志看完一次抓放。</dd></dl></details>
-                <div class="capability-list"><span>相关项目</span><button type="button" data-project="grasp" aria-haspopup="dialog">NOVA5 视觉抓取工作台</button></div></article><article id="arm-countertop" class="hardware-feature" aria-labelledby="arm-countertop-title" data-media-group>
+            <div class="feature-grid"><article id="arm-countertop" class="hardware-feature" aria-labelledby="arm-countertop-title" data-media-group>
                 <h6 id="arm-countertop-title">台面水渍擦拭</h6><p class="feature-description">在泡沫台面模型上识别水渍。程序取水渍与台面的重叠区域，再按毛巾宽度规划往返擦拭路线。</p>
                 <div class="recording-pair"><div class="recording-slot" data-recording="arm-countertop-physical" data-slot="hardware-video" data-media-kind="physical">
                   <div class="slot-heading"><div class="slot-kind"><svg class="ic" aria-hidden="true"><use href="#i-camera"/></svg><strong>实机录像</strong></div><span class="pending">可播放</span></div>
