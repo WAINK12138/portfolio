@@ -434,21 +434,27 @@ html {scroll-snap-type:y mandatory;scroll-padding-top:var(--portfolio-page-top)}
 .showcase-grid:not(.showcase-grid-recordings) .showcase-tile {display:grid;min-block-size:0;grid-template-rows:minmax(0,1fr) auto}
 .showcase-grid:not(.showcase-grid-recordings) .showcase-tile video {height:100%;min-block-size:0;aspect-ratio:auto}
 .showcase-grid-recordings {
- --showcase-gap:clamp(7px,1.15vw,16px);
- --caption-height:22px;
- --landscape-height:min(calc((100cqw - 2 * var(--showcase-gap)) * .1875),44cqh,max(216px,27.5dvh));
- --portrait-height:max(0px,min(
-  calc(100cqh - var(--landscape-height) - 2 * var(--caption-height) - var(--showcase-gap)),
-  48dvh,
-  calc((100cqw - 2 * var(--showcase-gap)) * .61)
- ));
+ --showcase-gap:clamp(8px,1.25cqw,16px);
+ --feature-caption:26px;
+ --caption-height:19px;
+ --feature-height:min(48cqh,56.25cqw);
+ --landscape-height:min(23cqh,calc((100cqw - var(--showcase-gap)) * .28125));
+ --portrait-height:max(0px,min(calc(
+  100cqh - var(--feature-height) - var(--landscape-height) - var(--feature-caption)
+  - 2 * var(--caption-height) - 2 * var(--showcase-gap)
+ ),calc((100cqw - 2 * var(--showcase-gap)) * .6)));
  grid-template-columns:minmax(0,1fr);
  align-content:start;
  gap:var(--showcase-gap);
 }
+.showcase-lead {
+ width:min(100%,calc(var(--feature-height) * 16 / 9));
+ justify-self:center;
+}
+.showcase-support {display:grid;min-width:0;gap:var(--showcase-gap)}
 .showcase-row-landscape {
  display:grid;
- grid-template-columns:repeat(3,minmax(0,1fr));
+ grid-template-columns:repeat(2,minmax(0,1fr));
  gap:var(--showcase-gap);
  justify-items:center;
 }
@@ -466,6 +472,9 @@ html {scroll-snap-type:y mandatory;scroll-padding-top:var(--portfolio-page-top)}
 .showcase-grid-recordings .showcase-tile figcaption {height:var(--caption-height);padding:3px 0 0}
 .showcase-grid-recordings .showcase-tile figcaption a {font-size:clamp(11px,1.05vw,14px);line-height:1.25}
 .showcase-grid-recordings .showcase-tile figcaption span {display:none}
+.showcase-lead .showcase-tile video {height:var(--feature-height)}
+.showcase-grid-recordings .showcase-lead figcaption {height:var(--feature-caption)}
+.showcase-grid-recordings .showcase-lead figcaption a {font-size:clamp(15px,1.55vw,23px);font-weight:760}
 .showcase-row-portrait .showcase-tile {flex:0 1 auto;min-inline-size:min(64px,100%);max-width:100%}
 .showcase-row-portrait .showcase-tile video {
  width:auto;
@@ -477,17 +486,23 @@ html {scroll-snap-type:y mandatory;scroll-padding-top:var(--portfolio-page-top)}
  contain:inline-size;
  justify-content:center;
 }
-@media (min-width:700px) and (max-height:520px) {
+@container (min-width:700px) or ((min-width:530px) and (max-height:360px)) {
  .showcase-grid-recordings {
+  --showcase-gap:clamp(12px,1.25cqw,20px);
+  --feature-caption:34px;
+  --caption-height:22px;
+  --feature-column:calc((100cqw - var(--showcase-gap)) * .55);
+  --support-column:calc(100cqw - var(--showcase-gap) - var(--feature-column));
+  --feature-height:max(0px,min(calc(var(--feature-column) * .5625),calc(100cqh - var(--feature-caption))));
   --landscape-height:max(0px,min(
-   calc(((100cqw - var(--showcase-gap)) * .6 - 2 * var(--showcase-gap)) * .1875),
-   calc(100cqh - var(--caption-height))
+   calc((var(--support-column) - var(--showcase-gap)) * .28125),
+   36cqh
   ));
   --portrait-height:max(0px,min(
-   calc(((100cqw - var(--showcase-gap)) * .4 - 2 * var(--showcase-gap)) * .61),
-   calc(100cqh - var(--caption-height))
+   calc((var(--support-column) - 2 * var(--showcase-gap)) * .6),
+   calc(100cqh - var(--landscape-height) - 2 * var(--caption-height) - var(--showcase-gap))
   ));
-  grid-template-columns:minmax(0,3fr) minmax(0,2fr);
+  grid-template-columns:minmax(0,11fr) minmax(0,9fr);
   align-items:center;
   align-content:center;
  }
@@ -731,23 +746,6 @@ html {scroll-snap-type:y mandatory;scroll-padding-top:var(--portfolio-page-top)}
  #motion-showcase {scroll-margin-top:16px}
  .showcase-grid:not(.showcase-grid-recordings) {grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
  .showcase-grid > .showcase-tile:first-child {grid-column:1 / -1}
- .showcase-grid-recordings {
-  --caption-height:19px;
-  --landscape-height:max(0px,min(
-   calc((100cqw - var(--showcase-gap)) * .28125),
-   calc((61cqh - 2 * var(--caption-height) - var(--showcase-gap)) / 3)
-  ));
-  --portrait-height:max(0px,min(
-   calc(100cqh - 3 * var(--landscape-height) - 3 * var(--caption-height) - 2 * var(--showcase-gap)),
-   calc((100cqw - 2 * var(--showcase-gap)) * .61)
-  ));
- }
- .showcase-row-landscape {grid-template-columns:repeat(2,minmax(0,1fr))}
- .showcase-row-landscape .showcase-tile:first-child {
-  grid-column:1 / -1;
-  width:min(100%,calc(var(--landscape-height) * 32 / 9));
- }
- .showcase-row-landscape .showcase-tile:first-child video {height:calc(2 * var(--landscape-height))}
  .showcase-tile figcaption {padding:6px 0}
  .showcase-tile figcaption a {font-size:13px}
  .sim-summary small {display:block;margin:1px 0 0}.simulation summary {padding:14px 0}
@@ -822,11 +820,11 @@ html {scroll-snap-type:y mandatory;scroll-padding-top:var(--portfolio-page-top)}
               <h4 id="arm-title">机械臂实机功能</h4>
             </header>
             <section id="motion-showcase" data-media-group aria-label="机械臂功能动态预览">
-              <div class="showcase-grid showcase-grid-recordings"><div class="showcase-row showcase-row-landscape"><figure class="showcase-tile" data-feature="arm-sorting" data-media-kind="physical" data-orientation="landscape">
+              <div class="showcase-grid showcase-grid-recordings"><div class="showcase-lead"><figure class="showcase-tile" data-feature="arm-sorting" data-media-kind="physical" data-orientation="landscape">
               <video controls muted loop playsinline preload="none" width="568" height="320"
                 aria-label="分类抓取 · 实机录像" poster="media/hardware/arm-sorting-physical.jpg?v=a9badf988832" src="media/hardware/arm-sorting-physical.mp4?v=71f7b1e54888"></video>
               <figcaption><a href="#arm-sorting">分类抓取</a><span>实机录像</span></figcaption>
-            </figure><figure class="showcase-tile" data-feature="arm-countertop" data-media-kind="physical" data-orientation="landscape">
+            </figure></div><div class="showcase-support"><div class="showcase-row showcase-row-landscape"><figure class="showcase-tile" data-feature="arm-countertop" data-media-kind="physical" data-orientation="landscape">
               <video controls muted loop playsinline preload="none" width="568" height="320"
                 aria-label="台面水渍擦拭 · 实机录像" poster="media/hardware/arm-countertop-physical.jpg?v=4156fe86d474" src="media/hardware/arm-countertop-physical.mp4?v=88acddb8980d"></video>
               <figcaption><a href="#arm-countertop">台面水渍擦拭</a><span>实机录像</span></figcaption>
@@ -846,7 +844,7 @@ html {scroll-snap-type:y mandatory;scroll-padding-top:var(--portfolio-page-top)}
               <video controls muted loop playsinline preload="none" width="540" height="960"
                 aria-label="积木叠高 · 实机录像" poster="media/hardware/arm-tower-physical.jpg?v=c1dde7600c93" src="media/hardware/arm-tower-physical.mp4?v=f7febd67d296"></video>
               <figcaption><a href="#arm-tower">积木叠高</a><span>实机录像</span></figcaption>
-            </figure></div></div>
+            </figure></div></div></div>
             </section>
             <p id="hardware-play-status" aria-live="polite"></p>
           </div>
@@ -882,12 +880,12 @@ html {scroll-snap-type:y mandatory;scroll-padding-top:var(--portfolio-page-top)}
           <div class="sorting-detail-grid">
             <figure class="sorting-clip" id="hardware-video" data-media-group>
               <figcaption>实机演示</figcaption>
-              <video controls muted loop playsinline preload="none" width="568" height="320" aria-label="分类抓取实机演示" data-showcase-source="arm-sorting"></video>
+              <video controls muted loop playsinline preload="none" width="568" height="320" aria-label="分类抓取实机演示" src="media/hardware/arm-sorting-web.mp4?v=15d63267ed85" poster="media/hardware/arm-sorting-physical.jpg?v=a9badf988832"></video>
             </figure>
             <div class="sorting-side">
               <figure class="sorting-clip" id="gui" data-media-group>
                 <figcaption>电脑端 GUI 录屏</figcaption>
-                <video controls muted loop playsinline preload="none" aria-label="电脑端分类抓取 GUI 录屏" src="media/hardware/arm-sorting-gui.mp4?v=49521bf35e12" poster="media/hardware/arm-sorting-gui.jpg?v=2e8533d52d72"></video>
+                <video controls muted loop playsinline preload="none" aria-label="电脑端分类抓取 GUI 录屏" src="media/hardware/arm-sorting-gui.mp4?v=eb269d0d9b8e" poster="media/hardware/arm-sorting-gui.jpg?v=3276678a6db1"></video>
               </figure>
               <div class="sorting-explanation">
                 <h5>功能与实现</h5>
@@ -1546,8 +1544,9 @@ simulator.addEventListener('toggle', () => { if (!simulator.open) tourVideo.paus
 const hardware = document.querySelector('[data-hardware-content]');
 const playStatus = byId('hardware-play-status');
 const mediaGroups = [...hardware.querySelectorAll('[data-media-group]')];
+const showcase = byId('motion-showcase');
 const showcaseSources = new Map(
-  [...hardware.querySelectorAll('#motion-showcase [data-feature]')].map(tile => [tile.dataset.feature, tile.querySelector('video')])
+  [...showcase.querySelectorAll('[data-feature]')].map(tile => [tile.dataset.feature, tile.querySelector('video')])
 );
 const visibleGroups = new Set();
 const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -1555,6 +1554,7 @@ const canObserve = 'IntersectionObserver' in window;
 const automaticPauses = new WeakSet();
 const individualPauses = new WeakSet();
 const blocked = new WeakSet();
+const suspendedShowcase = new WeakMap();
 
 function updatePlayback() {
   let rejected = false;
@@ -1578,12 +1578,25 @@ function applyPlayback(group) {
       const source = showcaseSources.get(video.dataset.showcaseSource);
       if (!source) continue;
       video.poster = source.poster;
-      video.src = source.src;
+      video.src = suspendedShowcase.get(source)?.url || source.src;
+    }
+    const suspended = suspendedShowcase.get(video);
+    if (active && suspended) {
+      suspendedShowcase.delete(video);
+      video.src = suspended.url;
+      if (suspended.time > 0) video.currentTime = suspended.time;
     }
     if (!active) {
       if (!video.paused) {
         automaticPauses.add(video);
         video.pause();
+      }
+      if (group === showcase && !visible && video.networkState === HTMLMediaElement.NETWORK_LOADING &&
+          video.hasAttribute('src') && !video.src.startsWith('data:')) {
+        // Stop an off-screen download without losing the frame position on return.
+        suspendedShowcase.set(video, {url: video.src, time: video.currentTime});
+        video.removeAttribute('src');
+        video.load();
       }
     } else if (video.paused && !video.error && !individualPauses.has(video)) {
       // Start the videos together as their group appears.
@@ -1666,6 +1679,18 @@ if (canObserve) {
     updatePlayback();
   }, {threshold: [0, 0.08], rootMargin: '0px 0px -3% 0px'});
   for (const group of mediaGroups) mediaObserver.observe(group);
+
+  const sorting = byId('arm-sorting');
+  const recording = sorting?.querySelector('#gui video');
+  if (recording && !preference.matches) {
+    const prepareRecording = new IntersectionObserver(([entry], observer) => {
+      if (!entry.isIntersecting || document.hidden || preference.matches) return;
+      // Give the GUI a head start on the preceding page without fetching it on the cover.
+      recording.preload = 'auto';
+      observer.disconnect();
+    }, {rootMargin: '0px 0px 55% 0px'});
+    prepareRecording.observe(sorting);
+  }
 } else {
   const updateVisible = () => {
     for (const group of mediaGroups) {
