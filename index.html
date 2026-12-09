@@ -425,12 +425,14 @@ html {scroll-snap-type:y mandatory;scroll-padding-top:var(--portfolio-page-top)}
 }
 :root {--reveal-duration:1s;--reveal-gap:240ms}
 @media screen and (prefers-reduced-motion:no-preference) {
- .has-portfolio-reveal :is(.research-hero,[data-reveal-module]):not(.is-revealed,:focus-visible,:has(:focus-visible)) {opacity:0}
- .research-hero.is-revealed > .shell,.portfolio-sidebar {
+ .has-portfolio-reveal :is(.research-hero,[data-reveal-module]):not(.is-revealed,:focus-visible,:has(:focus-visible)) {
+  opacity:var(--scroll-reveal-opacity,0);
+ }
+ .research-hero.has-entry-fade > .shell,.portfolio-sidebar {
   animation:portfolio-fade-in var(--reveal-duration) ease-out backwards;
  }
- [data-reveal-module].is-revealed {animation:portfolio-page-fade-in var(--reveal-duration) ease-out backwards}
- .research-hero.is-revealed > .shell {animation-duration:1.2s}
+ [data-reveal-module].has-entry-fade {animation:portfolio-page-fade-in var(--reveal-duration) ease-out backwards}
+ .research-hero.has-entry-fade > .shell {animation-duration:1.2s}
  .portfolio-sidebar {animation-delay:var(--reveal-gap)}
  .portfolio-sidebar:focus-within {animation-delay:0s}
  @keyframes portfolio-fade-in {
@@ -606,7 +608,7 @@ html {scroll-snap-type:y mandatory;scroll-padding-top:var(--portfolio-page-top)}
       </nav>
     </aside>
     <main id="main-content">
-      <header class="intro research-hero is-revealed" id="overview" aria-labelledby="page-title">
+      <header class="intro research-hero is-revealed has-entry-fade" id="overview" aria-labelledby="page-title">
         <div class="shell">
           <p class="eyebrow"><span></span>机器人研发实习<span></span></p>
           <h1 id="page-title"><span>个人作品集</span></h1>
@@ -1384,8 +1386,44 @@ function setGroupVisible(group, visible) {
 if (canObserve) {
   const pages = [...document.querySelectorAll('.research-hero, [data-reveal-module]')];
   const root = document.documentElement;
+  const scrollingPages = new Set();
   let activePage = byId('overview');
+  let fadeFrame = 0;
   let revealTimer;
+
+  function clearScrollFades() {
+    for (const page of scrollingPages) page.style.removeProperty('--scroll-reveal-opacity');
+    scrollingPages.clear();
+  }
+
+  function updateScrollFades() {
+    fadeFrame = 0;
+    const style = getComputedStyle(root);
+    if (preference.matches || style.scrollSnapType === 'none') {
+      clearScrollFades();
+      return;
+    }
+    const top = parseFloat(style.scrollPaddingTop) || 0;
+    const bottom = window.innerHeight;
+    const viewportHeight = Math.max(1, bottom - top);
+    const incoming = pages.filter(page => page !== activePage)
+      .map(page => ({page, bounds: page.getBoundingClientRect()}));
+    for (const {page, bounds} of incoming) {
+      const visibleHeight = Math.min(bounds.bottom, bottom) - Math.max(bounds.top, top);
+      if (visibleHeight <= 0) {
+        if (scrollingPages.delete(page)) page.style.removeProperty('--scroll-reveal-opacity');
+        continue;
+      }
+
+      const progress = Math.min(1, visibleHeight / viewportHeight);
+      // Full visibility without intermediate frames is a direct jump, not a scroll fade.
+      if (progress < 0.99) scrollingPages.add(page);
+      if (scrollingPages.has(page)) {
+        const opacity = 1 - (1 - progress) ** 2;
+        page.style.setProperty('--scroll-reveal-opacity', opacity.toFixed(3));
+      }
+    }
+  }
 
   function revealAlignedPage() {
     window.clearTimeout(revealTimer);
@@ -1395,13 +1433,16 @@ if (canObserve) {
     const page = pages.find(section => Math.abs(section.getBoundingClientRect().top - inset) <= 2);
     if (!page || page === activePage) return;
 
-    activePage.classList.remove('is-revealed');
+    activePage.classList.remove('is-revealed', 'has-entry-fade');
+    page.classList.toggle('has-entry-fade', !scrollingPages.has(page));
     page.classList.add('is-revealed');
     activePage = page;
+    clearScrollFades();
     refreshMotion();
   }
 
   function schedulePageReveal() {
+    if (!fadeFrame) fadeFrame = window.requestAnimationFrame(updateScrollFades);
     window.clearTimeout(revealTimer);
     revealTimer = window.setTimeout(revealAlignedPage, 90);
   }
@@ -1413,7 +1454,7 @@ if (canObserve) {
   window.addEventListener('hashchange', schedulePageReveal);
   const tocToggle = document.querySelector('.portfolio-toc-toggle');
   if (tocToggle) new MutationObserver(schedulePageReveal).observe(tocToggle, {attributeFilter: ['aria-expanded']});
-  preference.addEventListener('change', revealAlignedPage);
+  preference.addEventListener('change', schedulePageReveal);
   schedulePageReveal();
 
   const mediaObserver = new IntersectionObserver(entries => {
