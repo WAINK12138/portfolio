@@ -596,14 +596,14 @@ html {scroll-snap-type:y mandatory;scroll-padding-top:var(--portfolio-page-top)}
  .workbench-overview {grid-template-columns:minmax(0,1fr);gap:13px}
  .workbench-notes {gap:10px;padding:10px 0 0;border-inline-start:0;border-block-start:1px solid var(--line)}
 }
-.portfolio-layout .sorting-module {
+.portfolio-layout :is(.sorting-module,.cleaning-module) {
  display:grid;
  align-content:start;
  gap:clamp(14px,2.8dvh,26px);
  padding-block:clamp(22px,8dvh,96px) clamp(12px,3dvh,32px);
 }
-.sorting-module .section-heading-open {margin:0;text-align:start}
-.sorting-module .section-heading-open h4::after {margin:clamp(9px,1.7dvh,16px) 0 0}
+:is(.sorting-module,.cleaning-module) .section-heading-open {margin:0;text-align:start}
+:is(.sorting-module,.cleaning-module) .section-heading-open h4::after {margin:clamp(9px,1.7dvh,16px) 0 0}
 .sorting-detail-grid {
  display:grid;
  grid-template-columns:minmax(0,1.8fr) minmax(280px,1fr);
@@ -611,8 +611,8 @@ html {scroll-snap-type:y mandatory;scroll-padding-top:var(--portfolio-page-top)}
  gap:clamp(16px,2.4vw,30px);
 }
 .sorting-side {display:grid;min-width:0;gap:clamp(12px,2dvh,18px)}
-.sorting-clip {min-width:0;margin:0}
-.sorting-clip figcaption {
+:is(.sorting-clip,.cleaning-clip) {min-width:0;margin:0}
+:is(.sorting-clip,.cleaning-clip) figcaption {
  margin:0 0 7px;
  color:var(--body);
  font-size:clamp(13px,1.2vw,17px);
@@ -620,7 +620,7 @@ html {scroll-snap-type:y mandatory;scroll-padding-top:var(--portfolio-page-top)}
  line-height:1.4;
 }
 .sorting-detail-grid > .sorting-clip figcaption {color:var(--ink)}
-.sorting-clip video {
+:is(.sorting-clip,.cleaning-clip) video {
  display:block;
  width:100%;
  height:auto;
@@ -637,18 +637,65 @@ html {scroll-snap-type:y mandatory;scroll-padding-top:var(--portfolio-page-top)}
 .sorting-explanation dl {display:grid;gap:clamp(6px,1.1dvh,10px);margin:0}
 .sorting-explanation dt {font-size:clamp(13px,1.2vw,15px);font-weight:700;line-height:1.45}
 .sorting-explanation dd {margin:2px 0 0;color:var(--body);font-size:clamp(13px,1.15vw,16px);line-height:1.55}
+.cleaning-detail-grid {
+ display:grid;
+ grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);
+ grid-template-areas:"demos gui" "notes gui";
+ grid-template-rows:max-content auto;
+ align-items:start;
+ gap:clamp(16px,2.5dvh,28px) clamp(16px,2.4vw,30px);
+}
+.cleaning-demos {
+ grid-area:demos;
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:clamp(9px,1.3vw,18px);
+}
+#cleaning-gui {grid-area:gui}
+.cleaning-explanation {
+ grid-area:notes;
+ border-block-start:1px solid var(--line);
+ padding-block-start:12px;
+}
+.cleaning-explanation-heading {
+ display:flex;
+ align-items:baseline;
+ justify-content:space-between;
+ flex-wrap:wrap;
+ gap:4px 12px;
+ margin-block-end:8px;
+}
+.cleaning-explanation h5 {margin:0;font-size:clamp(16px,1.4vw,19px);line-height:1.35}
+.cleaning-explanation dl {
+ display:grid;
+ grid-template-columns:repeat(3,minmax(0,1fr));
+ gap:clamp(10px,1.9vw,26px);
+ margin:0;
+}
+.cleaning-explanation dt {font-size:clamp(13px,1.2vw,15px);font-weight:700;line-height:1.45}
+.cleaning-explanation dd {margin:2px 0 0;color:var(--body);font-size:clamp(13px,1.15vw,16px);line-height:1.55}
 @media (max-width:960px) {
- .portfolio-layout .sorting-module {padding-block:clamp(18px,5dvh,46px) 18px}
+ .portfolio-layout :is(.sorting-module,.cleaning-module) {padding-block:clamp(18px,5dvh,46px) 18px}
  .sorting-detail-grid {grid-template-columns:minmax(0,1.35fr) minmax(236px,1fr)}
 }
+@media (max-width:760px) {
+ .cleaning-detail-grid {
+  grid-template-columns:minmax(0,1fr);
+  grid-template-areas:"demos" "gui" "notes";
+  grid-template-rows:auto;
+ }
+}
 @media (max-width:650px) {
- .portfolio-layout .sorting-module {gap:8px;padding-block:14px 10px}
+ .portfolio-layout :is(.sorting-module,.cleaning-module) {gap:8px;padding-block:14px 10px}
  .sorting-detail-grid {grid-template-columns:minmax(0,1fr);gap:10px}
  .sorting-side {gap:10px}
- .sorting-clip figcaption {margin-block-end:4px}
+ :is(.sorting-clip,.cleaning-clip) figcaption {margin-block-end:4px}
  .sorting-clip video {max-block-size:23.5dvh}
  .sorting-explanation {padding-block-start:8px}
  .sorting-explanation dl {gap:7px}
+ .cleaning-detail-grid {gap:12px}
+ .cleaning-explanation {padding-block-start:8px}
+ .cleaning-explanation dl {grid-template-columns:minmax(0,1fr);gap:8px}
 }
 :root {--reveal-duration:1s;--reveal-gap:240ms}
 @media screen and (prefers-reduced-motion:no-preference) {
@@ -657,12 +704,15 @@ html {scroll-snap-type:y mandatory;scroll-padding-top:var(--portfolio-page-top)}
   animation:portfolio-fade-in var(--reveal-duration) ease-out backwards;
  }
  [data-reveal-module].is-revealed {animation:portfolio-page-fade-in var(--reveal-duration) ease-out backwards}
- .sorting-module.is-revealed {animation:none}
- .sorting-module.is-revealed :is(.sorting-clip,.sorting-explanation) {
+ :is(.sorting-module,.cleaning-module).is-revealed {animation:none}
+ .sorting-module.is-revealed :is(.sorting-clip,.sorting-explanation),
+ .cleaning-module.is-revealed .cleaning-detail-grid > * {
   animation:portfolio-page-fade-in var(--reveal-duration) ease-out backwards;
  }
  .sorting-module.is-revealed .sorting-side .sorting-clip {animation-delay:220ms}
- .sorting-module.is-revealed .sorting-explanation {animation-delay:440ms}
+ .cleaning-module.is-revealed #cleaning-gui {animation-delay:220ms}
+ .sorting-module.is-revealed .sorting-explanation,
+ .cleaning-module.is-revealed .cleaning-explanation {animation-delay:440ms}
  .research-hero.is-revealed > .shell {animation-duration:1.2s}
  .portfolio-sidebar {animation-delay:var(--reveal-gap)}
  .portfolio-sidebar:focus-within {animation-delay:0s}
@@ -826,6 +876,7 @@ html {scroll-snap-type:y mandatory;scroll-padding-top:var(--portfolio-page-top)}
                       <li><a href="#hardware">实机演示</a></li>
                       <li><a href="#workbench">可视化界面</a></li>
                       <li><a href="#arm-sorting">分类抓取详情</a></li>
+                      <li><a href="#arm-cleaning">机械臂清洁</a></li>
                       <li><a href="#hardware-group-1">功能说明</a></li>
                       <li><a href="#simulator">模拟器</a></li>
                       <li><a href="#vehicle">小车数据</a></li>
@@ -954,29 +1005,50 @@ html {scroll-snap-type:y mandatory;scroll-padding-top:var(--portfolio-page-top)}
             </div>
           </div>
         </section>
+        <section class="portfolio-module cleaning-module" id="arm-cleaning" aria-labelledby="arm-cleaning-title" data-reveal-module tabindex="0">
+          <header class="section-heading-open">
+            <h4 id="arm-cleaning-title">机械臂清洁</h4>
+          </header>
+          <div class="cleaning-detail-grid">
+            <div class="cleaning-demos" data-media-group>
+              <figure class="cleaning-clip" id="arm-seat">
+                <figcaption>马桶圈刷洗与擦拭</figcaption>
+                <video controls muted loop playsinline preload="none" width="568" height="320" aria-label="马桶圈清洁实机演示" src="media/hardware/arm-seat-web.mp4?v=2d4d21436c44" poster="media/hardware/arm-seat-physical.jpg?v=2ae343f30a73"></video>
+              </figure>
+              <figure class="cleaning-clip" id="arm-countertop">
+                <figcaption>台面水渍擦拭</figcaption>
+                <video controls muted loop playsinline preload="none" width="568" height="320" aria-label="台面清洁实机演示" src="media/hardware/arm-countertop-web.mp4?v=2c61e420ca66" poster="media/hardware/arm-countertop-physical.jpg?v=4156fe86d474"></video>
+              </figure>
+            </div>
+            <figure class="cleaning-clip" id="cleaning-gui" data-media-group>
+              <figcaption>清洁工作台 GUI 录屏</figcaption>
+              <video controls muted loop playsinline preload="none" width="1600" height="900" aria-label="清洁工作台录屏，演示坐圈先刷后擦" src="media/hardware/arm-cleaning-gui.mp4?v=c933f1db9605" poster="media/hardware/arm-cleaning-gui.jpg?v=3153d835072a"></video>
+            </figure>
+            <div class="cleaning-explanation">
+              <div class="cleaning-explanation-heading">
+                <h5>功能与实现</h5>
+                <button class="inline-link" type="button" data-project="cleaning" aria-haspopup="dialog">查看清洁项目</button>
+              </div>
+              <dl>
+                <div>
+                  <dt>马桶圈</dt>
+                  <dd>根据识别出的外轮廓和实测圈宽确定环形清洁区域。预检路线后，机械臂取刷子刷洗，放回刷子再换毛巾擦拭。</dd>
+                </div>
+                <div>
+                  <dt>台面水渍</dt>
+                  <dd>腕部相机配合分割模型找出台面内的水渍，排除水槽开口，再按毛巾工作面生成往返擦拭路线。</dd>
+                </div>
+                <div>
+                  <dt>界面中的路线和进度</dt>
+                  <dd>两种任务共用一个清洁工作台。录屏展示坐圈先刷后擦，黄色标记规划路线，绿色标记已经走过的轨迹。</dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+        </section>
         <section class="hardware-group portfolio-module" aria-labelledby="hardware-group-1" data-reveal-module tabindex="0">
             <h5 class="hardware-group-title" id="hardware-group-1">作业与互动</h5>
-            <div class="feature-grid"><article id="arm-countertop" class="hardware-feature" aria-labelledby="arm-countertop-title" data-media-group>
-                <h6 id="arm-countertop-title">台面水渍擦拭</h6><p class="feature-description">在泡沫台面模型上识别水渍。程序取水渍与台面的重叠区域，再按毛巾宽度规划往返擦拭路线。</p>
-                <div class="recording-pair"><div class="recording-slot" data-recording="arm-countertop-physical" data-slot="hardware-video" data-media-kind="physical">
-                  <div class="slot-heading"><div class="slot-kind"><svg class="ic" aria-hidden="true"><use href="#i-camera"/></svg><strong>实机录像</strong></div><span class="pending">可播放</span></div>
-                  <div class="clip-frame"><video controls muted playsinline preload="none" width="568" height="320" data-orientation="landscape" aria-label="台面水渍擦拭 · 实机录像" data-showcase-source="arm-countertop"></video></div>
-                </div><div class="recording-slot" data-recording="arm-countertop-gui" data-slot="gui" data-media-kind="gui">
-                  <div class="slot-heading"><div class="slot-kind"><svg class="ic" aria-hidden="true"><use href="#i-screen"/></svg><strong>GUI 录屏</strong></div><span class="pending">待补录屏</span></div>
-                  <div class="clip-frame"></div>
-                </div></div>
-                <details class="filming-notes"><summary>拍摄说明</summary><dl><dt>实机录像</dt><dd>从斜上方拍清水渍和毛巾的位置，记录机械臂取毛巾、移到水渍上方并沿路线擦拭。</dd><dt>GUI 录屏</dt><dd>在清洁页同时放大腕部画面和任务状态，展示水渍轮廓、生成的擦拭路线及覆盖进度。</dd></dl></details>
-                <div class="capability-list"><span>相关项目</span><button type="button" data-project="cleaning" aria-haspopup="dialog">NOVA5 台面与坐圈清洁</button></div></article><article id="arm-seat" class="hardware-feature" aria-labelledby="arm-seat-title" data-media-group>
-                <h6 id="arm-seat-title">坐圈刷洗与擦拭</h6><p class="feature-description">根据坐圈模型的外轮廓和实测圈宽确定清洁区域。可用刷子刷洗、用毛巾擦拭，也可以先刷后擦，由机械臂依次取用两件工具。</p>
-                <div class="recording-pair"><div class="recording-slot" data-recording="arm-seat-physical" data-slot="hardware-video" data-media-kind="physical">
-                  <div class="slot-heading"><div class="slot-kind"><svg class="ic" aria-hidden="true"><use href="#i-camera"/></svg><strong>实机录像</strong></div><span class="pending">可播放</span></div>
-                  <div class="clip-frame"><video controls muted playsinline preload="none" width="568" height="320" data-orientation="landscape" aria-label="坐圈刷洗与擦拭 · 实机录像" data-showcase-source="arm-seat"></video></div>
-                </div><div class="recording-slot" data-recording="arm-seat-gui" data-slot="gui" data-media-kind="gui">
-                  <div class="slot-heading"><div class="slot-kind"><svg class="ic" aria-hidden="true"><use href="#i-screen"/></svg><strong>GUI 录屏</strong></div><span class="pending">待补录屏</span></div>
-                  <div class="clip-frame"></div>
-                </div></div>
-                <details class="filming-notes"><summary>拍摄说明</summary><dl><dt>实机录像</dt><dd>让坐圈和工具架同时入镜，拍下刷子沿圈面移动、放回刷子，以及换毛巾擦拭的过程。</dd><dt>GUI 录屏</dt><dd>录下「先刷后擦」策略，保留坐圈识别轮廓、工具切换提示和两段路线的覆盖进度。</dd></dl></details>
-                <div class="capability-list"><span>相关项目</span><button type="button" data-project="cleaning" aria-haspopup="dialog">NOVA5 台面与坐圈清洁</button></div></article><article id="arm-pour" class="hardware-feature" aria-labelledby="arm-pour-title" data-media-group>
+            <div class="feature-grid"><article id="arm-pour" class="hardware-feature" aria-labelledby="arm-pour-title" data-media-group>
                 <h6 id="arm-pour-title">沏茶倒水</h6><p class="feature-description">沿安全点、夹取点、抬起点和倒水点四个示教位置运行。机械臂夹起杯子，倾斜停留后回正，把杯子放回原位。</p>
                 <div class="recording-pair"><div class="recording-slot" data-recording="arm-pour-physical" data-slot="hardware-video" data-media-kind="physical">
                   <div class="slot-heading"><div class="slot-kind"><svg class="ic" aria-hidden="true"><use href="#i-camera"/></svg><strong>实机录像</strong></div><span class="pending">可播放</span></div>
@@ -1601,7 +1673,7 @@ const canObserve = 'IntersectionObserver' in window;
 const automaticPauses = new WeakSet();
 const individualPauses = new WeakSet();
 const blocked = new WeakSet();
-const suspendedShowcase = new WeakMap();
+const suspendedMedia = new WeakMap();
 
 function updatePlayback() {
   let rejected = false;
@@ -1625,11 +1697,11 @@ function applyPlayback(group) {
       const source = showcaseSources.get(video.dataset.showcaseSource);
       if (!source) continue;
       video.poster = source.poster;
-      video.src = suspendedShowcase.get(source)?.url || source.src;
+      video.src = suspendedMedia.get(source)?.url || source.src;
     }
-    const suspended = suspendedShowcase.get(video);
+    const suspended = suspendedMedia.get(video);
     if (active && suspended) {
-      suspendedShowcase.delete(video);
+      suspendedMedia.delete(video);
       video.src = suspended.url;
       if (suspended.time > 0) video.currentTime = suspended.time;
     }
@@ -1637,13 +1709,6 @@ function applyPlayback(group) {
       if (!video.paused) {
         automaticPauses.add(video);
         video.pause();
-      }
-      if (group === showcase && !visible && video.networkState === HTMLMediaElement.NETWORK_LOADING &&
-          video.hasAttribute('src') && !video.src.startsWith('data:')) {
-        // Stop an off-screen download without losing the frame position on return.
-        suspendedShowcase.set(video, {url: video.src, time: video.currentTime});
-        video.removeAttribute('src');
-        video.load();
       }
     } else if (video.paused && !video.error && !individualPauses.has(video)) {
       // Start the videos together as their group appears.
@@ -1683,6 +1748,15 @@ function setGroupVisible(group, visible) {
   if (visible) visibleGroups.add(group);
   else visibleGroups.delete(group);
   applyPlayback(group);
+  if (!visible && (group === showcase || group.closest('#arm-sorting, #arm-cleaning'))) {
+    for (const video of group.querySelectorAll('video[src]')) {
+      if (video.networkState !== HTMLMediaElement.NETWORK_LOADING || video.src.startsWith('data:')) continue;
+      // Stop the download as the group leaves view and resume from the saved position on return.
+      suspendedMedia.set(video, {url: video.src, time: video.currentTime});
+      video.removeAttribute('src');
+      video.load();
+    }
+  }
 }
 if (canObserve) {
   const pages = [...document.querySelectorAll('.research-hero, [data-reveal-module]')];
