@@ -334,8 +334,16 @@ html {scroll-snap-type:y mandatory;scroll-padding-top:var(--portfolio-page-top)}
  padding-block:clamp(12px,2dvh,24px) clamp(9px,1.25dvh,19px);
 }
 .hardware-demo .portfolio-chapter {width:100%;padding-block-start:clamp(6px,1.1dvh,14px)}
+.hardware-demo .internship-heading {
+ display:flex;
+ align-items:flex-end;
+ justify-content:space-between;
+ gap:clamp(10px,2.4vw,32px);
+}
+.internship-heading-intro {min-width:0}
 .portfolio-layout :is(#internships,#shanghai-dansheng) {scroll-margin-top:14px}
 @media(min-width:961px) {
+ .portfolio-layout .hardware-demo {padding-block-start:clamp(22px,6dvh,64px)}
  .has-js .portfolio-layout:has(.portfolio-toc-toggle[aria-expanded="false"]) {
   grid-template-columns:0 minmax(0,1fr);
   column-gap:0;
@@ -412,14 +420,18 @@ html {scroll-snap-type:y mandatory;scroll-padding-top:var(--portfolio-page-top)}
 #arm {margin-block:0}
 .hardware-block {
  display:grid;
- grid-template-rows:auto minmax(0,1fr) auto;
+ grid-template-rows:minmax(0,1fr) auto;
  min-width:0;
  min-block-size:0;
  scroll-margin-top:clamp(24px,4vw,64px);
 }
-#hardware-title {margin:0 auto clamp(7px,1.25dvh,14px)}
-#hardware-title h4 {font-size:clamp(17px,1.8vw,26px)}
-#hardware-title h4::after {width:clamp(76px,8vw,116px);height:5px;margin-top:20px}
+#hardware-title {flex:none;margin:0;text-align:end}
+#hardware-title h4 {font-size:clamp(17px,1.6vw,24px)}
+#hardware-title h4::after {
+ width:clamp(76px,8vw,116px);
+ height:5px;
+ margin:clamp(12px,2.25dvh,20px) 0 0 auto;
+}
 #hardware-play-status {margin:0;font-size:13px;color:var(--muted)}
 #hardware-play-status:not(:empty) {margin-top:6px}
 #motion-showcase {container-type:size;display:grid;min-block-size:0;scroll-margin-top:28px}
@@ -435,8 +447,8 @@ html {scroll-snap-type:y mandatory;scroll-padding-top:var(--portfolio-page-top)}
 .showcase-grid:not(.showcase-grid-recordings) .showcase-tile video {height:100%;min-block-size:0;aspect-ratio:auto}
 .showcase-grid-recordings {
  --showcase-gap:clamp(8px,1.25cqw,16px);
- --feature-caption:26px;
- --caption-height:19px;
+ --feature-caption:30px;
+ --caption-height:21px;
  --feature-height:min(48cqh,56.25cqw);
  --landscape-height:min(23cqh,calc((100cqw - var(--showcase-gap)) * .28125));
  --portrait-height:max(0px,min(calc(
@@ -464,17 +476,46 @@ html {scroll-snap-type:y mandatory;scroll-padding-top:var(--portfolio-page-top)}
  align-items:flex-start;
  gap:var(--showcase-gap);
 }
-.showcase-grid-recordings .showcase-tile video {aspect-ratio:auto}
+.showcase-grid-recordings .showcase-tile video {
+ aspect-ratio:auto;
+ border-radius:clamp(7px,.75cqw,11px);
+}
 .showcase-row-landscape .showcase-tile {
  width:min(100%,calc(var(--landscape-height) * 16 / 9));
 }
 .showcase-row-landscape .showcase-tile video {height:var(--landscape-height)}
-.showcase-grid-recordings .showcase-tile figcaption {height:var(--caption-height);padding:3px 0 0}
-.showcase-grid-recordings .showcase-tile figcaption a {font-size:clamp(11px,1.05vw,14px);line-height:1.25}
+.showcase-grid-recordings .showcase-tile figcaption {
+ height:var(--caption-height);
+ padding:5px 0 0;
+ color:var(--body);
+}
+.showcase-grid-recordings .showcase-tile figcaption a {font-size:clamp(11px,1.05vw,14px);line-height:1.22}
 .showcase-grid-recordings .showcase-tile figcaption span {display:none}
-.showcase-lead .showcase-tile video {height:var(--feature-height)}
-.showcase-grid-recordings .showcase-lead figcaption {height:var(--feature-caption)}
-.showcase-grid-recordings .showcase-lead figcaption a {font-size:clamp(15px,1.55vw,23px);font-weight:760}
+.showcase-grid-recordings .showcase-lead video {
+ height:var(--feature-height);
+ border-radius:clamp(10px,1cqw,16px);
+ box-shadow:0 12px 28px color-mix(in srgb,var(--ink) 11%,transparent);
+}
+.showcase-grid-recordings .showcase-lead figcaption {
+ height:var(--feature-caption);
+ padding-block-start:7px;
+ color:var(--ink);
+}
+.showcase-grid-recordings .showcase-lead figcaption a {
+ display:inline-flex;
+ align-items:center;
+ gap:.55em;
+ font-size:clamp(16px,1.5vw,24px);
+ font-weight:760;
+}
+.showcase-lead figcaption a::after {
+ content:"";
+ inline-size:.42em;
+ block-size:.42em;
+ border-block-start:2px solid var(--accent);
+ border-inline-end:2px solid var(--accent);
+ transform:rotate(45deg);
+}
 .showcase-row-portrait .showcase-tile {flex:0 1 auto;min-inline-size:min(64px,100%);max-width:100%}
 .showcase-row-portrait .showcase-tile video {
  width:auto;
@@ -484,14 +525,14 @@ html {scroll-snap-type:y mandatory;scroll-padding-top:var(--portfolio-page-top)}
 }
 .showcase-row-portrait .showcase-tile figcaption {
  contain:inline-size;
- justify-content:center;
+ justify-content:flex-start;
 }
 @container (min-width:700px) or ((min-width:530px) and (max-height:360px)) {
  .showcase-grid-recordings {
-  --showcase-gap:clamp(12px,1.25cqw,20px);
-  --feature-caption:34px;
-  --caption-height:22px;
-  --feature-column:calc((100cqw - var(--showcase-gap)) * .55);
+  --showcase-gap:clamp(12px,1.15cqw,19px);
+  --feature-caption:37px;
+  --caption-height:24px;
+  --feature-column:calc((100cqw - var(--showcase-gap)) * .6);
   --support-column:calc(100cqw - var(--showcase-gap) - var(--feature-column));
   --feature-height:max(0px,min(calc(var(--feature-column) * .5625),calc(100cqh - var(--feature-caption))));
   --landscape-height:max(0px,min(
@@ -502,10 +543,16 @@ html {scroll-snap-type:y mandatory;scroll-padding-top:var(--portfolio-page-top)}
    calc((var(--support-column) - 2 * var(--showcase-gap)) * .6),
    calc(100cqh - var(--landscape-height) - 2 * var(--caption-height) - var(--showcase-gap))
   ));
-  grid-template-columns:minmax(0,11fr) minmax(0,9fr);
-  align-items:center;
-  align-content:center;
+  --showcase-height:max(
+   calc(var(--feature-height) + var(--feature-caption)),
+   calc(var(--landscape-height) + var(--portrait-height) + 2 * var(--caption-height) + var(--showcase-gap))
+  );
+  grid-template-columns:minmax(0,3fr) minmax(0,2fr);
+  align-items:start;
+  align-content:start;
+  padding-block-start:clamp(0px,calc(100cqh - var(--showcase-height)),32px);
  }
+ .showcase-row-portrait {justify-content:space-between}
 }
 .portfolio-layout .workbench-module {
  display:grid;
@@ -737,6 +784,9 @@ html {scroll-snap-type:y mandatory;scroll-padding-top:var(--portfolio-page-top)}
  .hero-abstract,.track-intro {font-size:15px}.hero-actions {margin-top:14px}
  .track {margin:52px auto}
  .section-heading-open h4 {font-size:clamp(28px,7.6vw,40px)}.section-heading-open p {margin-top:14px}
+ .hardware-demo .internship-heading {flex-direction:column;align-items:flex-start}
+ #hardware-title {text-align:start}
+ #hardware-title h4::after {margin-inline-start:0}
  .data-flow {gap:14px;margin:10px 0 13px}.data-flow li {padding:10px 0}
  .data-flow h5 {font-size:16px}.data-flow p,.recording-slot p {font-size:14px}
  .feature-grid {grid-template-columns:1fr;gap:28px}
@@ -810,15 +860,17 @@ html {scroll-snap-type:y mandatory;scroll-padding-top:var(--portfolio-page-top)}
       <div data-hardware-content>
         <div class="portfolio-module hardware-demo" role="region" aria-labelledby="internship-title" data-reveal-module tabindex="0">
           <header class="shell portfolio-chapter internship-heading" id="internships">
-            <p class="chapter-index">01</p>
-            <div id="shanghai-dansheng">
-              <h2 id="internship-title"><span>实习经历 -</span> <span id="internship-entry-title">上海旦生进化有限公司</span></h2>
+            <div class="internship-heading-intro">
+              <p class="chapter-index">01</p>
+              <div id="shanghai-dansheng">
+                <h2 id="internship-title"><span>实习经历 -</span> <span id="internship-entry-title">上海旦生进化有限公司</span></h2>
+              </div>
+            </div>
+            <div class="section-heading-open" id="hardware-title">
+              <h4 id="arm-title">机械臂实机功能</h4>
             </div>
           </header>
           <div id="hardware" class="hardware-block">
-            <header class="section-heading-open" id="hardware-title">
-              <h4 id="arm-title">机械臂实机功能</h4>
-            </header>
             <section id="motion-showcase" data-media-group aria-label="机械臂功能动态预览">
               <div class="showcase-grid showcase-grid-recordings"><div class="showcase-lead"><figure class="showcase-tile" data-feature="arm-sorting" data-media-kind="physical" data-orientation="landscape">
               <video controls muted loop playsinline preload="none" width="568" height="320"
