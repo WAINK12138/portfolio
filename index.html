@@ -446,39 +446,39 @@ html {scroll-snap-type:y mandatory;scroll-padding-top:var(--portfolio-page-top)}
 .showcase-grid:not(.showcase-grid-recordings) .showcase-tile {display:grid;min-block-size:0;grid-template-rows:minmax(0,1fr) auto}
 .showcase-grid:not(.showcase-grid-recordings) .showcase-tile video {height:100%;min-block-size:0;aspect-ratio:auto}
 .showcase-grid-recordings {
- --showcase-gap:clamp(8px,1.25cqw,16px);
- --feature-caption:30px;
- --caption-height:21px;
- --feature-height:min(48cqh,56.25cqw);
- --landscape-height:min(23cqh,calc((100cqw - var(--showcase-gap)) * .28125));
- --portrait-height:max(0px,min(calc(
-  100cqh - var(--feature-height) - var(--landscape-height) - var(--feature-caption)
-  - 2 * var(--caption-height) - 2 * var(--showcase-gap)
- ),calc((100cqw - 2 * var(--showcase-gap)) * .6)));
- grid-template-columns:minmax(0,1fr);
+ --showcase-gap:clamp(10px,1.35cqw,20px);
+ --caption-height:24px;
+ --showcase-inset:8px;
+ --gallery-width:100cqw;
+ --tile-row-height:calc((100cqh - var(--showcase-inset) - 2 * var(--showcase-gap)) / 3);
+ --landscape-height:max(0px,min(
+  calc((var(--gallery-width) - var(--showcase-gap)) * 9 / 28),
+  calc(var(--tile-row-height) - var(--caption-height))
+ ));
+ --portrait-height:max(0px,min(
+  calc(var(--landscape-height) * 1.58),
+  calc(var(--tile-row-height) - var(--caption-height))
+ ));
+ width:var(--gallery-width);
+ justify-self:center;
+ grid-template-columns:minmax(0,4fr) minmax(0,3fr);
+ align-items:start;
  align-content:start;
  gap:var(--showcase-gap);
+ padding-block-start:var(--showcase-inset);
 }
-.showcase-lead {
- width:min(100%,calc(var(--feature-height) * 16 / 9));
- justify-self:center;
-}
-.showcase-support {display:grid;min-width:0;gap:var(--showcase-gap)}
-.showcase-row-landscape {
+.showcase-row {
  display:grid;
- grid-template-columns:repeat(2,minmax(0,1fr));
+ grid-template-rows:repeat(3,var(--tile-row-height));
+ min-width:0;
  gap:var(--showcase-gap);
+ align-items:start;
  justify-items:center;
-}
-.showcase-row-portrait {
- display:flex;
- justify-content:center;
- align-items:flex-start;
- gap:var(--showcase-gap);
 }
 .showcase-grid-recordings .showcase-tile video {
  aspect-ratio:auto;
- border-radius:clamp(7px,.75cqw,11px);
+ border-radius:clamp(8px,.75cqw,13px);
+ box-shadow:0 5px 20px #10172514;
 }
 .showcase-row-landscape .showcase-tile {
  width:min(100%,calc(var(--landscape-height) * 16 / 9));
@@ -486,37 +486,27 @@ html {scroll-snap-type:y mandatory;scroll-padding-top:var(--portfolio-page-top)}
 .showcase-row-landscape .showcase-tile video {height:var(--landscape-height)}
 .showcase-grid-recordings .showcase-tile figcaption {
  height:var(--caption-height);
- padding:5px 0 0;
+ padding:6px 0 0;
  color:var(--body);
 }
-.showcase-grid-recordings .showcase-tile figcaption a {font-size:clamp(11px,1.05vw,14px);line-height:1.22}
-.showcase-grid-recordings .showcase-tile figcaption span {display:none}
-.showcase-grid-recordings .showcase-lead video {
- height:var(--feature-height);
- border-radius:clamp(10px,1cqw,16px);
- box-shadow:0 12px 28px color-mix(in srgb,var(--ink) 11%,transparent);
-}
-.showcase-grid-recordings .showcase-lead figcaption {
- height:var(--feature-caption);
- padding-block-start:7px;
- color:var(--ink);
-}
-.showcase-grid-recordings .showcase-lead figcaption a {
+.showcase-grid-recordings .showcase-tile figcaption a {
  display:inline-flex;
  align-items:center;
- gap:.55em;
- font-size:clamp(16px,1.5vw,24px);
- font-weight:760;
+ gap:.5em;
+ font-size:clamp(11px,1.1vw,15px);
+ line-height:1.2;
 }
-.showcase-lead figcaption a::after {
+.showcase-grid-recordings .showcase-tile figcaption a::after {
  content:"";
- inline-size:.42em;
- block-size:.42em;
- border-block-start:2px solid var(--accent);
- border-inline-end:2px solid var(--accent);
+ flex:none;
+ inline-size:.4em;
+ block-size:.4em;
+ border-block-start:1px solid var(--accent);
+ border-inline-end:1px solid var(--accent);
  transform:rotate(45deg);
 }
-.showcase-row-portrait .showcase-tile {flex:0 1 auto;min-inline-size:min(64px,100%);max-width:100%}
+.showcase-grid-recordings .showcase-tile figcaption span {display:none}
+.showcase-row-portrait .showcase-tile {width:fit-content;max-width:100%}
 .showcase-row-portrait .showcase-tile video {
  width:auto;
  height:var(--portrait-height);
@@ -527,32 +517,37 @@ html {scroll-snap-type:y mandatory;scroll-padding-top:var(--portfolio-page-top)}
  contain:inline-size;
  justify-content:flex-start;
 }
-@container (min-width:700px) or ((min-width:530px) and (max-height:360px)) {
+@container (min-width:700px) {
  .showcase-grid-recordings {
-  --showcase-gap:clamp(12px,1.15cqw,19px);
-  --feature-caption:37px;
-  --caption-height:24px;
-  --feature-column:calc((100cqw - var(--showcase-gap)) * .6);
-  --support-column:calc(100cqw - var(--showcase-gap) - var(--feature-column));
-  --feature-height:max(0px,min(calc(var(--feature-column) * .5625),calc(100cqh - var(--feature-caption))));
+  --caption-height:28px;
+  --gallery-width:min(100cqw,calc(1584px + 2 * var(--showcase-gap)));
+  --showcase-inset:clamp(12px,4.5cqh,36px);
+  --landscape-height:min(calc((var(--gallery-width) - 2 * var(--showcase-gap)) * .1875),42cqh);
+  --portrait-height:max(0px,min(
+   calc(var(--landscape-height) * 1.65),
+   46dvh,
+   calc(100cqh - var(--showcase-inset) - var(--landscape-height) - 2 * var(--caption-height) - var(--showcase-gap))
+  ));
+  grid-template-columns:minmax(0,1fr);
+ }
+ .showcase-row {grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto}
+}
+@container (min-width:530px) and (max-height:330px) {
+ .showcase-grid-recordings {
+  --showcase-inset:8px;
   --landscape-height:max(0px,min(
-   calc((var(--support-column) - var(--showcase-gap)) * .28125),
-   36cqh
+   calc(((var(--gallery-width) - var(--showcase-gap)) * .56 - 2 * var(--showcase-gap)) * .1875),
+   calc(100cqh - var(--showcase-inset) - var(--caption-height))
   ));
   --portrait-height:max(0px,min(
-   calc((var(--support-column) - 2 * var(--showcase-gap)) * .6),
-   calc(100cqh - var(--landscape-height) - 2 * var(--caption-height) - var(--showcase-gap))
+   calc(((var(--gallery-width) - var(--showcase-gap)) * .44 - 2 * var(--showcase-gap)) * .6),
+   calc(100cqh - var(--showcase-inset) - var(--caption-height))
   ));
-  --showcase-height:max(
-   calc(var(--feature-height) + var(--feature-caption)),
-   calc(var(--landscape-height) + var(--portrait-height) + 2 * var(--caption-height) + var(--showcase-gap))
-  );
-  grid-template-columns:minmax(0,3fr) minmax(0,2fr);
-  align-items:start;
-  align-content:start;
-  padding-block-start:clamp(0px,calc(100cqh - var(--showcase-height)),32px);
+  grid-template-columns:minmax(0,14fr) minmax(0,11fr);
+  align-items:center;
+  align-content:center;
  }
- .showcase-row-portrait {justify-content:space-between}
+ .showcase-row {grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto}
 }
 .portfolio-layout .workbench-module {
  display:grid;
@@ -872,11 +867,11 @@ html {scroll-snap-type:y mandatory;scroll-padding-top:var(--portfolio-page-top)}
           </header>
           <div id="hardware" class="hardware-block">
             <section id="motion-showcase" data-media-group aria-label="机械臂功能动态预览">
-              <div class="showcase-grid showcase-grid-recordings"><div class="showcase-lead"><figure class="showcase-tile" data-feature="arm-sorting" data-media-kind="physical" data-orientation="landscape">
+              <div class="showcase-grid showcase-grid-recordings"><div class="showcase-row showcase-row-landscape"><figure class="showcase-tile" data-feature="arm-sorting" data-media-kind="physical" data-orientation="landscape">
               <video controls muted loop playsinline preload="none" width="568" height="320"
                 aria-label="分类抓取 · 实机录像" poster="media/hardware/arm-sorting-physical.jpg?v=a9badf988832" src="media/hardware/arm-sorting-physical.mp4?v=71f7b1e54888"></video>
               <figcaption><a href="#arm-sorting">分类抓取</a><span>实机录像</span></figcaption>
-            </figure></div><div class="showcase-support"><div class="showcase-row showcase-row-landscape"><figure class="showcase-tile" data-feature="arm-countertop" data-media-kind="physical" data-orientation="landscape">
+            </figure><figure class="showcase-tile" data-feature="arm-countertop" data-media-kind="physical" data-orientation="landscape">
               <video controls muted loop playsinline preload="none" width="568" height="320"
                 aria-label="台面水渍擦拭 · 实机录像" poster="media/hardware/arm-countertop-physical.jpg?v=4156fe86d474" src="media/hardware/arm-countertop-physical.mp4?v=88acddb8980d"></video>
               <figcaption><a href="#arm-countertop">台面水渍擦拭</a><span>实机录像</span></figcaption>
@@ -896,7 +891,7 @@ html {scroll-snap-type:y mandatory;scroll-padding-top:var(--portfolio-page-top)}
               <video controls muted loop playsinline preload="none" width="540" height="960"
                 aria-label="积木叠高 · 实机录像" poster="media/hardware/arm-tower-physical.jpg?v=c1dde7600c93" src="media/hardware/arm-tower-physical.mp4?v=f7febd67d296"></video>
               <figcaption><a href="#arm-tower">积木叠高</a><span>实机录像</span></figcaption>
-            </figure></div></div></div>
+            </figure></div></div>
             </section>
             <p id="hardware-play-status" aria-live="polite"></p>
           </div>
