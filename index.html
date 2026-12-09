@@ -477,12 +477,53 @@ html {scroll-snap-type:y mandatory;scroll-padding-top:var(--portfolio-page-top)}
   align-content:center;
  }
 }
-.portfolio-layout .sorting-module {
+.portfolio-layout .workbench-module,.portfolio-layout .sorting-module {
  display:grid;
  align-content:safe center;
  gap:clamp(18px,3dvh,34px);
 }
-.sorting-module .section-heading-open {margin:0 auto}
+.workbench-module .section-heading-open,.sorting-module .section-heading-open {margin:0 auto}
+.workbench-overview {
+ display:grid;
+ grid-template-columns:minmax(0,2.4fr) minmax(225px,1fr);
+ align-items:center;
+ gap:clamp(18px,2.8vw,34px);
+}
+.workbench-figure {min-width:0;margin:0}
+.workbench-figure img {
+ display:block;
+ width:100%;
+ height:auto;
+ max-block-size:min(60dvh,560px);
+ object-fit:contain;
+ border-radius:9px;
+ background:#161b20;
+}
+.workbench-figure figcaption {display:flex;justify-content:flex-end;margin-top:6px}
+.workbench-notes {
+ display:grid;
+ gap:clamp(15px,2dvh,23px);
+ min-width:0;
+ margin:0;
+ padding-inline-start:clamp(14px,1.8vw,24px);
+ border-inline-start:1px solid var(--line);
+}
+.workbench-notes dt {font-size:clamp(14px,1.25vw,18px);font-weight:700}
+.workbench-notes dd {margin:4px 0 0;color:var(--body);font-size:clamp(14px,1.18vw,16px);line-height:1.65}
+.workbench-image-dialog {width:min(1440px,calc(100% - 24px))}
+.workbench-dialog-bar {display:flex;justify-content:flex-end;padding:8px 10px}
+.workbench-image-dialog img {
+ display:block;
+ width:100%;
+ max-block-size:calc(100dvh - 90px);
+ object-fit:contain;
+ background:#161b20;
+}
+@media (max-width:720px) {
+ .portfolio-layout .workbench-module {gap:14px}
+ .workbench-overview {grid-template-columns:minmax(0,1fr);gap:13px}
+ .workbench-notes {gap:10px;padding:10px 0 0;border-inline-start:0;border-block-start:1px solid var(--line)}
+}
 .sorting-detail-grid {
  display:grid;
  grid-template-columns:repeat(2,minmax(0,1fr)) minmax(215px,.8fr);
@@ -710,6 +751,7 @@ html {scroll-snap-type:y mandatory;scroll-padding-top:var(--portfolio-page-top)}
                     <a class="portfolio-toc-entry" href="#shanghai-dansheng"><svg class="ic" aria-hidden="true"><use href="#i-file"/></svg>上海旦生实习</a>
                     <ul class="portfolio-toc-sections">
                       <li><a href="#hardware">实机演示</a></li>
+                      <li><a href="#workbench">可视化界面</a></li>
                       <li><a href="#arm-sorting">分类抓取详情</a></li>
                       <li><a href="#hardware-group-1">功能说明</a></li>
                       <li><a href="#simulator">模拟器</a></li>
@@ -779,6 +821,30 @@ html {scroll-snap-type:y mandatory;scroll-padding-top:var(--portfolio-page-top)}
             <p id="hardware-play-status" aria-live="polite"></p>
           </div>
         </div>
+        <section class="portfolio-module workbench-module" id="workbench" aria-labelledby="workbench-title" data-reveal-module tabindex="0">
+          <header class="section-heading-open">
+            <h4 id="workbench-title">可视化交互界面</h4>
+          </header>
+          <div class="workbench-overview">
+            <figure class="workbench-figure">
+              <img id="workbench-preview" src="media/hardware/workbench-overview.webp?v=927b89a410e1" width="1600" height="1000" alt="NOVA5 桌面工作台，展示双相机预览、目标选择、工作平面和抓放参数" loading="lazy" decoding="async">
+              <figcaption>
+                <button class="gallery-link" type="button" id="workbench-image-open" aria-haspopup="dialog" aria-controls="workbench-image-dialog">查看界面全图<svg class="ic" aria-hidden="true"><use href="#i-expand"/></svg></button>
+              </figcaption>
+            </figure>
+            <dl class="workbench-notes">
+              <div><dt>设备与任务</dt><dd>从顶部切换设备工作台、手柄控制、定点抓取和视觉分类抓取，查看机械臂使能与任务状态。</dd></div>
+              <div><dt>相机与目标</dt><dd>并排查看两路相机画面，在视觉预览中确认物品类别、识别位置和抓取目标。</dd></div>
+              <div><dt>参数与反馈</dt><dd>设置工作平面、识别模型和运动参数，预览抓放动作，并查看执行状态与运行记录。</dd></div>
+            </dl>
+          </div>
+          <dialog class="workbench-image-dialog" id="workbench-image-dialog" aria-label="NOVA5 工作台全图">
+            <form class="workbench-dialog-bar" method="dialog">
+              <button class="icon-btn" type="submit" aria-label="关闭工作台全图" autofocus><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button>
+            </form>
+            <img alt="NOVA5 桌面工作台全图">
+          </dialog>
+        </section>
         <section class="portfolio-module sorting-module" id="arm-sorting" aria-labelledby="arm-sorting-title" data-reveal-module tabindex="0">
           <header class="section-heading-open">
             <h4 id="arm-sorting-title">分类抓取</h4>
@@ -1567,6 +1633,19 @@ if (canObserve) {
   window.addEventListener('scroll', updateVisible, {passive: true});
   window.addEventListener('resize', updateVisible);
   updateVisible();
+}
+
+const workbenchImageDialog = byId('workbench-image-dialog');
+if (workbenchImageDialog) {
+  const preview = byId('workbench-preview');
+  const fullImage = workbenchImageDialog.querySelector('img');
+  byId('workbench-image-open').addEventListener('click', () => {
+    fullImage.src = preview.currentSrc || preview.src;
+    workbenchImageDialog.showModal();
+  });
+  workbenchImageDialog.addEventListener('click', event => {
+    if (event.target === workbenchImageDialog) workbenchImageDialog.close();
+  });
 }
 
 for (const link of document.querySelectorAll('[data-filter-group]')) {
