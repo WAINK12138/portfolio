@@ -591,10 +591,100 @@ html {scroll-snap-type:y mandatory;scroll-padding-top:var(--portfolio-page-top)}
  object-fit:contain;
  background:#161b20;
 }
+.portfolio-layout .workbench-gallery {
+ align-content:safe center;
+ gap:clamp(12px,2dvh,22px);
+}
+.workbench-gallery .section-heading-open h4::after {margin-block-start:12px}
+.workbench-categories {
+ display:flex;
+ justify-content:center;
+ flex-wrap:wrap;
+ gap:4px clamp(8px,1.6vw,24px);
+ border-block-end:1px solid var(--line);
+}
+.workbench-categories button {
+ min-height:42px;
+ padding:6px clamp(8px,1.2vw,18px);
+ border-block-end:2px solid transparent;
+ color:var(--body);
+ font-size:clamp(13px,1.15vw,16px);
+ font-weight:650;
+}
+.workbench-categories button:hover,.workbench-categories button[aria-pressed="true"] {
+ color:var(--accent);
+}
+.workbench-categories button[aria-pressed="true"] {border-block-end-color:currentColor}
+.workbench-gallery-layout {
+ display:grid;
+ grid-template-columns:minmax(0,2.65fr) minmax(236px,1fr);
+ align-items:start;
+ gap:clamp(14px,2vw,28px);
+}
+.workbench-stage {
+ position:relative;
+ display:block;
+ width:100%;
+ padding:0;
+ border-radius:12px;
+ cursor:zoom-in;
+}
+.workbench-stage img {border-radius:inherit}
+.workbench-stage-icon {
+ position:absolute;
+ inset:auto 10px 10px auto;
+ display:grid;
+ place-items:center;
+ width:34px;
+ height:34px;
+ border-radius:8px;
+ background:#152233ed;
+ color:#fff;
+ border:1px solid #a3b7c665;
+}
+.workbench-gallery-sidebar {min-width:0}
+.workbench-current {margin:0 0 clamp(10px,1.7dvh,17px)}
+.workbench-current h5 {margin:0;color:var(--ink);font-size:clamp(17px,1.5vw,23px);line-height:1.35}
+.workbench-current p {margin:5px 0 0;color:var(--body);font-size:clamp(13px,1.1vw,16px);line-height:1.6}
+.workbench-views {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.workbench-view {
+ display:grid;
+ min-width:0;
+ gap:5px;
+ align-content:start;
+ padding:4px 4px 6px;
+ border:1px solid var(--line);
+ border-radius:8px;
+ background:var(--surface);
+ color:var(--body);
+ text-align:start;
+ font-size:clamp(11px,1vw,13px);
+ line-height:1.35;
+}
+.workbench-view img {
+ display:block;
+ width:100%;
+ aspect-ratio:144 / 77;
+ object-fit:contain;
+ border-radius:4px;
+ background:#161b20;
+}
+.workbench-view span {padding-inline:3px;overflow-wrap:anywhere}
+.workbench-view:is(:hover,[aria-pressed="true"]) {border-color:var(--accent);color:var(--accent)}
+.workbench-view[aria-pressed="true"] {background:var(--soft);font-weight:700}
+.workbench-gallery .workbench-dialog-bar {justify-content:space-between;align-items:center;color:var(--ink)}
 @media (max-width:720px) {
  .portfolio-layout .workbench-module {gap:14px}
  .workbench-overview {grid-template-columns:minmax(0,1fr);gap:13px}
  .workbench-notes {gap:10px;padding:10px 0 0;border-inline-start:0;border-block-start:1px solid var(--line)}
+ .portfolio-layout .workbench-gallery {align-content:start;padding-block-start:clamp(20px,4dvh,34px)}
+ .workbench-gallery-layout {grid-template-columns:minmax(0,1fr);gap:12px}
+ .workbench-views {grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+}
+@media (max-width:420px) {
+ .workbench-categories {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
+ .workbench-categories button {padding-inline:0}
+ .workbench-stage-icon {width:30px;height:30px;inset:auto 7px 7px auto}
 }
 .portfolio-layout :is(.sorting-module,.cleaning-module) {
  display:grid;
@@ -947,28 +1037,88 @@ html {scroll-snap-type:y mandatory;scroll-padding-top:var(--portfolio-page-top)}
             <p id="hardware-play-status" aria-live="polite"></p>
           </div>
         </div>
-        <section class="portfolio-module workbench-module" id="workbench" aria-labelledby="workbench-title" data-reveal-module tabindex="0">
+        <section class="portfolio-module workbench-module workbench-gallery" id="workbench" aria-labelledby="workbench-title" data-reveal-module tabindex="0">
           <header class="section-heading-open">
             <h4 id="workbench-title">可视化交互界面</h4>
           </header>
-          <div class="workbench-overview">
+          <div class="workbench-categories" role="group" aria-label="界面分类"><button type="button" aria-controls="workbench-views-0" aria-pressed="true">设备与控制</button><button type="button" aria-controls="workbench-views-1" aria-pressed="false">抓取与清洁</button><button type="button" aria-controls="workbench-views-2" aria-pressed="false">示教与训练</button><button type="button" aria-controls="workbench-views-3" aria-pressed="false">应用与互动</button></div>
+          <div class="workbench-gallery-layout">
             <figure class="workbench-figure">
-              <img id="workbench-preview" src="media/hardware/workbench-overview.webp?v=927b89a410e1" width="1600" height="1000" alt="NOVA5 桌面工作台，展示双相机预览、目标选择、工作平面和抓放参数" loading="lazy" decoding="async">
-              <figcaption>
-                <button class="gallery-link" type="button" id="workbench-image-open" aria-haspopup="dialog" aria-controls="workbench-image-dialog">查看界面全图<svg class="ic" aria-hidden="true"><use href="#i-expand"/></svg></button>
-              </figcaption>
+              <button class="workbench-stage" id="workbench-image-open" type="button" aria-label="放大当前截图" aria-haspopup="dialog" aria-controls="workbench-image-dialog">
+                <img id="workbench-preview" src="media/workbench/device.webp?v=91956e44db30" width="1440" height="770" alt="设备工作台界面" loading="lazy" decoding="async">
+                <span class="workbench-stage-icon" aria-hidden="true"><svg class="ic"><use href="#i-expand"/></svg></span>
+              </button>
             </figure>
-            <dl class="workbench-notes">
-              <div><dt>设备与任务</dt><dd>从顶部切换设备工作台、手柄控制、定点抓取和视觉分类抓取，查看机械臂使能与任务状态。</dd></div>
-              <div><dt>相机与目标</dt><dd>并排查看两路相机画面，在视觉预览中确认物品类别、识别位置和抓取目标。</dd></div>
-              <div><dt>参数与反馈</dt><dd>设置工作平面、识别模型和运动参数，预览抓放动作，并查看执行状态与运行记录。</dd></div>
-            </dl>
+            <div class="workbench-gallery-sidebar">
+              <div class="workbench-current" aria-live="polite">
+                <h5 id="workbench-view-title">设备工作台</h5>
+                <p id="workbench-view-description">并排查看腕部与桌面相机、深度图和机械臂三维姿态。左侧控制夹爪，下方可对六个关节单独点动。</p>
+              </div>
+              <div class="workbench-views" id="workbench-views-0" role="group" aria-label="设备与控制的截图"><button class="workbench-view" type="button" aria-pressed="true"
+              data-image="media/workbench/device.webp?v=91956e44db30" data-description="并排查看腕部与桌面相机、深度图和机械臂三维姿态。左侧控制夹爪，下方可对六个关节单独点动。">
+                <img src="media/workbench/device-thumb.webp?v=f10bca245e26" alt="" loading="lazy" decoding="async">
+                <span>设备工作台</span>
+              </button><button class="workbench-view" type="button" aria-pressed="false"
+              data-image="media/workbench/controller.webp?v=36af0743e7cc" data-description="支持连续移动和固定步长点动。操作者可切换控制坐标系，同时查看关节角、法兰位姿和双相机画面。">
+                <img src="media/workbench/controller-thumb.webp?v=c16013fb316b" alt="" loading="lazy" decoding="async">
+                <span>手柄控制</span>
+              </button><button class="workbench-view" type="button" aria-pressed="false"
+              data-image="media/workbench/more.webp?v=0ab43ce114cc" data-description="集中进入模型训练、沏茶、语音控制、交互功能和演示拍摄计划。">
+                <img src="media/workbench/more-thumb.webp?v=de1ca214a9e6" alt="" loading="lazy" decoding="async">
+                <span>更多功能入口</span>
+              </button></div><div class="workbench-views" id="workbench-views-1" role="group" aria-label="抓取与清洁的截图" hidden><button class="workbench-view" type="button" aria-pressed="false"
+              data-image="media/workbench/sorting.webp?v=2e0888666876" data-description="设定工作平面和识别模型，在双相机画面中选择目标，再预览抓取位置和类别放置点。">
+                <img src="media/workbench/sorting-thumb.webp?v=c33a65400bc9" alt="" loading="lazy" decoding="async">
+                <span>视觉分类抓取</span>
+              </button><button class="workbench-view" type="button" aria-pressed="false"
+              data-image="media/workbench/cleaning.webp?v=7c347bd7d5d9" data-description="记录清洁与工具观察位，通过腕部相机预览目标。任务开始后，可查看计划路线和已执行轨迹。">
+                <img src="media/workbench/cleaning-thumb.webp?v=9a5aac8101e9" alt="" loading="lazy" decoding="async">
+                <span>清洁任务</span>
+              </button><button class="workbench-view" type="button" aria-pressed="false"
+              data-image="media/workbench/cleaning-settings.webp?v=0955d434c00c" data-description="在同一界面调整刷擦速度、工具下压距离、水渍外扩范围和往复次数。">
+                <img src="media/workbench/cleaning-settings-thumb.webp?v=74131bd44f8c" alt="" loading="lazy" decoding="async">
+                <span>清洁参数</span>
+              </button></div><div class="workbench-views" id="workbench-views-2" role="group" aria-label="示教与训练的截图" hidden><button class="workbench-view" type="button" aria-pressed="false"
+              data-image="media/workbench/demonstration.webp?v=8b4adf6e71ff" data-description="同步回看腕部与桌面视频及关节数据。时间轴标出保留与排除区间，复核后可导出 LeRobot 数据。">
+                <img src="media/workbench/demonstration-thumb.webp?v=b59fee982199" alt="" loading="lazy" decoding="async">
+                <span>双相机示教采集</span>
+              </button><button class="workbench-view" type="button" aria-pressed="false"
+              data-image="media/workbench/training.webp?v=b5bd0cdee91f" data-description="把采图、清洗、分割预标注、Labelme 复核和模型训练串在一起。训练结果可加载到 RGB 预览中验证。">
+                <img src="media/workbench/training-thumb.webp?v=037d64b0730a" alt="" loading="lazy" decoding="async">
+                <span>模型训练</span>
+              </button></div><div class="workbench-views" id="workbench-views-3" role="group" aria-label="应用与互动的截图" hidden><button class="workbench-view" type="button" aria-pressed="false"
+              data-image="media/workbench/tea.webp?v=724042747345" data-description="记录安全点、夹取与放置点、抬起点和倒水姿态，并分别设定搬运速度、倒水速度及停留时间。">
+                <img src="media/workbench/tea-thumb.webp?v=db4426d42ccc" alt="" loading="lazy" decoding="async">
+                <span>沏茶四点示教</span>
+              </button><button class="workbench-view" type="button" aria-pressed="false"
+              data-image="media/workbench/voice.webp?v=acaf53991c06" data-description="配置唤醒、收音和语音回复，在对话区查看指令与执行状态，也可用文字测试对话。">
+                <img src="media/workbench/voice-thumb.webp?v=bfce579fea9a" alt="" loading="lazy" decoding="async">
+                <span>语音控制</span>
+              </button><button class="workbench-view" type="button" aria-pressed="false"
+              data-image="media/workbench/gestures.webp?v=87edbd60bae2" data-description="记录问候等动作的关键姿势，通过三维视图预览，也可在连接设备后执行示教动作。">
+                <img src="media/workbench/gestures-thumb.webp?v=a1ed0e2527b8" alt="" loading="lazy" decoding="async">
+                <span>交互动作示教</span>
+              </button><button class="workbench-view" type="button" aria-pressed="false"
+              data-image="media/workbench/blocks.webp?v=442214ff4165" data-description="从同一入口选择叠高挑战或按图搭建，可使用视觉识别或按预设位置取料。">
+                <img src="media/workbench/blocks-thumb.webp?v=82a10d817c55" alt="" loading="lazy" decoding="async">
+                <span>积木任务入口</span>
+              </button><button class="workbench-view" type="button" aria-pressed="false"
+              data-image="media/workbench/stacking.webp?v=797c33020567" data-description="在腕部相机中识别方块，并结合已设置的工作平面和底座位置逐层放置，界面显示完成层数。">
+                <img src="media/workbench/stacking-thumb.webp?v=731d5bb478d7" alt="" loading="lazy" decoding="async">
+                <span>积木叠高</span>
+              </button><button class="workbench-view" type="button" aria-pressed="false"
+              data-image="media/workbench/building.webp?v=acf8886100f2" data-description="编辑或选用搭建图纸，在识别画面中核对方块，并查看已放置数量和当前搭建状态。">
+                <img src="media/workbench/building-thumb.webp?v=a17065990575" alt="" loading="lazy" decoding="async">
+                <span>按图搭积木</span>
+              </button></div>
+            </div>
           </div>
-          <dialog class="workbench-image-dialog" id="workbench-image-dialog" aria-label="NOVA5 工作台全图">
+          <dialog class="workbench-image-dialog" id="workbench-image-dialog" aria-labelledby="workbench-dialog-title">
             <form class="workbench-dialog-bar" method="dialog">
-              <button class="icon-btn" type="submit" aria-label="关闭工作台全图" autofocus><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button>
+              <strong id="workbench-dialog-title"></strong>
+              <button class="icon-btn" type="submit" aria-label="关闭界面全图" autofocus><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button>
             </form>
-            <img alt="NOVA5 桌面工作台全图">
+            <img alt="">
           </dialog>
         </section>
         <section class="portfolio-module sorting-module" id="arm-sorting" aria-labelledby="arm-sorting-title" data-reveal-module tabindex="0">
@@ -1829,8 +1979,39 @@ const workbenchImageDialog = byId('workbench-image-dialog');
 if (workbenchImageDialog) {
   const preview = byId('workbench-preview');
   const fullImage = workbenchImageDialog.querySelector('img');
+  const workbench = byId('workbench');
+  const viewTitle = byId('workbench-view-title');
+  const viewDescription = byId('workbench-view-description');
+  const dialogTitle = byId('workbench-dialog-title');
+  const categories = [...workbench.querySelectorAll('.workbench-categories button')];
+  const views = [...workbench.querySelectorAll('.workbench-view')];
+
+  function selectView(choice) {
+    for (const button of views) button.setAttribute('aria-pressed', String(button === choice));
+    const title = choice.querySelector('span').textContent;
+    preview.src = choice.dataset.image;
+    preview.alt = title + '界面';
+    viewTitle.textContent = title;
+    viewDescription.textContent = choice.dataset.description;
+  }
+
+  for (const choice of views) choice.addEventListener('click', () => selectView(choice));
+  for (const category of categories) {
+    category.addEventListener('click', () => {
+      if (category.getAttribute('aria-pressed') === 'true') return;
+      for (const button of categories) {
+        const selected = button === category;
+        button.setAttribute('aria-pressed', String(selected));
+        const panel = byId(button.getAttribute('aria-controls'));
+        panel.hidden = !selected;
+        if (selected) selectView(panel.querySelector('.workbench-view'));
+      }
+    });
+  }
   byId('workbench-image-open').addEventListener('click', () => {
-    fullImage.src = preview.currentSrc || preview.src;
+    fullImage.src = preview.src;
+    fullImage.alt = preview.alt;
+    if (dialogTitle) dialogTitle.textContent = viewTitle.textContent;
     workbenchImageDialog.showModal();
   });
   workbenchImageDialog.addEventListener('click', event => {
