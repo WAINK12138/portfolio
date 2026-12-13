@@ -673,6 +673,16 @@ html {scroll-snap-type:y mandatory;scroll-padding-top:var(--portfolio-page-top)}
 .workbench-view:is(:hover,[aria-pressed="true"]) {border-color:var(--accent);color:var(--accent)}
 .workbench-view[aria-pressed="true"] {background:var(--soft);font-weight:700}
 .workbench-gallery .workbench-dialog-bar {justify-content:space-between;align-items:center;color:var(--ink)}
+.workbench-recording-open {margin:0 0 12px}
+.workbench-recording-dialog {width:min(1200px,calc(100% - 24px))}
+.workbench-recording-dialog video {
+ display:block;
+ width:100%;
+ max-block-size:calc(100dvh - 90px);
+ aspect-ratio:16 / 9;
+ object-fit:contain;
+ background:#161b20;
+}
 @media (max-width:720px) {
  .portfolio-layout .workbench-module {gap:14px}
  .workbench-overview {grid-template-columns:minmax(0,1fr);gap:13px}
@@ -1054,6 +1064,10 @@ html {scroll-snap-type:y mandatory;scroll-padding-top:var(--portfolio-page-top)}
                 <h5 id="workbench-view-title">设备工作台</h5>
                 <p id="workbench-view-description">并排查看腕部与桌面相机、深度图和机械臂三维姿态。左侧控制夹爪，下方可对六个关节单独点动。</p>
               </div>
+              <button class="chapter-link workbench-recording-open" id="workbench-recording-open" type="button"
+                aria-haspopup="dialog" aria-controls="workbench-recording-dialog" hidden>
+                <svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>播放录屏
+              </button>
               <div class="workbench-views" id="workbench-views-0" role="group" aria-label="设备与控制的截图"><button class="workbench-view" type="button" aria-pressed="true"
               data-image="media/workbench/device.webp?v=91956e44db30" data-description="并排查看腕部与桌面相机、深度图和机械臂三维姿态。左侧控制夹爪，下方可对六个关节单独点动。">
                 <img src="media/workbench/device-thumb.webp?v=f10bca245e26" alt="" loading="lazy" decoding="async">
@@ -1070,7 +1084,7 @@ html {scroll-snap-type:y mandatory;scroll-padding-top:var(--portfolio-page-top)}
               data-image="media/workbench/sorting.webp?v=2e0888666876" data-description="设定工作平面和识别模型，在双相机画面中选择目标，再预览抓取位置和类别放置点。">
                 <img src="media/workbench/sorting-thumb.webp?v=c33a65400bc9" alt="" loading="lazy" decoding="async">
                 <span>视觉分类抓取</span>
-              </button><button class="workbench-view" type="button" aria-pressed="false"
+              </button><button class="workbench-view" type="button" aria-pressed="false" data-workbench-recording
               data-image="media/workbench/cleaning.webp?v=7c347bd7d5d9" data-description="记录清洁与工具观察位，通过腕部相机预览目标。任务开始后，可查看计划路线和已执行轨迹。">
                 <img src="media/workbench/cleaning-thumb.webp?v=9a5aac8101e9" alt="" loading="lazy" decoding="async">
                 <span>清洁任务</span>
@@ -1119,6 +1133,13 @@ html {scroll-snap-type:y mandatory;scroll-padding-top:var(--portfolio-page-top)}
               <button class="icon-btn" type="submit" aria-label="关闭界面全图" autofocus><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button>
             </form>
             <img alt="">
+          </dialog>
+          <dialog class="workbench-image-dialog workbench-recording-dialog" id="workbench-recording-dialog" aria-labelledby="workbench-recording-title">
+            <form class="workbench-dialog-bar" method="dialog">
+              <strong id="workbench-recording-title">模拟清洁录屏</strong>
+              <button class="icon-btn" type="submit" aria-label="关闭录屏" autofocus><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button>
+            </form>
+            <video controls playsinline preload="none" src="media/workbench/cleaning-demo.mp4?v=8dcf6a035109" aria-label="NOVA5 模拟清洁界面录屏"></video>
           </dialog>
         </section>
         <section class="portfolio-module sorting-module" id="arm-sorting" aria-labelledby="arm-sorting-title" data-reveal-module tabindex="0">
@@ -1985,6 +2006,8 @@ if (workbenchImageDialog) {
   const dialogTitle = byId('workbench-dialog-title');
   const categories = [...workbench.querySelectorAll('.workbench-categories button')];
   const views = [...workbench.querySelectorAll('.workbench-view')];
+  const recordingButton = byId('workbench-recording-open');
+  const recordingDialog = byId('workbench-recording-dialog');
 
   function selectView(choice) {
     for (const button of views) button.setAttribute('aria-pressed', String(button === choice));
@@ -1993,6 +2016,7 @@ if (workbenchImageDialog) {
     preview.alt = title + '界面';
     viewTitle.textContent = title;
     viewDescription.textContent = choice.dataset.description;
+    if (recordingButton) recordingButton.hidden = !choice.hasAttribute('data-workbench-recording');
   }
 
   for (const choice of views) choice.addEventListener('click', () => selectView(choice));
@@ -2017,6 +2041,16 @@ if (workbenchImageDialog) {
   workbenchImageDialog.addEventListener('click', event => {
     if (event.target === workbenchImageDialog) workbenchImageDialog.close();
   });
+  if (recordingDialog) {
+    const video = recordingDialog.querySelector('video');
+    recordingButton.addEventListener('click', () => {
+      recordingDialog.showModal();
+      video.play().catch(() => {
+        // The native controls remain available if autoplay is blocked.
+      });
+    });
+    recordingDialog.addEventListener('close', () => video.pause());
+  }
 }
 
 for (const link of document.querySelectorAll('[data-filter-group]')) {
