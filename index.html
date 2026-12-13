@@ -741,7 +741,33 @@ html {scroll-snap-type:y mandatory;scroll-padding-top:var(--portfolio-page-top)}
  grid-template-columns:repeat(2,minmax(0,1fr));
  gap:clamp(9px,1.3vw,18px);
 }
-#cleaning-gui {grid-area:gui}
+.cleaning-recordings {grid-area:gui;min-width:0}
+.cleaning-recordings h5 {
+ margin:0 0 7px;
+ color:var(--body);
+ font-size:clamp(13px,1.2vw,17px);
+ line-height:1.4;
+}
+.cleaning-recording-switch {
+ display:flex;
+ flex-wrap:wrap;
+ gap:6px;
+ margin-block-end:8px;
+}
+.cleaning-recording-switch button {
+ min-height:32px;
+ padding:3px 10px;
+ border:1px solid var(--line);
+ border-radius:8px;
+ color:var(--body);
+ font-size:clamp(12px,1vw,14px);
+ font-weight:650;
+}
+.cleaning-recording-switch button:is(:hover,[aria-pressed="true"]) {
+ border-color:var(--accent);
+ color:var(--accent);
+}
+.cleaning-recording-switch button[aria-pressed="true"] {background:var(--soft)}
 .cleaning-explanation {
  grid-area:notes;
  border-block-start:1px solid var(--line);
@@ -800,7 +826,7 @@ html {scroll-snap-type:y mandatory;scroll-padding-top:var(--portfolio-page-top)}
   animation:portfolio-page-fade-in var(--reveal-duration) ease-out backwards;
  }
  .sorting-module.is-revealed .sorting-side .sorting-clip {animation-delay:220ms}
- .cleaning-module.is-revealed #cleaning-gui {animation-delay:220ms}
+ .cleaning-module.is-revealed .cleaning-recordings {animation-delay:220ms}
  .sorting-module.is-revealed .sorting-explanation,
  .cleaning-module.is-revealed .cleaning-explanation {animation-delay:440ms}
  .research-hero.is-revealed > .shell {animation-duration:1.2s}
@@ -1170,10 +1196,19 @@ html {scroll-snap-type:y mandatory;scroll-padding-top:var(--portfolio-page-top)}
                 <video controls muted loop playsinline preload="none" width="568" height="320" aria-label="台面清洁实机演示" src="media/hardware/arm-countertop-web.mp4?v=2c61e420ca66" poster="media/hardware/arm-countertop-physical.jpg?v=4156fe86d474"></video>
               </figure>
             </div>
-            <figure class="cleaning-clip" id="cleaning-gui" data-media-group>
-              <figcaption>清洁工作台 GUI 录屏</figcaption>
-              <video controls muted loop playsinline preload="none" width="1600" height="900" aria-label="模拟清洁工作台录屏，展示目标识别、路线预览和擦拭进度" src="media/hardware/arm-cleaning-gui.mp4?v=8dcf6a035109" poster="media/hardware/arm-cleaning-gui.jpg?v=8357e2062864"></video>
-            </figure>
+            <div class="cleaning-recordings" role="group" aria-labelledby="cleaning-recordings-title">
+              <h5 id="cleaning-recordings-title">清洁工作台 GUI 录屏</h5>
+              <div class="cleaning-recording-switch" role="group" aria-label="选择清洁录屏">
+                <button type="button" aria-controls="cleaning-gui" aria-pressed="true">坐圈先刷后擦</button>
+                <button type="button" aria-controls="cleaning-gui-simulation" aria-pressed="false">模拟清洁演示</button>
+              </div>
+              <figure class="cleaning-clip" id="cleaning-gui" data-media-group>
+                <video controls muted loop playsinline preload="none" width="1280" height="720" aria-label="清洁工作台录屏，演示坐圈先刷后擦" src="media/hardware/arm-cleaning-gui.mp4?v=785c7ee6037a" poster="media/hardware/arm-cleaning-gui.jpg?v=4d6d1f542873"></video>
+              </figure>
+              <figure class="cleaning-clip" id="cleaning-gui-simulation" data-media-group hidden>
+                <video controls muted loop playsinline preload="none" width="1600" height="900" aria-label="模拟清洁工作台录屏，展示目标识别、路线预览和擦拭进度" src="media/hardware/arm-cleaning-simulation.mp4?v=8dcf6a035109" poster="media/hardware/arm-cleaning-simulation.jpg?v=8357e2062864"></video>
+              </figure>
+            </div>
             <div class="cleaning-explanation">
               <div class="cleaning-explanation-heading">
                 <h5>功能与实现</h5>
@@ -1894,6 +1929,7 @@ hardware.addEventListener('playing', event => {
 hardware.addEventListener('error', updatePlayback, true);
 
 function setGroupVisible(group, visible) {
+  visible = visible && !group.hidden;
   if (visible === visibleGroups.has(group)) return;
   if (visible) visibleGroups.add(group);
   else visibleGroups.delete(group);
@@ -1973,6 +2009,24 @@ if (canObserve) {
   window.addEventListener('scroll', updateVisible, {passive: true});
   window.addEventListener('resize', updateVisible);
   updateVisible();
+}
+
+const cleaningRecordingChoices = [...document.querySelectorAll('.cleaning-recording-switch button')];
+for (const choice of cleaningRecordingChoices) {
+  choice.addEventListener('click', () => {
+    const current = cleaningRecordingChoices.find(button => button.getAttribute('aria-pressed') === 'true');
+    if (choice === current) return;
+    const currentRecording = byId(current.getAttribute('aria-controls'));
+    const selectedRecording = byId(choice.getAttribute('aria-controls'));
+    const visible = visibleGroups.has(currentRecording);
+
+    current.setAttribute('aria-pressed', 'false');
+    currentRecording.hidden = true;
+    setGroupVisible(currentRecording, false);
+    choice.setAttribute('aria-pressed', 'true');
+    selectedRecording.hidden = false;
+    setGroupVisible(selectedRecording, visible);
+  });
 }
 
 const workbenchImageDialog = byId('workbench-image-dialog');
