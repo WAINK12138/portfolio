@@ -676,17 +676,54 @@ figure {min-width:0;margin:0}
  gap:var(--frame-gap);
 }
 .cleaning-recordings .cleaning-clip:only-child {grid-column:1 / -1;width:calc((100% - var(--frame-gap))/2);justify-self:center}
-.blocks-detail-grid {
- display:grid;
- grid-template-columns:minmax(0,min(26%,28dvh,240px)) minmax(0,1fr);
- align-items:start;
- gap:var(--frame-gap);
- width:min(100%,calc((100dvh - var(--slide-head) - var(--slide-gap) - var(--caption-h) - 40px) * 16 / 9 + min(28dvh,240px) + var(--frame-gap)));
- justify-self:center;
+/* One physical recording and its matching workbench per row. */
+.blocks-module {
+ --pair-gap:clamp(14px,2.6dvh,32px);
+ --clip-height:min(29cqw,calc((100dvh - var(--slide-head) - var(--slide-gap) - var(--pair-gap) - 2px) / 2));
+ --pair-width:min(100%,calc(var(--clip-height) * 2.341 + 2 * var(--frame-gap) + 420px));
+ justify-items:center;
 }
-.portfolio-module .blocks-physical video {aspect-ratio:9 / 20}
-.blocks-screen {min-width:0}
-
+.blocks-module > * {width:var(--pair-width)}
+.blocks-detail-grid {display:grid;gap:var(--pair-gap);counter-reset:pair}
+.block-pair {
+ display:grid;
+ grid-template-columns:calc(var(--clip-height) * .5625) calc(var(--clip-height) * 16 / 9) minmax(0,1fr);
+ align-items:center;
+ gap:var(--frame-gap);
+ counter-increment:pair;
+}
+.blocks-module .blocks-physical {align-items:center}
+.portfolio-module.blocks-module .blocks-physical video {width:auto;height:var(--clip-height);aspect-ratio:auto}
+.blocks-copy {padding-inline-start:clamp(0px,1cqw,24px)}
+.blocks-copy h5 {font-size:clamp(18px,1.85cqw,28px);line-height:1.4;letter-spacing:-.02em}
+.blocks-copy h5:before {
+ content:counter(pair,decimal-leading-zero);
+ color:var(--accent);
+ font:600 .75em/1 var(--mono);
+ margin-right:12px;
+}
+.blocks-copy .blocks-caption {margin-top:12px;max-width:22em}
+@container (max-width:900px) {
+ .blocks-module {--clip-height:min(27cqw,calc((100dvh - var(--slide-head) - var(--slide-gap) - var(--pair-gap) - 2px) / 2))}
+ .blocks-copy {padding-inline-start:0}
+ .blocks-copy .blocks-caption {font-size:13px;line-height:1.55;margin-top:6px}
+}
+@container (max-width:680px) {
+ .blocks-module {--clip-height:min(calc((100cqw - var(--frame-gap)) / 2.341),max(114px,calc(50dvh - 170px)))}
+ .blocks-module > * {width:min(100%,calc(var(--clip-height) * 2.341 + var(--frame-gap)))}
+ .block-pair {
+  grid-template-columns:calc(var(--clip-height) * .5625) minmax(0,1fr);
+  row-gap:9px;
+ }
+ .blocks-copy {grid-column:1 / -1}
+ .blocks-copy h5 {font-size:16px}
+ .blocks-copy .blocks-caption {max-width:none;margin-top:3px;line-height:1.45}
+}
+@media(max-height:620px) and (max-width:700px) {
+ .blocks-module {--pair-gap:10px}
+ .blocks-copy .blocks-caption {font-size:12px;line-height:1.35}
+ .block-pair {row-gap:5px}
+}
 /* Upcoming demonstrations. Media slots deliberately have no player until footage exists. */
 [data-media-slot] {margin:0}
 .media-space {
@@ -821,7 +858,7 @@ figure {min-width:0;margin:0}
  .workbench-current p {font-size:13px;min-height:3.2em}
  .sorting-explanation {grid-template-columns:minmax(0,1fr);padding-top:10px}
  .sorting-detail-grid {row-gap:12px}
- .cleaning-media,.blocks-detail-grid,.simulation-views {width:100%}
+ .cleaning-media,.simulation-views {width:100%}
  .cleaning-explanation,.operation-notes {padding-top:13px;border-top:1px solid var(--line)}
  .sequence {gap:10px}
  .sequence dt,.voice-examples h5 {font-size:15px}
@@ -847,14 +884,10 @@ figure {min-width:0;margin:0}
  .simulation-views figure:not(:first-child) .media-space {min-height:112px}
  .portfolio-module:not(.hardware-demo) figcaption {padding-top:5px;font-size:13px}
  .portfolio-module .triple-view figure figcaption {font-size:16px;padding-top:0}
- .blocks-caption {margin-top:12px}
 }
 @container (max-width:510px) {
  .sorting-detail-grid {grid-template-columns:1fr}
  .sorting-clip {width:min(100%,calc(78dvh - 304px));justify-self:center}
- .blocks-detail-grid {grid-template-columns:minmax(0,28%) minmax(0,1fr)}
- .blocks-screen {display:contents}
- .blocks-caption {grid-column:1 / -1;padding-top:12px;border-top:1px solid var(--line)}
  .cleaning-media {gap:10px}
  .cleaning-clip figcaption {font-size:12px}
 }
@@ -894,12 +927,11 @@ figure {min-width:0;margin:0}
 }
 @media (max-height:620px) and (min-width:701px) {
  :root {--top-edge:8px;--slide-top:48px;--slide-bottom:10px;--slide-gap:10px;--heading-size:25px;--frame-gap:12px}
- .cleaning-media,.blocks-detail-grid,.simulation-views {min-width:min(480px,100%)}
+ .cleaning-media,.simulation-views {min-width:min(480px,100%)}
  .sequence {gap:8px}
  .sequence dd,.blocks-caption,[data-media-slot] p,.capture-note {font-size:13px;line-height:1.45}
  .sequence dt {font-size:15px}
  .portfolio-module:not(.hardware-demo) video {max-height:48dvh}
- .portfolio-module .blocks-physical video {max-height:58dvh}
  .media-space {max-height:48dvh}
  .workbench-figure img {min-height:160px}
  .workbench-current {margin-bottom:5px}
@@ -917,7 +949,7 @@ figure {min-width:0;margin:0}
  .workbench-current p {min-height:4.2em;line-height:1.4;font-size:12px}
  .workbench-current h5 {font-size:15px}
  .cleaning-detail-grid,.demo-split {grid-template-columns:minmax(0,1.6fr) minmax(278px,1fr)}
- .cleaning-media,.simulation-views,.blocks-detail-grid {min-width:0}
+ .cleaning-media,.simulation-views {min-width:0}
  .sequence dt {font-size:14px}
  .sequence dd,.blocks-caption,.triple-view [data-media-slot] p,.capture-note {font-size:12px;margin-top:2px;line-height:1.4}
  .sequence,.sorting-detail-grid {gap:7px}
@@ -986,7 +1018,7 @@ figure {min-width:0;margin:0}
                       <li><a href="#workbench">可视化界面</a></li>
                       <li><a href="#arm-sorting">分类抓取详情</a></li>
                       <li><a href="#arm-cleaning">机械臂清洁</a></li>
-                      <li><a href="#arm-blocks">按图搭积木</a></li>
+                      <li><a href="#arm-blocks">积木搭建与叠高</a></li>
                       <li><a href="#teleoperation">遥操作与示教</a></li><li><a href="#voice-interaction">语音交互</a></li><li><a href="#digital-twin">数字孪生场景</a></li><li><a href="#autonomous-operation">移动机器人作业</a></li>
                     </ul>
                   </li>
@@ -1191,10 +1223,10 @@ figure {min-width:0;margin:0}
               <video controls muted loop playsinline preload="none" width="216" height="480"
                 aria-label="按图搭积木 · 实机录像" poster="media/hardware/arm-blocks-physical.jpg?v=de70faed65c3" src="media/hardware/arm-blocks-physical.mp4?v=f0cfe6e17963"></video>
               <figcaption><a href="#arm-blocks">按图搭积木</a><span>实机录像</span></figcaption>
-            </figure><figure id="arm-tower" class="showcase-tile" data-feature="arm-tower" data-media-kind="physical" data-orientation="portrait">
+            </figure><figure class="showcase-tile" data-feature="arm-tower" data-media-kind="physical" data-orientation="portrait">
               <video controls muted loop playsinline preload="none" width="540" height="960"
                 aria-label="积木叠高 · 实机录像" poster="media/hardware/arm-tower-physical.jpg?v=c1dde7600c93" src="media/hardware/arm-tower-physical.mp4?v=f7febd67d296"></video>
-              <figcaption><strong>积木叠高</strong><span>实机录像</span></figcaption>
+              <figcaption><a href="#arm-tower">积木叠高</a><span>实机录像</span></figcaption>
             </figure></div></div>
             </section>
             <p id="hardware-play-status" aria-live="polite"></p>
@@ -1356,22 +1388,35 @@ figure {min-width:0;margin:0}
           </div>
         </section>
         <section class="portfolio-module blocks-module" id="arm-blocks" aria-labelledby="blocks-title" data-reveal-module tabindex="0">
-          <header class="section-heading-open">
+          <header class="section-heading-open" id="arm-tower">
             <p class="eyebrow" lang="en">NOVA5 · Assembly</p>
-            <h4 id="blocks-title">按图搭积木</h4>
+            <h4 id="blocks-title">积木搭建与叠高</h4>
           </header>
           <div class="blocks-detail-grid">
-            <figure class="blocks-clip blocks-physical" id="blocks-physical" data-media-group>
-              <figcaption>实机演示</figcaption>
-              <video controls muted loop playsinline preload="none" width="216" height="480" aria-label="按图搭积木实机演示" src="media/hardware/arm-blocks-web.mp4?v=a8fc44f1d77d" poster="media/hardware/arm-blocks-physical.jpg?v=de70faed65c3"></video>
-            </figure>
-            <div class="blocks-screen">
-              <figure class="blocks-clip" id="blocks-gui" data-media-group>
-                <figcaption>搭建工作台</figcaption>
+            <section class="block-pair" data-media-group aria-labelledby="blocks-pattern-title">
+              <figure class="blocks-physical" id="blocks-physical">
+                <video controls muted loop playsinline preload="none" width="216" height="480" aria-label="按图搭积木实机演示" src="media/hardware/arm-blocks-web.mp4?v=a8fc44f1d77d" poster="media/hardware/arm-blocks-physical.jpg?v=de70faed65c3"></video>
+              </figure>
+              <figure id="blocks-gui">
                 <video controls muted loop playsinline preload="none" width="1280" height="720" aria-label="搭积木工作台录屏，展示腕部相机、搭建图纸和放置进度" src="media/hardware/arm-blocks-gui.mp4?v=f957b00cfa54" poster="media/hardware/arm-blocks-gui.jpg?v=d9bf74656526"></video>
               </figure>
-              <p class="blocks-caption">腕部相机识别散放的积木，机械臂按图纸逐块取放。右侧图纸同步标出搭建进度。</p>
-            </div>
+              <div class="blocks-copy">
+                <h5 id="blocks-pattern-title">按图搭积木</h5>
+                <p class="blocks-caption">腕部相机识别散放的积木，机械臂按图纸逐块取放。工作台同步标出搭建进度。</p>
+              </div>
+            </section>
+            <section class="block-pair" data-media-group aria-labelledby="tower-title">
+              <figure class="blocks-physical" id="tower-physical">
+                <video controls muted loop playsinline preload="none" width="540" height="960" aria-label="积木叠高实机演示" data-showcase-source="arm-tower"></video>
+              </figure>
+              <figure id="tower-gui">
+                <video controls muted loop playsinline preload="none" width="1600" height="900" aria-label="叠高挑战工作台录屏，展示方块识别、底座定位与九层叠放进度" src="media/hardware/arm-tower-gui.mp4?v=28733e3d8fc0" poster="media/hardware/arm-tower-gui.jpg?v=3f2afbbeb835"></video>
+              </figure>
+              <div class="blocks-copy">
+                <h5 id="tower-title">积木叠高</h5>
+                <p class="blocks-caption">机械臂定位底座，将方块逐层对齐。工作台显示叠放进度，最终完成 9 层（含底座）。</p>
+              </div>
+            </section>
           </div>
         </section>
         <section class="portfolio-module demo-module" id="teleoperation" aria-labelledby="teleoperation-title" data-reveal-module tabindex="0">
