@@ -356,14 +356,14 @@ html {scroll-snap-type:y mandatory;scroll-padding-top:var(--portfolio-page-top)}
 #motion-showcase {container-type:size;display:grid;min-block-size:0;scroll-margin-top:28px}
 .showcase-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2vw,26px)}
 .showcase-tile {min-width:0;margin:0}
-.showcase-tile video {width:100%;height:auto;aspect-ratio:8/5;object-fit:contain;display:block;background:transparent;border-radius:6px}
+.showcase-tile .video-preview {width:100%;height:auto;aspect-ratio:8/5;object-fit:contain;display:block;background:transparent;border-radius:6px}
 .showcase-tile figcaption {display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:2px 8px;padding:9px 0 3px;color:var(--ink)}
 .showcase-tile figcaption :is(a,strong) {font-size:15px;font-weight:650;text-underline-offset:3px}
 .showcase-tile figcaption a:hover {text-decoration:underline;color:var(--tone)}
 .showcase-tile figcaption span {font-size:12px;color:var(--muted)}
 .showcase-grid:not(.showcase-grid-recordings) {min-block-size:0;grid-auto-rows:minmax(0,1fr)}
 .showcase-grid:not(.showcase-grid-recordings) .showcase-tile {display:grid;min-block-size:0;grid-template-rows:minmax(0,1fr) auto}
-.showcase-grid:not(.showcase-grid-recordings) .showcase-tile video {height:100%;min-block-size:0;aspect-ratio:auto}
+.showcase-grid:not(.showcase-grid-recordings) .showcase-tile .video-preview {height:100%;min-block-size:0;aspect-ratio:auto}
 .showcase-grid-recordings {
  --showcase-gap:clamp(10px,1.35cqw,20px);
  --caption-height:24px;
@@ -394,15 +394,15 @@ html {scroll-snap-type:y mandatory;scroll-padding-top:var(--portfolio-page-top)}
  align-items:start;
  justify-items:center;
 }
-.showcase-grid-recordings .showcase-tile video {
- aspect-ratio:auto;
+.showcase-grid-recordings .showcase-tile .video-preview {
+ aspect-ratio:var(--ratio);
  border-radius:var(--radius);
  box-shadow:0 5px 20px #10172514;
 }
 .showcase-row-landscape .showcase-tile {
  width:min(100%,calc(var(--landscape-height) * 16 / 9));
 }
-.showcase-row-landscape .showcase-tile video {height:var(--landscape-height)}
+.showcase-row-landscape .showcase-tile .video-preview {height:var(--landscape-height)}
 .showcase-grid-recordings .showcase-tile figcaption {
  height:var(--caption-height);
  padding:6px 0 0;
@@ -426,7 +426,7 @@ html {scroll-snap-type:y mandatory;scroll-padding-top:var(--portfolio-page-top)}
 }
 .showcase-grid-recordings .showcase-tile figcaption span {display:none}
 .showcase-row-portrait .showcase-tile {width:fit-content;max-width:100%}
-.showcase-row-portrait .showcase-tile video {
+.showcase-row-portrait .showcase-tile .video-preview {
  width:auto;
  height:var(--portrait-height);
  max-width:100%;
@@ -603,7 +603,7 @@ html {scroll-snap-type:y mandatory;scroll-padding-top:var(--portfolio-page-top)}
 
 /* Media and accompanying text */
 figure {min-width:0;margin:0}
-.portfolio-module:not(.hardware-demo) figure:has(video) {display:flex;flex-direction:column}
+.portfolio-module:not(.hardware-demo) figure:has(.video-preview) {display:flex;flex-direction:column}
 .portfolio-module:not(.hardware-demo) figcaption,.media-space + figcaption {
  order:1;
  font-size:var(--caption-size);
@@ -612,7 +612,7 @@ figure {min-width:0;margin:0}
  font-weight:650;
  padding-top:9px;
 }
-.portfolio-module:not(.hardware-demo) video {
+.portfolio-module:not(.hardware-demo) .video-preview {
  display:block;
  width:100%;
  height:auto;
@@ -693,7 +693,7 @@ figure {min-width:0;margin:0}
  counter-increment:pair;
 }
 .blocks-module .blocks-physical {align-items:center}
-.portfolio-module.blocks-module .blocks-physical video {width:auto;height:var(--clip-height);aspect-ratio:auto}
+.portfolio-module.blocks-module .blocks-physical .video-preview {width:auto;height:var(--clip-height);aspect-ratio:var(--ratio)}
 .blocks-copy {padding-inline-start:clamp(0px,1cqw,24px)}
 .blocks-copy h5 {font-size:clamp(18px,1.85cqw,28px);line-height:1.4;letter-spacing:-.02em}
 .blocks-copy h5:before {
@@ -894,7 +894,7 @@ figure {min-width:0;margin:0}
 @media (max-height:760px) and (min-width:701px) {
  .sorting-detail-grid {row-gap:12px}
  .sorting-explanation {padding-top:12px}
- .sorting-clip video {max-height:48dvh}
+ .sorting-clip .video-preview {max-height:48dvh}
  .workbench-view img {max-height:10.5dvh}
 }
 @media (max-height:700px) and (max-width:700px) {
@@ -931,7 +931,7 @@ figure {min-width:0;margin:0}
  .sequence {gap:8px}
  .sequence dd,.blocks-caption,[data-media-slot] p,.capture-note {font-size:13px;line-height:1.45}
  .sequence dt {font-size:15px}
- .portfolio-module:not(.hardware-demo) video {max-height:48dvh}
+ .portfolio-module:not(.hardware-demo) .video-preview {max-height:48dvh}
  .media-space {max-height:48dvh}
  .workbench-figure img {min-height:160px}
  .workbench-current {margin-bottom:5px}
@@ -954,7 +954,7 @@ figure {min-width:0;margin:0}
  .sequence dd,.blocks-caption,.triple-view [data-media-slot] p,.capture-note {font-size:12px;margin-top:2px;line-height:1.4}
  .sequence,.sorting-detail-grid {gap:7px}
  .sorting-explanation {padding-top:6px;gap:14px}
- .portfolio-module .sorting-clip video {max-height:39dvh}
+ .portfolio-module .sorting-clip .video-preview {max-height:39dvh}
  .inline-link {margin-top:3px;padding-block:2px;font-size:13px}
  .voice-examples dl {margin-top:5px}
  .voice-examples dl div {padding:4px 0}
@@ -980,6 +980,78 @@ figure {min-width:0;margin:0}
  .is-revealed :is(.sorting-explanation,.cleaning-explanation) {animation-delay:400ms}
  .page-tools,.portfolio-sidebar {animation:portfolio-in .85s ease-out 220ms backwards}
  @keyframes portfolio-in {from {opacity:0} to {opacity:1}}
+}
+
+/* The preview and the dialog share one player and its current playback time. */
+.video-preview {
+ position:relative;
+ padding:0;
+ min-width:0;
+ cursor:zoom-in;
+ overflow:hidden;
+}
+button.video-preview[aria-haspopup] {background-size:contain;background-position:center;background-repeat:no-repeat}
+.video-preview video {
+ position:absolute;
+ inset:0;
+ display:block;
+ width:100%;
+ height:100%;
+ object-fit:contain;
+ pointer-events:none;
+}
+.video-preview > .ic {
+ position:absolute;
+ z-index:1;
+ top:9px;
+ right:9px;
+ width:32px;
+ height:32px;
+ padding:7px;
+ color:#fff;
+ border-radius:50%;
+ background:#101725b8;
+ box-shadow:0 1px 5px #0002;
+ transition:opacity .18s ease;
+}
+@media (hover:hover) and (pointer:fine) {
+ .video-preview:not(:hover):not(:focus-visible) > .ic {opacity:0}
+}
+@media (max-width:700px) {
+ .video-preview > .ic {top:5px;right:5px;width:22px;height:22px;padding:4px}
+}
+#video-viewer {
+ --bar:54px;
+ --room:clamp(14px,4vmin,40px);
+ width:min(calc(100vw - var(--room)),calc((100dvh - var(--room) - var(--bar)) * var(--ratio)));
+ max-width:none;
+ max-height:none;
+ border:none;
+ border-radius:14px;
+ overflow:hidden;
+ background:#0b121a;
+}
+#video-viewer::backdrop {background:#080d1ad9;backdrop-filter:blur(6px)}
+.video-bar {
+ height:var(--bar);
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:8px;
+ padding:0 10px 0 18px;
+ background:var(--surface);
+}
+.video-bar strong {font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.video-bar button {flex:none}
+#video-viewer video {display:block;width:100%;height:auto;aspect-ratio:var(--ratio);object-fit:contain}
+@media (max-height:500px),(max-width:500px) {
+ #video-viewer {--bar:44px;border-radius:10px}
+ .video-bar {padding-inline:12px 5px}
+ .video-bar strong {font-size:13px}
+}
+@media (prefers-reduced-motion:no-preference) {
+ #video-viewer[open] {animation:viewer-in .23s ease-out}
+ @keyframes viewer-in {from {opacity:0;transform:scale(.975)}}
 }
 </style>
 </head>
@@ -1537,6 +1609,14 @@ figure {min-width:0;margin:0}
     </main>
   </div>
   <dialog id="project-dialog" aria-labelledby="detail-title"><div class="detail" id="detail"></div></dialog>
+  <dialog id="video-viewer" aria-labelledby="video-title">
+    <form method="dialog" class="video-bar">
+      <strong id="video-title"></strong>
+      <button type="submit" class="icon-btn" aria-label="关闭视频" autofocus>
+        <svg class="ic" aria-hidden="true"><use href="#i-close"/></svg>
+      </button>
+    </form>
+  </dialog>
   <script type="application/json" id="project-data">[
   {
     "id": "cleaning",
@@ -1616,6 +1696,7 @@ const automaticPauses = new WeakSet();
 const individualPauses = new WeakSet();
 const blocked = new WeakSet();
 const suspendedMedia = new WeakMap();
+const videoViewer = byId('video-viewer');
 
 function updatePlayback() {
   let rejected = false;
@@ -1632,7 +1713,7 @@ function applyPlayback(group) {
   const visible = visibleGroups.has(group);
   const module = group.closest('[data-reveal-module]');
   const revealed = !canObserve || !module || module.classList.contains('is-revealed');
-  const active = visible && revealed && !document.hidden && !preference.matches;
+  const active = visible && revealed && !document.hidden && !preference.matches && !videoViewer.open;
   for (const video of group.querySelectorAll('video')) {
     if (video.dataset.showcaseSource && !video.hasAttribute('src')) {
       if (!visible) continue;
@@ -1684,6 +1765,52 @@ hardware.addEventListener('playing', event => {
   updatePlayback();
 }, true);
 hardware.addEventListener('error', updatePlayback, true);
+
+// Move the current player instead of opening a second download at time zero.
+function placePlayer(video, parent) {
+  if (parent.moveBefore) parent.moveBefore(video, null);
+  else parent.append(video);
+}
+
+for (const video of hardware.querySelectorAll('video')) {
+  const title = video.getAttribute('aria-label').split('，')[0];
+  const ratio = video.width && video.height ? video.width / video.height : 16 / 9;
+  const preview = document.createElement('button');
+  preview.type = 'button';
+  preview.className = 'video-preview';
+  preview.style.setProperty('--ratio', ratio);
+  preview.setAttribute('aria-label', '放大查看' + title);
+  preview.setAttribute('aria-haspopup', 'dialog');
+  preview.setAttribute('aria-controls', videoViewer.id);
+  preview.innerHTML = icon('expand');
+  video.controls = false;
+  video.before(preview);
+  preview.append(video);
+
+  preview.addEventListener('click', () => {
+    if (videoViewer.open || videoViewer.querySelector('video')) return;
+    byId('video-title').textContent = title;
+    videoViewer.style.setProperty('--ratio', ratio);
+    if (video.poster) preview.style.backgroundImage = 'url("' + video.poster + '")';
+    placePlayer(video, videoViewer);
+    video.controls = true;
+    videoViewer.showModal();
+    refreshMotion();
+    video.play().catch(() => {}); // Native controls remain available if autoplay is blocked.
+
+    videoViewer.addEventListener('close', () => {
+      video.controls = false;
+      video.muted = true;
+      preview.style.removeProperty('background-image');
+      placePlayer(video, preview);
+      refreshMotion();
+      preview.focus({preventScroll: true});
+    }, {once: true});
+  });
+}
+videoViewer.addEventListener('click', event => {
+  if (event.target === videoViewer) videoViewer.close();
+});
 
 function setGroupVisible(group, visible) {
   if (visible === visibleGroups.has(group)) return;
