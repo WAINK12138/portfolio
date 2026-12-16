@@ -767,25 +767,13 @@ figure {min-width:0;margin:0}
 .triple-view [data-media-slot] p {max-width:24em}
 .capture-note {border-top:1px solid var(--line);margin-top:clamp(5px,2dvh,18px);padding-top:clamp(10px,2.5dvh,24px)}
 .demo-split {grid-template-columns:minmax(0,2.15fr) minmax(265px,1fr);gap:clamp(20px,4.6cqw,84px)}
-.demo-split .media-space,.simulation-views [data-media-slot="environment"] .media-space {
+.demo-split .media-space {
  max-height:calc(100dvh - var(--slide-head) - var(--slide-gap) - var(--caption-h));
 }
 .voice-examples dl {margin:clamp(12px,2.2dvh,28px) 0 0}
 .voice-examples dl div {padding-block:clamp(11px,2.2dvh,22px);border-top:1px solid var(--line)}
 .voice-examples dt {font-size:clamp(13px,1.05cqw,16px);color:var(--accent);font-weight:650}
 .voice-examples dd {margin:5px 0 0 -.42em;font-size:clamp(18px,1.63cqw,27px);font-weight:550;line-height:1.5;letter-spacing:-.015em}
-.simulation-views {
- display:grid;
- grid-template-columns:minmax(0,2.18fr) minmax(0,1fr);
- gap:var(--frame-gap);
- align-items:start;
- width:min(100%,calc((100dvh - var(--slide-head) - var(--slide-gap) - 2 * var(--caption-h) - var(--frame-gap)) * 2.826 + var(--frame-gap)));
- justify-self:center;
-}
-.simulation-views figure:first-child {grid-row:span 2;display:flex;flex-direction:column;height:100%}
-.simulation-views figure:first-child .media-space {flex:auto;aspect-ratio:auto}
-
-/* Layout responds to the width left by the directory. */
 @media(max-width:1100px) {
  .portfolio-layout {--portfolio-edge:3.75vw}
 }
@@ -858,14 +846,14 @@ figure {min-width:0;margin:0}
  .workbench-current p {font-size:13px;min-height:3.2em}
  .sorting-explanation {grid-template-columns:minmax(0,1fr);padding-top:10px}
  .sorting-detail-grid {row-gap:12px}
- .cleaning-media,.simulation-views {width:100%}
+ .cleaning-media {width:100%}
  .cleaning-explanation,.operation-notes {padding-top:13px;border-top:1px solid var(--line)}
  .sequence {gap:10px}
  .sequence dt,.voice-examples h5 {font-size:15px}
  .sequence dt:before {margin-right:8px}
  .sequence dd {margin-top:2px}
  .inline-link {margin-top:8px}
- .demo-split .media-space,.simulation-views [data-media-slot="environment"] .media-space {max-height:none}
+ .demo-split .media-space {max-height:none}
  .demo-split figure {width:min(100%,65dvh);justify-self:center}
  .voice-examples dl {margin-top:10px}
  .voice-examples dl div {padding:10px 0}
@@ -878,10 +866,6 @@ figure {min-width:0;margin:0}
  .media-space {font-size:12px;gap:6px}
  .media-space .ic {width:26px}
  .capture-note {margin-top:0}
- .simulation-views {grid-template-columns:repeat(2,minmax(0,1fr))}
- .simulation-views figure:first-child {grid-area:1 / 1 / 2 / 3}
- .simulation-views figure:first-child .media-space {aspect-ratio:16 / 9}
- .simulation-views figure:not(:first-child) .media-space {min-height:112px}
  .portfolio-module:not(.hardware-demo) figcaption {padding-top:5px;font-size:13px}
  .portfolio-module .triple-view figure figcaption {font-size:16px;padding-top:0}
 }
@@ -927,7 +911,7 @@ figure {min-width:0;margin:0}
 }
 @media (max-height:620px) and (min-width:701px) {
  :root {--top-edge:8px;--slide-top:48px;--slide-bottom:10px;--slide-gap:10px;--heading-size:25px;--frame-gap:12px}
- .cleaning-media,.simulation-views {min-width:min(480px,100%)}
+ .cleaning-media {min-width:min(480px,100%)}
  .sequence {gap:8px}
  .sequence dd,.blocks-caption,[data-media-slot] p,.capture-note {font-size:13px;line-height:1.45}
  .sequence dt {font-size:15px}
@@ -949,7 +933,7 @@ figure {min-width:0;margin:0}
  .workbench-current p {min-height:4.2em;line-height:1.4;font-size:12px}
  .workbench-current h5 {font-size:15px}
  .cleaning-detail-grid,.demo-split {grid-template-columns:minmax(0,1.6fr) minmax(278px,1fr)}
- .cleaning-media,.simulation-views {min-width:0}
+ .cleaning-media {min-width:0}
  .sequence dt {font-size:14px}
  .sequence dd,.blocks-caption,.triple-view [data-media-slot] p,.capture-note {font-size:12px;margin-top:2px;line-height:1.4}
  .sequence,.sorting-detail-grid {gap:7px}
@@ -1130,6 +1114,93 @@ button.video-preview[aria-haspopup] {background-size:contain;background-position
 @media (max-height:520px) and (orientation:landscape) {
  .voice-chapters {flex-direction:column;align-items:stretch;justify-content:center;gap:2px}
  .voice-chapters button {flex:none;padding:0;min-height:clamp(26px,8dvh,40px)}
+}
+
+/* The scene camera occupies (135,163) to (1107,710) in each 1851 x 1054 capture. */
+.twin-module {justify-items:center}
+.twin-module:focus-visible {outline:none}
+.twin-module:focus-visible h4 {text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:.18em;text-decoration-thickness:2px}
+.twin-module:target:focus-visible h4 {text-decoration:none}
+.twin-module > :is(header,.twin-layout) {
+ width:min(100%,calc((100dvh - var(--slide-head) - var(--slide-gap) - 126px) * 2.86));
+}
+.twin-layout {
+ display:grid;
+ grid-template-columns:minmax(0,1.68fr) minmax(0,1fr);
+ gap:clamp(20px,2.9cqw,48px);
+ align-items:start;
+}
+.twin-stage,.twin-choices button {
+ position:relative;display:block;padding:0;width:100%;min-width:0;border-radius:var(--radius);
+}
+.twin-stage {cursor:zoom-in}
+.twin-frame {
+ position:relative;display:block;overflow:hidden;aspect-ratio:972/547;
+ background:var(--soft);border-radius:inherit;box-shadow:var(--media-shadow);
+}
+.twin-frame img {
+ position:absolute;width:calc(100% * 1851 / 972);max-width:none;height:auto;
+ left:calc(-100% * 135 / 972);top:calc(-100% * 163 / 547);
+}
+.twin-expand {
+ display:flex;gap:7px;align-items:center;position:absolute;right:14px;bottom:14px;
+ padding:7px 13px;border-radius:100px;background:#101725bf;color:white;
+ font-size:13px;font-weight:550;backdrop-filter:blur(8px);
+}
+.twin-stage:hover .twin-expand {background:#101725ed}
+.twin-expand .ic {width:15px;height:15px}
+.twin-module .twin-current figcaption {
+ display:grid;grid-template-columns:1fr auto;align-items:center;
+ padding-top:clamp(12px,2dvh,22px);gap:6px 15px;
+}
+.twin-current figcaption div:first-child {display:contents}
+.twin-current h5 {font-size:clamp(19px,1.7cqw,26px);letter-spacing:-.02em}
+.twin-current p {grid-column:1/-1;min-height:3.3em;font-size:clamp(14px,1.15cqw,18px);line-height:1.65;color:var(--body);font-weight:400}
+.twin-nav {grid-column:2;grid-row:1;display:flex;align-items:center;gap:12px}
+.twin-count {font:550 13px var(--mono);color:var(--body)}
+.twin-choices {
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:clamp(14px,2.5dvh,26px) clamp(10px,1.3cqw,24px);
+}
+.twin-choices button {
+ text-align:left;font-size:clamp(13px,1.15cqw,17px);color:var(--body);font-weight:600;border-radius:9px;
+}
+.twin-choices .twin-frame {margin-bottom:7px}
+.twin-choices button:is(:hover,[aria-pressed="true"]) {color:var(--accent)}
+.twin-choices button[aria-pressed="true"] .twin-frame {outline:2px solid var(--accent);outline-offset:3px}
+#twin-dialog {width:min(1851px,calc(100vw - 24px),calc((100dvh - 94px) * 1.75616));border-radius:12px}
+.twin-dialog-bar {display:flex;align-items:center;gap:8px;padding:8px 12px}
+.twin-dialog-bar strong {margin-right:auto;font-size:15px}
+#twin-dialog img {display:block;width:100%;height:auto;background:#0d1822}
+@container (max-width:760px) {
+ .twin-module > :is(header,.twin-layout) {width:min(100%,max(224px,calc((100dvh - var(--slide-head) - var(--slide-gap) - 186px) * 1.09)))}
+ .twin-layout {grid-template-columns:100%;gap:20px}
+ .twin-choices {grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 12px}
+ .twin-choices button {font-size:12px;border-radius:6px}
+ .twin-choices .twin-frame {margin-bottom:4px}
+ .twin-module .twin-current figcaption {padding-top:10px;gap:4px}
+ .twin-current p {font-size:13px}
+ .twin-nav {gap:8px}
+ .twin-nav button {width:32px;height:32px}
+ .twin-expand {font-size:11px;bottom:8px;right:8px;padding:4px 9px;gap:4px}
+ .twin-expand .ic {width:13px;height:13px}
+}
+@media(max-height:700px) {
+ .twin-choices {row-gap:10px}
+ .twin-choices .twin-frame {margin-bottom:3px}
+ .twin-dialog-bar {padding:5px 9px}
+}
+@media(max-height:530px) and (orientation:landscape) {
+ .twin-module > :is(header,.twin-layout) {width:min(100%,calc((100dvh - var(--slide-head) - var(--slide-gap) - 34px) * 2.85))}
+ .twin-layout {grid-template-columns:minmax(0,1.68fr) minmax(0,1fr);gap:16px}
+ .twin-choices {grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 10px}
+ .twin-choices button {font-size:11px;line-height:1.2}
+ .twin-choices .twin-frame {margin-bottom:3px}
+ .twin-nav button {width:26px;height:26px}
+ .twin-current h5 {font-size:15px}
+ .twin-current p {display:none}
+ .twin-module .twin-current figcaption {padding-top:5px}
+ .twin-expand {font-size:11px;bottom:7px;right:7px;padding:4px 9px}
 }
 </style>
 </head>
@@ -1634,34 +1705,45 @@ button.video-preview[aria-haspopup] {background-size:contain;background-position
           </div>
         </section>
 
-        <section class="portfolio-module demo-module" id="digital-twin" aria-labelledby="digital-twin-title" data-reveal-module tabindex="0">
+        <section class="portfolio-module twin-module" id="digital-twin" aria-labelledby="digital-twin-title" data-reveal-module tabindex="0">
           <header class="section-heading-open">
             <p class="eyebrow" lang="en">Isaac Sim · Digital twin</p>
             <h4 id="digital-twin-title">数字孪生仿真场景</h4>
           </header>
-          <div class="simulation-views">
-            <figure data-media-slot="environment">
-              <div class="media-space">
-                <svg class="ic" aria-hidden="true"><use href="#i-scene"/></svg>
-                <span>视频待补充</span>
-              </div>
-              <figcaption>仿真场景全景</figcaption>
+          <div class="twin-layout">
+            <figure class="twin-current">
+              <button type="button" class="twin-stage" aria-haspopup="dialog" aria-controls="twin-dialog" aria-label="查看完整仿真界面">
+                <span class="twin-frame"><img alt="" width="1851" height="1054" loading="lazy"></span>
+                <span class="twin-expand"><svg class="ic" aria-hidden="true"><use href="#i-expand"/></svg>查看完整界面</span>
+              </button>
+              <figcaption>
+                <div aria-live="polite" aria-atomic="true">
+                  <h5 id="twin-name"></h5>
+                  <p id="twin-description"></p>
+                </div>
+                <div class="twin-nav">
+                  <button class="icon-btn" type="button" data-step="-1" aria-label="上一张场景图"><svg class="ic" aria-hidden="true"><use href="#i-prev"/></svg></button>
+                  <span class="twin-count"></span>
+                  <button class="icon-btn" type="button" data-step="1" aria-label="下一张场景图"><svg class="ic" aria-hidden="true"><use href="#i-next"/></svg></button>
+                </div>
+              </figcaption>
             </figure>
-            <figure data-media-slot="wrist-sim">
-              <div class="media-space">
-                <svg class="ic" aria-hidden="true"><use href="#i-camera"/></svg>
-                <span>视频待补充</span>
-              </div>
-              <figcaption>腕部相机视角</figcaption>
-            </figure>
-            <figure data-media-slot="chassis-sim">
-              <div class="media-space">
-                <svg class="ic" aria-hidden="true"><use href="#i-chassis"/></svg>
-                <span>视频待补充</span>
-              </div>
-              <figcaption>车头相机视角</figcaption>
-            </figure>
+            <div class="twin-choices" role="group" aria-label="选择仿真场景"><button type="button" data-caption="从公共入口进入，沿两侧通道前往不同的清洁区域。" aria-pressed="false"><span class="twin-frame"><img loading="lazy" alt="" width="1851" height="1054" src="media/simulation/entrance.png?v=24ec18b300b1"></span><span>公共入口</span></button>
+<button type="button" data-caption="俯视洗手台、隔间和通道，查看机器人与各工位的相对位置。" aria-pressed="false"><span class="twin-frame"><img loading="lazy" alt="" width="1851" height="1054" src="media/simulation/overhead.png?v=382afffe8b09"></span><span>整体俯视</span></button>
+<button type="button" data-caption="按编号选择隔间，查看坐便器、蹲便器与隔断之间的通行空间。" aria-pressed="false"><span class="twin-frame"><img loading="lazy" alt="" width="1851" height="1054" src="media/simulation/stalls.png?v=9e22aeb659b9"></span><span>隔间布局</span></button>
+<button type="button" data-caption="蓝色标出坐圈和外壁的规划区域，黄色标出选中点的覆盖范围。" aria-pressed="false"><span class="twin-frame"><img loading="lazy" alt="" width="1851" height="1054" src="media/simulation/seat.png?v=c6b786484cd8"></span><span>坐便器清洁</span></button>
+<button type="button" data-caption="吸尘路线绕开台盆开口，黄色标出当前清洁点覆盖的台面边缘。" aria-pressed="false"><span class="twin-frame"><img loading="lazy" alt="" width="1851" height="1054" src="media/simulation/counter.png?v=a849a2e53327"></span><span>台面吸尘</span></button>
+<button type="button" data-caption="切换到喷水任务后，蓝色规划区域从台面移到台盆内壁。" aria-pressed="false"><span class="twin-frame"><img loading="lazy" alt="" width="1851" height="1054" src="media/simulation/basin.png?v=c033420c4e51"></span><span>台盆喷水</span></button></div>
           </div>
+          <dialog id="twin-dialog" aria-labelledby="twin-dialog-name">
+            <form method="dialog" class="twin-dialog-bar">
+              <strong id="twin-dialog-name"></strong>
+              <button class="icon-btn" type="button" data-step="-1" aria-label="上一张完整界面"><svg class="ic" aria-hidden="true"><use href="#i-prev"/></svg></button>
+              <button class="icon-btn" type="button" data-step="1" aria-label="下一张完整界面"><svg class="ic" aria-hidden="true"><use href="#i-next"/></svg></button>
+              <button class="icon-btn" type="submit" aria-label="关闭完整仿真界面" autofocus><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button>
+            </form>
+            <img alt="" width="1851" height="1054">
+          </dialog>
         </section>
 
         <section class="portfolio-module demo-module" id="autonomous-operation" aria-labelledby="autonomous-operation-title" data-reveal-module tabindex="0">
@@ -2148,6 +2230,51 @@ if (workbenchImageDialog) {
     if (event.target === workbenchImageDialog) workbenchImageDialog.close();
   });
 }
+
+// Keep the scene view and the full simulator UI on the same screenshot.
+const twin = byId('digital-twin');
+const sceneChoices = [...twin.querySelectorAll('.twin-choices button')];
+const sceneDialog = byId('twin-dialog');
+const sceneStage = twin.querySelector('.twin-stage');
+let sceneIndex = 0;
+function selectScene(index) {
+  sceneIndex = (index + sceneChoices.length) % sceneChoices.length;
+  const choice = sceneChoices[sceneIndex];
+  const title = choice.textContent.trim();
+  const src = choice.querySelector('img').src;
+  sceneChoices.forEach(item => item.setAttribute('aria-pressed', String(item === choice)));
+  byId('twin-name').textContent = title;
+  byId('twin-description').textContent = choice.dataset.caption;
+  twin.querySelector('.twin-count').textContent = [sceneIndex + 1, sceneChoices.length]
+    .map(n => String(n).padStart(2, '0')).join(' / ');
+  sceneStage.querySelector('img').src = src;
+  sceneStage.setAttribute('aria-label', '查看' + title + '完整仿真界面');
+  if (sceneDialog.open) {
+    byId('twin-dialog-name').textContent = title;
+    const image = sceneDialog.querySelector('img');
+    image.alt = title + '场景、腕部与车头相机画面及任务控制面板';
+    image.src = src;
+  }
+}
+sceneChoices.forEach((button, index) => button.addEventListener('click', () => selectScene(index)));
+for (const button of twin.querySelectorAll('[data-step]')) {
+  button.addEventListener('click', () => selectScene(sceneIndex + Number(button.dataset.step)));
+}
+sceneStage.addEventListener('click', () => {
+  sceneDialog.showModal();
+  selectScene(sceneIndex);
+});
+sceneDialog.addEventListener('click', event => {
+  if (event.target === sceneDialog) sceneDialog.close();
+});
+twin.addEventListener('keydown', event => {
+  if (event.target === twin || event.altKey || event.ctrlKey || event.metaKey) return;
+  if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+  event.preventDefault();
+  selectScene(sceneIndex + (event.key === 'ArrowLeft' ? -1 : 1));
+  if (sceneChoices.includes(event.target)) sceneChoices[sceneIndex].focus({preventScroll:true});
+});
+selectScene(0);
 
 function bindPortfolioToc(nav, button, pageSections) {
   const entries = Array.from(nav.querySelectorAll('a[href^="#"]'), link => ({
