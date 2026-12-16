@@ -1053,6 +1053,56 @@ button.video-preview[aria-haspopup] {background-size:contain;background-position
  #video-viewer[open] {animation:viewer-in .23s ease-out}
  @keyframes viewer-in {from {opacity:0;transform:scale(.975)}}
 }
+
+/* Teleoperation: equal-height camera and desktop recordings with one timeline. */
+.teleop-module {
+ --row-gap:clamp(10px,1.9dvh,20px);
+ --paired-h:calc(100dvh - var(--slide-head) - var(--slide-gap) - var(--caption-h) - 2 * var(--row-gap) - 90px);
+ justify-items:center;
+}
+.teleop-module > * {width:min(100%,calc(var(--paired-h) * 2.18155 + var(--frame-gap)))}
+.teleop-pair {
+ display:grid;
+ grid-template-columns:minmax(0,544fr) minmax(0,189fr);
+ grid-template-areas:'gui arm' 'controls controls' 'notes notes';
+ gap:var(--row-gap) var(--frame-gap);
+}
+.teleop-gui {grid-area:gui}
+.teleop-arm {grid-area:arm}
+.teleop-module .teleop-pair .video-preview {aspect-ratio:var(--ratio);max-height:none}
+.teleop-controls {
+ grid-area:controls;
+ display:flex;
+ align-items:center;
+ gap:clamp(10px,1.2cqw,18px);
+ color:var(--body);
+ font:500 13px/1 var(--mono);
+}
+.teleop-controls button {color:var(--accent);background:var(--wash);border:none}
+.teleop-controls button:hover {background:var(--accent);color:var(--active-text)}
+.teleop-controls .ic {fill:currentColor;stroke:none;width:16px}
+.teleop-controls .pause-mark,.teleop-controls .playing .play-mark {display:none}
+.teleop-controls .playing .pause-mark {display:block}
+.teleop-controls input {flex:1;min-width:0;margin:0;accent-color:var(--accent);cursor:pointer;height:28px}
+.teleop-notes {grid-area:notes;display:flex;flex-wrap:wrap;align-self:center;color:var(--body);font-size:clamp(14px,1.13cqw,17px);line-height:1.65}
+@container (max-width:680px) {
+ .teleop-module > * {width:min(100%,max(232px,calc((100dvh - var(--slide-head) - var(--slide-gap) - 2 * var(--row-gap) - 100px) * .705)))}
+ .teleop-pair {
+  grid-template-areas:'gui gui' 'arm notes' 'controls controls';
+  grid-template-columns:44% minmax(0,1fr);
+ }
+ .teleop-notes {gap:10px;font-size:clamp(12px,3.75cqw,15px);line-height:1.65}
+ .teleop-controls {font-size:12px}
+}
+@media (max-height:520px) and (orientation:landscape) {
+ .teleop-module {--paired-h:calc(100dvh - var(--slide-head) - var(--slide-gap) - var(--caption-h) - 46px)}
+ .teleop-module > * {width:min(100%,calc(var(--paired-h) * 2.18155 + 2 * var(--frame-gap) + 190px))}
+ .teleop-pair {
+  grid-template-areas:'gui arm notes' 'controls controls controls';
+  grid-template-columns:minmax(0,544fr) minmax(0,189fr) min(30%,190px);
+ }
+ .teleop-notes {gap:6px;font-size:12px;line-height:1.5}
+}
 </style>
 </head>
 <body id="top">
@@ -1491,38 +1541,33 @@ button.video-preview[aria-haspopup] {background-size:contain;background-position
             </section>
           </div>
         </section>
-        <section class="portfolio-module demo-module" id="teleoperation" aria-labelledby="teleoperation-title" data-reveal-module tabindex="0">
+        <section class="portfolio-module teleop-module" id="teleoperation" aria-labelledby="teleoperation-title" data-reveal-module tabindex="0">
           <header class="section-heading-open">
             <p class="eyebrow" lang="en">NOVA5 · Teleoperation</p>
             <h4 id="teleoperation-title">手柄遥操作与示教采集</h4>
           </header>
-          <div class="triple-view">
-            <figure data-media-slot="controller">
-              <div class="media-space">
-                <svg class="ic" aria-hidden="true"><use href="#i-controller"/></svg>
-                <span>视频待补充</span>
-              </div>
-              <figcaption>手柄操作</figcaption>
-              <p>摇杆控制移动和转向，扳机控制夹爪开合。</p>
+          <div class="teleop-pair" data-media-group>
+            <figure class="teleop-gui">
+              <video controls muted loop playsinline preload="none" width="1632" height="1008" aria-label="手柄控制工作台" src="media/hardware/teleoperation-gui.mp4?v=567c3327a867" poster="media/hardware/teleoperation-gui.jpg?v=0fdf95d37840"></video>
+              <figcaption>手柄输入与双相机画面</figcaption>
             </figure>
-            <figure data-media-slot="arm">
-              <div class="media-space">
-                <svg class="ic" aria-hidden="true"><use href="#i-arm"/></svg>
-                <span>视频待补充</span>
-              </div>
-              <figcaption>实机动作</figcaption>
-              <p>从桌面视角观察夹爪接近、夹起和放下物品。</p>
+            <figure class="teleop-arm">
+              <video controls muted loop playsinline preload="none" width="594" height="1056" aria-label="手柄遥操作实机演示" src="media/hardware/teleoperation-physical.mp4?v=a9b9808b7711" poster="media/hardware/teleoperation-physical.jpg?v=ce8ec38edd2d"></video>
+              <figcaption>实机叠放积木</figcaption>
             </figure>
-            <figure data-media-slot="wrist">
-              <div class="media-space">
-                <svg class="ic" aria-hidden="true"><use href="#i-camera"/></svg>
-                <span>视频待补充</span>
-              </div>
-              <figcaption>腕部相机</figcaption>
-              <p>从夹爪视角观察物品的位置和抓取瞬间。</p>
-            </figure>
+            <div class="teleop-controls" role="group" aria-label="同步播放控制">
+              <button class="icon-btn" type="button" aria-label="同步播放">
+                <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path class="play-mark" d="M7 4v16l13-8z"/><path class="pause-mark" d="M6 4h4v16H6zm8 0h4v16h-4z"/></svg>
+              </button>
+              <span>00:00</span>
+              <input type="range" min="0" max="171.4" step="0.1" value="0" aria-label="同步调整两段视频的进度">
+              <span>02:51</span>
+            </div>
+            <div class="teleop-notes">
+              <p>用摇杆调整夹爪的位置和姿态，按下扳机夹取或松开积木。</p>
+              <p>示教时同步记录腕部和桌面画面、六轴关节数据与夹爪指令。</p>
+            </div>
           </div>
-          <p class="capture-note">示教回放将双相机画面、六轴关节数据和夹爪指令对齐到同一条时间轴。</p>
         </section>
 
         <section class="portfolio-module demo-module" id="voice-interaction" aria-labelledby="voice-interaction-title" data-reveal-module tabindex="0">
@@ -1697,6 +1742,68 @@ const individualPauses = new WeakSet();
 const blocked = new WeakSet();
 const suspendedMedia = new WeakMap();
 const videoViewer = byId('video-viewer');
+const teleop = byId('teleoperation').querySelector('.teleop-pair');
+const pair = [...teleop.querySelectorAll('video')];
+const transport = teleop.querySelector('.teleop-controls');
+const togglePair = transport.querySelector('button');
+const timeline = transport.querySelector('input');
+let pairPaused = preference.matches;
+
+function displayTime(time) {
+  const stamp = [Math.floor(time / 60), Math.floor(time % 60)].map(v => String(v).padStart(2, '0')).join(':');
+  timeline.value = time;
+  timeline.setAttribute('aria-valuetext', stamp);
+  transport.querySelector('span').textContent = stamp;
+}
+function showPairState() {
+  const playing = !pairPaused && !pair.some(v => blocked.has(v) || v.error);
+  togglePair.classList.toggle('playing', playing);
+  togglePair.setAttribute('aria-label', playing ? '同步暂停' : '同步播放');
+}
+togglePair.addEventListener('click', () => {
+  pairPaused = togglePair.classList.contains('playing');
+  pair.forEach(v => blocked.delete(v));
+  applyPlayback(teleop);
+  showPairState();
+});
+timeline.addEventListener('input', () => {
+  const time = timeline.valueAsNumber;
+  for (const video of pair) {
+    if (video.readyState === 0) video.preload = 'auto';
+    video.currentTime = time;
+  }
+  displayTime(time);
+});
+preference.addEventListener('change', () => {
+  pairPaused = preference.matches;
+  showPairState();
+});
+showPairState();
+
+// Wait for both angles on a slow connection. Use the GUI clock to correct drift.
+for (const clip of pair) {
+  clip.addEventListener('waiting', () => {
+    if (!videoViewer.open && !clip.paused) {
+      const other = pair.find(v => v !== clip);
+      if (!other.paused) {
+        automaticPauses.add(other);
+        other.pause();
+      }
+    }
+  });
+  clip.addEventListener('canplay', () => {
+    if (!videoViewer.open && pair.every(v => v.readyState >= 3)) applyPlayback(teleop);
+  });
+  clip.addEventListener('error', showPairState);
+}
+pair[0].addEventListener('timeupdate', () => {
+  const [gui, arm] = pair;
+  if (!visibleGroups.has(teleop) || videoViewer.open || gui.seeking || !gui.readyState) return;
+  displayTime(gui.currentTime);
+  if (arm.readyState && !arm.seeking && Math.abs(gui.currentTime - arm.currentTime) > .15) {
+    arm.currentTime = gui.currentTime;
+  }
+});
 
 function updatePlayback() {
   let rejected = false;
@@ -1713,7 +1820,8 @@ function applyPlayback(group) {
   const visible = visibleGroups.has(group);
   const module = group.closest('[data-reveal-module]');
   const revealed = !canObserve || !module || module.classList.contains('is-revealed');
-  const active = visible && revealed && !document.hidden && !preference.matches && !videoViewer.open;
+  const active = visible && revealed && !document.hidden && !videoViewer.open &&
+    !(group === teleop ? pairPaused : preference.matches);
   for (const video of group.querySelectorAll('video')) {
     if (video.dataset.showcaseSource && !video.hasAttribute('src')) {
       if (!visible) continue;
@@ -1739,6 +1847,7 @@ function applyPlayback(group) {
       video.play().catch(error => {
         if (error.name === 'AbortError') return;
         blocked.add(video);
+        if (group === teleop) showPairState();
         updatePlayback();
       });
     }
@@ -1803,6 +1912,12 @@ for (const video of hardware.querySelectorAll('video')) {
       video.muted = true;
       preview.style.removeProperty('background-image');
       placePlayer(video, preview);
+      if (pair.includes(video)) {
+        const other = pair.find(v => v !== video);
+        other.currentTime = video.currentTime;
+        other.playbackRate = video.playbackRate;
+        displayTime(video.currentTime);
+      }
       refreshMotion();
       preview.focus({preventScroll: true});
     }, {once: true});
@@ -1817,7 +1932,7 @@ function setGroupVisible(group, visible) {
   if (visible) visibleGroups.add(group);
   else visibleGroups.delete(group);
   applyPlayback(group);
-  if (!visible && (group === showcase || group.closest('#arm-sorting, #arm-cleaning, .blocks-module'))) {
+  if (!visible && (group === showcase || (group === teleop && !pairPaused) || group.closest('#arm-sorting, #arm-cleaning, .blocks-module'))) {
     for (const video of group.querySelectorAll('video[src]')) {
       if (video.networkState !== HTMLMediaElement.NETWORK_LOADING || video.src.startsWith('data:')) continue;
       // Stop the download as the group leaves view and resume from the saved position on return.
