@@ -1851,19 +1851,24 @@ function bindPair(group) {
   showPairState();
 
   // Wait for both angles on a slow connection. Use the GUI clock to correct drift.
-  for (const clip of pair) {
-    clip.addEventListener('waiting', () => {
-      if (!videoViewer.open && !clip.paused) {
-        const other = pair.find(v => v !== clip);
-        if (!other.paused) {
-          automaticPauses.add(other);
-          other.pause();
-        }
+  function alignBuffers() {
+    if (videoViewer.open || !visibleGroups.has(group)) return;
+    if (pair.every(v => v.readyState >= 3)) {
+      applyPlayback(group);
+      return;
+    }
+    // Never interrupt the loading player. Hold only a ready, advancing view.
+    for (const video of pair) {
+      if (video.readyState >= 3 && !video.paused) {
+        automaticPauses.add(video);
+        video.pause();
       }
-    });
-    clip.addEventListener('canplay', () => {
-      if (!videoViewer.open && pair.every(v => v.readyState >= 3)) applyPlayback(group);
-    });
+    }
+  }
+  for (const clip of pair) {
+    clip.addEventListener('waiting', alignBuffers);
+    clip.addEventListener('canplay', alignBuffers);
+    clip.addEventListener('playing', alignBuffers);
     clip.addEventListener('error', showPairState);
   }
   pair[0].addEventListener('timeupdate', () => {
@@ -1932,9 +1937,10 @@ function applyPlayback(group) {
         automaticPauses.add(video);
         video.pause();
       }
-    } else if (video.paused && !video.error && !individualPauses.has(video)) {
+    } else if (video.paused && !video.error && (controller || !individualPauses.has(video))) {
       // Start the videos together as their group appears.
-      if (!controller) video.muted = true;
+      if (controller) video.preload = 'auto';
+      else video.muted = true;
       video.play().catch(error => {
         if (error.name === 'AbortError') return;
         blocked.add(video);
