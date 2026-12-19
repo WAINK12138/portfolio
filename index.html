@@ -769,7 +769,47 @@ figure {min-width:0;margin:0}
 .demo-split {grid-template-columns:minmax(0,2.15fr) minmax(265px,1fr);gap:clamp(20px,4.6cqw,84px)}
 #autonomous-operation .video-preview {aspect-ratio:var(--ratio)}
 .demo-split .video-preview {
- max-height:calc(100dvh - var(--slide-head) - var(--slide-gap) - var(--caption-h));
+ max-height:calc(100dvh - var(--slide-head) - var(--slide-gap) - 52px - var(--caption-h));
+}
+.demo-split .teleop-controls {margin-top:12px}
+@container (max-width:980px) {
+ #operation-caption {min-height:calc(3em + 9px)}
+}
+.operation-notes {min-width:0}
+.operation-notes h5 {font-size:clamp(16px,1.35cqw,21px);margin-bottom:10px}
+.operation-chapters {display:grid;gap:clamp(4px,1dvh,12px)}
+.operation-chapters button {
+ display:grid;grid-template-columns:clamp(76px,9.4cqw,136px) 1fr auto;
+ align-items:center;gap:clamp(9px,1.15cqw,20px);text-align:left;
+ padding:8px;border-radius:10px;color:var(--ink);font-size:clamp(15px,1.3cqw,20px);font-weight:650;
+}
+.operation-chapters img {display:block;width:100%;height:auto;border-radius:6px}
+.operation-chapters time {display:block;color:var(--muted);font:500 .83em/1.5 var(--mono);margin-top:2px}
+.operation-chapters button::after {
+ content:"";width:0;height:0;margin-right:6px;border-block:5px solid transparent;
+ border-left:8px solid currentColor;color:var(--muted);
+}
+.operation-chapters button:hover {background:var(--soft)}
+.operation-chapters button[aria-current] {background:var(--wash);color:var(--accent)}
+.operation-chapters button[aria-current] time,.operation-chapters button[aria-current]::after {color:var(--accent)}
+.operation-chapters button[aria-current] img {box-shadow:0 0 0 2px var(--accent)}
+#operation-jump {
+ margin-left:auto;min-width:105px;max-width:49%;padding:5px 7px;
+ font:600 13px var(--sans);color:var(--accent);background:var(--wash);
+ border:0;border-radius:7px;cursor:pointer;
+}
+@container (max-width:680px) {
+ .operation-chapters {grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+ .operation-chapters button {grid-template-columns:43% 1fr;gap:8px;padding:6px;font-size:clamp(13px,4cqw,16px);line-height:1.4}
+ .operation-chapters button::after {display:none}
+ .operation-chapters img {max-height:70px;object-fit:cover}
+ .operation-notes h5 {margin-bottom:6px}
+}
+@media (max-height:540px) and (orientation:landscape) {
+ .operation-chapters {gap:2px}
+ .operation-chapters button {grid-template-columns:60px 1fr auto;padding:4px 6px;font-size:13px;line-height:1.2}
+ .operation-notes h5 {margin-bottom:3px;font-size:14px}
+ .demo-split .teleop-controls {margin-top:5px}
 }
 .voice-examples dl {margin:clamp(12px,2.2dvh,28px) 0 0}
 .voice-examples dl div {padding-block:clamp(11px,2.2dvh,22px);border-top:1px solid var(--line)}
@@ -899,6 +939,8 @@ figure {min-width:0;margin:0}
  .inline-link {margin-top:4px;padding-block:4px}
 }
 @media (max-height:620px) and (max-width:700px) {
+ .demo-split .teleop-controls {margin-top:4px}
+ .operation-notes h5 {margin-bottom:2px}
  .sorting-detail-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
  .sorting-clip {width:100%}
  .sequence dt {font-size:14px}
@@ -1754,15 +1796,37 @@ button.video-preview[aria-haspopup] {background-size:contain;background-position
           </header>
           <div class="demo-split">
             <figure data-media-slot="operation" data-media-group>
-              <video controls muted loop playsinline preload="none" width="1852" height="1054" aria-label="移动机器人自主作业仿真演示" src="media/hardware/autonomous-operation.mp4?v=82a9cb88c3af" poster="media/hardware/autonomous-operation.jpg?v=ede7cc0a25a0"></video>
-              <figcaption>多工位清洁 · 仿真演示</figcaption>
+              <video id="operation-video" controls muted loop playsinline preload="none" width="1852" height="1054" aria-label="移动机器人自主作业仿真演示" src="media/hardware/autonomous-operation.mp4?v=82a9cb88c3af" poster="media/hardware/autonomous-operation.jpg?v=ede7cc0a25a0"></video>
+              <div class="teleop-controls" role="group" aria-label="仿真演示播放控制">
+                <button class="icon-btn" type="button" aria-label="播放仿真演示" aria-controls="operation-video">
+                  <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path class="play-mark" d="M7 4v16l13-8z"/><path class="pause-mark" d="M6 4h4v16H6zm8 0h4v16h-4z"/></svg>
+                </button>
+                <span>00:00</span>
+                <input type="range" min="0" max="182.067" step="0.1" value="0" aria-label="调整仿真演示进度" aria-controls="operation-video">
+                <span>03:02</span>
+              </div>
+              <figcaption id="operation-caption">拉开车身后部的水箱，再将水箱收回。</figcaption>
             </figure>
             <div class="operation-notes">
-              <dl class="sequence">
-                <div><dt>选择工位</dt><dd>在任务面板点选洗手台和坐便器，确定清洁顺序。</dd></div>
-                <div><dt>移动与停靠</dt><dd>底盘依次驶向选定的工位，在作业区停靠。</dd></div>
-                <div><dt>切换工具</dt><dd>机械臂根据清洁对象换用吸头、刷头或喷头，完成后转到下一处。</dd></div>
-              </dl>
+              <h5 id="operation-chapters-title">视频章节</h5>
+              <div class="operation-chapters" role="group" aria-labelledby="operation-chapters-title">
+                <button type="button" data-time="0" data-caption="拉开车身后部的水箱，再将水箱收回。" aria-controls="operation-video" aria-current="true">
+                  <img loading="lazy" width="256" height="144" alt="" src="media/hardware/operation-tank.jpg?v=b2d94cbdd70a">
+                  <span>拉开水箱<time datetime="PT0S">00:00</time></span>
+                </button>
+                <button type="button" data-time="8" data-caption="用手柄控制底盘移动和停靠，切换到机械臂模式调整末端姿态。" aria-controls="operation-video">
+                  <img loading="lazy" width="256" height="144" alt="" src="media/hardware/operation-controller.jpg?v=166894e10eec">
+                  <span>手柄控制<time datetime="PT8S">00:08</time></span>
+                </button>
+                <button type="button" data-time="73" data-caption="选定隔间后，机器人驶入工位，依次换用吸头、刷头和喷头清洁坐圈与内壁。" aria-controls="operation-video">
+                  <img loading="lazy" width="256" height="144" alt="" src="media/hardware/operation-toilet.jpg?v=f8e2b27f1381">
+                  <span>清洁马桶<time datetime="PT1M13S">01:13</time></span>
+                </button>
+                <button type="button" data-time="131" data-caption="底盘停靠在洗手台前，机械臂绕开台盆吸尘，再换喷头冲洗台盆内壁。" aria-controls="operation-video">
+                  <img loading="lazy" width="256" height="144" alt="" src="media/hardware/operation-counter.jpg?v=80f87b657433">
+                  <span>清洁台面<time datetime="PT2M11S">02:11</time></span>
+                </button>
+              </div>
               <a class="inline-link" href="#overview">返回封面<svg class="ic" aria-hidden="true"><path d="M12 21V4M5 11l7-7 7 7"/></svg></a>
             </div>
           </div>
@@ -1777,6 +1841,9 @@ button.video-preview[aria-haspopup] {background-size:contain;background-position
   <dialog id="video-viewer" aria-labelledby="video-title">
     <form method="dialog" class="video-bar">
       <strong id="video-title"></strong>
+      <select id="operation-jump" aria-label="跳转到仿真演示章节" aria-controls="operation-video" hidden>
+        <option value="" disabled selected>跳转章节</option>
+      </select>
       <button type="submit" class="icon-btn" aria-label="关闭视频" autofocus>
         <svg class="ic" aria-hidden="true"><use href="#i-close"/></svg>
       </button>
@@ -2052,6 +2119,75 @@ hardware.addEventListener('playing', event => {
 }, true);
 hardware.addEventListener('error', updatePlayback, true);
 
+// Both views use the same video, timeline and chapter boundaries.
+function bindOperationChapters() {
+  const video = byId('operation-video');
+  const section = byId('autonomous-operation');
+  const chapters = [...section.querySelectorAll('.operation-chapters button')];
+  const jump = byId('operation-jump');
+  const controls = section.querySelector('.teleop-controls');
+  const toggle = controls.querySelector('button');
+  const timeline = controls.querySelector('input');
+  const elapsed = controls.querySelector('span');
+  let current;
+
+  function sync() {
+    const time = suspendedMedia.get(video)?.time ?? video.currentTime;
+    const stamp = [Math.floor(time / 60), Math.floor(time % 60)].map(n => String(n).padStart(2, '0')).join(':');
+    elapsed.textContent = stamp;
+    timeline.value = time;
+    timeline.setAttribute('aria-valuetext', stamp);
+    toggle.classList.toggle('playing', !video.paused);
+    toggle.setAttribute('aria-label', video.paused ? '播放仿真演示' : '暂停仿真演示');
+    const active = chapters.reduce((match, button) => time >= Number(button.dataset.time) ? button : match, chapters[0]);
+    if (current === active) return;
+    current?.removeAttribute('aria-current');
+    current = active;
+    current.setAttribute('aria-current', 'true');
+    byId('operation-caption').textContent = current.dataset.caption;
+  }
+
+  function seek(time, play) {
+    const suspended = suspendedMedia.get(video);
+    if (suspended) {
+      suspendedMedia.delete(video);
+      video.src = suspended.url;
+    }
+    if (!video.readyState) video.preload = 'auto';
+    video.currentTime = time;
+    if (play) {
+      individualPauses.delete(video);
+      video.play().catch(error => {
+        if (error.name !== 'AbortError') blocked.add(video);
+        updatePlayback();
+        sync();
+      });
+    }
+    sync();
+  }
+
+  for (const button of chapters) {
+    const label = button.querySelector('span').firstChild.textContent;
+    const stamp = button.querySelector('time').textContent;
+    jump.add(new Option(stamp + ' ' + label, button.dataset.time));
+    button.addEventListener('click', () => seek(Number(button.dataset.time), true));
+  }
+  jump.addEventListener('change', () => {
+    seek(Number(jump.value), true);
+    jump.selectedIndex = 0;
+  });
+  toggle.addEventListener('click', () => {
+    if (video.paused) seek(suspendedMedia.get(video)?.time ?? video.currentTime, true);
+    else video.pause();
+  });
+  timeline.addEventListener('input', () => seek(timeline.valueAsNumber, false));
+  for (const event of ['timeupdate', 'seeking', 'play', 'pause', 'loadedmetadata']) {
+    video.addEventListener(event, sync);
+  }
+  sync();
+}
+bindOperationChapters();
+
 // Move the current player instead of opening a second download at time zero.
 function placePlayer(video, parent) {
   if (parent.moveBefore) parent.moveBefore(video, null);
@@ -2075,6 +2211,7 @@ for (const video of hardware.querySelectorAll('video')) {
 
   preview.addEventListener('click', () => {
     if (videoViewer.open || videoViewer.querySelector('video')) return;
+    byId('operation-jump').hidden = video.id !== 'operation-video';
     byId('video-title').textContent = title;
     videoViewer.style.setProperty('--ratio', ratio);
     if (video.poster) preview.style.backgroundImage = 'url("' + video.poster + '")';
