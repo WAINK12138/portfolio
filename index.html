@@ -767,7 +767,8 @@ figure {min-width:0;margin:0}
 .triple-view [data-media-slot] p {max-width:24em}
 .capture-note {border-top:1px solid var(--line);margin-top:clamp(5px,2dvh,18px);padding-top:clamp(10px,2.5dvh,24px)}
 .demo-split {grid-template-columns:minmax(0,2.15fr) minmax(265px,1fr);gap:clamp(20px,4.6cqw,84px)}
-.demo-split .media-space {
+#autonomous-operation .video-preview {aspect-ratio:var(--ratio)}
+.demo-split .video-preview {
  max-height:calc(100dvh - var(--slide-head) - var(--slide-gap) - var(--caption-h));
 }
 .voice-examples dl {margin:clamp(12px,2.2dvh,28px) 0 0}
@@ -853,7 +854,7 @@ figure {min-width:0;margin:0}
  .sequence dt:before {margin-right:8px}
  .sequence dd {margin-top:2px}
  .inline-link {margin-top:8px}
- .demo-split .media-space {max-height:none}
+ .demo-split .video-preview {max-height:none}
  .demo-split figure {width:min(100%,65dvh);justify-self:center}
  .voice-examples dl {margin-top:10px}
  .voice-examples dl div {padding:10px 0}
@@ -1752,11 +1753,8 @@ button.video-preview[aria-haspopup] {background-size:contain;background-position
             <h4 id="autonomous-operation-title">移动机器人自主作业</h4>
           </header>
           <div class="demo-split">
-            <figure data-media-slot="operation">
-              <div class="media-space">
-                <svg class="ic" aria-hidden="true"><use href="#i-route"/></svg>
-                <span>视频待补充</span>
-              </div>
+            <figure data-media-slot="operation" data-media-group>
+              <video controls muted loop playsinline preload="none" width="1852" height="1054" aria-label="移动机器人自主作业仿真演示" src="media/hardware/autonomous-operation.mp4?v=82a9cb88c3af" poster="media/hardware/autonomous-operation.jpg?v=ede7cc0a25a0"></video>
               <figcaption>多工位清洁 · 仿真演示</figcaption>
             </figure>
             <div class="operation-notes">
@@ -2110,7 +2108,7 @@ function setGroupVisible(group, visible) {
   applyPlayback(group);
   const controller = pairedPlayers.get(group);
   if (!visible) controller?.leave();
-  if (!visible && (group === showcase || (controller && !controller.paused) || group.closest('#arm-sorting, #arm-cleaning, .blocks-module'))) {
+  if (!visible && (group === showcase || (controller && !controller.paused) || group.closest('#arm-sorting, #arm-cleaning, .blocks-module, #autonomous-operation'))) {
     for (const video of group.querySelectorAll('video[src]')) {
       if (video.networkState !== HTMLMediaElement.NETWORK_LOADING || video.src.startsWith('data:')) continue;
       // Stop the download as the group leaves view and resume from the saved position on return.
